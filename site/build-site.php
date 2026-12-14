@@ -292,7 +292,7 @@ foreach ( array( 'id', 'en' ) as $lang ) {
 				array( '_id' => 'g3', 'icon' => $kli( 'shield-check' ), 'title' => $t( 'Tanpa layanan luar', 'No outside services' ), 'text' => $t( 'Tidak memanggil server lain dan tidak menambah tracking.', 'Calls no other servers and adds no tracking.' ) ),
 				array( '_id' => 'g4', 'icon' => $kli( 'sparkle' ), 'title' => $t( 'Ikut gaya temamu', 'Follows your theme' ), 'text' => $t( 'Font dan warna diambil dari tema dan Global Elementor.', 'Fonts and colours come from your theme and Elementor Globals.' ) ),
 				array( '_id' => 'g5', 'icon' => $kli( 'heart' ), 'title' => $t( 'Gratis dan open source', 'Free and open source' ), 'text' => $t( 'Lisensi GPL-2.0-or-later, kodenya ada di GitHub.', 'GPL-2.0-or-later, with the code on GitHub.' ) ),
-				array( '_id' => 'g6', 'icon' => $kli( 'cat-suitcase' ), 'title' => $t( '60 ikon siap pakai', '60 ready-made icons' ), 'text' => $t( 'Termasuk sepuluh ikon lucu, seperti kucing dalam koper ini.', 'Including ten playful ones, like this cat in a suitcase.' ) ),
+				array( '_id' => 'g6', 'icon' => $kli( 'image' ), 'title' => sprintf( $t( '%d ikon siap pakai', '%d ready-made icons' ), $icons ), 'text' => $t( 'Travel, bisnis dan antarmuka, langsung di pemilih ikon Elementor.', 'Travel, business and interface icons, right in the Elementor icon picker.' ) ),
 			) ) ),
 		),
 	);

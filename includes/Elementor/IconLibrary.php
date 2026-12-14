@@ -60,6 +60,15 @@ final class IconLibrary {
 	}
 
 	/**
+	 * @return array<string, string[]> Group key (travel, business, interface) => icon names.
+	 */
+	public static function groups(): array {
+		$file = KARYALOKART_ADDONS_PATH . 'assets/icons/karyalokart-icons.json';
+		$data = is_readable( $file ) ? json_decode( (string) file_get_contents( $file ), true ) : null; // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local file.
+		return is_array( $data ) && isset( $data['groups'] ) && is_array( $data['groups'] ) ? $data['groups'] : array();
+	}
+
+	/**
 	 * @return array<string, string> Icon name => inner SVG markup.
 	 */
 	public static function svgs(): array {

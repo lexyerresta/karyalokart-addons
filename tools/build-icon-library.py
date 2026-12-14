@@ -1,7 +1,10 @@
 """Builds the Karyalokart icon library for Elementor's icon picker from tools/icon-library/*.svg.
 
+The icons are drawn for this project on a 24 grid with a 2px round stroke. groups.json sets the groups and their
+order; an SVG missing from it lands in the last group.
+
 Writes:
-- assets/icons/karyalokart-icons.json  icon names, read by the picker
+- assets/icons/karyalokart-icons.json  icon names (read by the picker) and groups (read by the site)
 - assets/css/icon-library.css          mask classes for the picker and the editor preview
 - includes/Elementor/icon-library.php  inline SVG per icon, used on the live page
 
@@ -13,15 +16,21 @@ import re
 import urllib.parse
 
 root = pathlib.Path(__file__).resolve().parent.parent
+src = root / "tools" / "icon-library"
+groups = json.loads((src / "groups.json").read_text(encoding="utf-8"))
+listed = [name for names in groups.values() for name in names]
+extra = sorted(f.stem for f in src.glob("*.svg") if f.stem not in listed)
+list(groups.values())[-1].extend(extra)
 icons = {}
-for svg in sorted((root / "tools" / "icon-library").glob("*.svg")):
+for name in listed + extra:
+    svg = src / f"{name}.svg"
     markup = re.sub(r"\s+", " ", svg.read_text(encoding="utf-8")).strip()
     inner = re.search(r"<svg[^>]*>(.*)</svg>", markup).group(1)
     icons[svg.stem] = (markup, inner)
 
 (root / "assets" / "icons").mkdir(exist_ok=True)
 (root / "assets" / "icons" / "karyalokart-icons.json").write_text(
-    json.dumps({"icons": list(icons)}, separators=(",", ":")) + "\n", encoding="utf-8", newline="\n"
+    json.dumps({"icons": list(icons), "groups": groups}, separators=(",", ":")) + "\n", encoding="utf-8", newline="\n"
 )
 
 css = [

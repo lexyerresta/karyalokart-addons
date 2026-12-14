@@ -1,12 +1,13 @@
 # Karyalokart Addons for Elementor
 
-Plugin WordPress berisi 20 widget Elementor dan 60 ikon (cukup Elementor gratis):
+Plugin WordPress berisi 20 widget Elementor dan 70 ikon (cukup Elementor gratis):
 
 - Travel: Tour Card, Tour Grid, Tour Itinerary, Destination Gallery, Trip Facts, Inclusions / Exclusions,
   Best Time to Visit, Route Stops, Departure Dates, Packing Checklist.
 - Bisnis: Pricing Table, WhatsApp CTA, Image Comparison, FAQ Accordion, Testimonials, Countdown, Team Cards,
   Process Steps, Opening Hours, Feature Grid.
-- Ikon: tab **Karyalokart** di pemilih ikon Elementor, bisa dipakai di widget apa pun yang punya pilihan ikon.
+- Ikon: tab **Karyalokart** di pemilih ikon Elementor (travel, bisnis, antarmuka), bisa dipakai di widget apa pun
+  yang punya pilihan ikon. Digambar sendiri di grid 24 dengan garis 2px; urutan grup ada di `groups.json`.
   Sumbernya `tools/icon-library/*.svg`; setelah menambah atau mengubah ikon jalankan
   `python tools/build-icon-library.py`.
 

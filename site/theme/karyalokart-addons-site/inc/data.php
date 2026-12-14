@@ -165,7 +165,7 @@ function kls_widgets(): array {
 		'feature-grid'     => array(
 			'name'     => 'Feature Grid',
 			'short'    => 'Alasan memilih kamu: ikon, judul dan teks dalam grid.',
-			'lead'     => 'Keunggulan atau layanan sebagai grid ikon, judul dan teks. Ikonnya bisa dari pustaka mana pun di Elementor, termasuk 60 ikon Karyalokart.',
+			'lead'     => 'Keunggulan atau layanan sebagai grid ikon, judul dan teks. Ikonnya bisa dari pustaka mana pun di Elementor, termasuk ikon Karyalokart.',
 			'settings' => array( 'Ikon, judul, teks dan link per item', 'Ikon polos atau di atas kotak', 'Warna dan ukuran ikon', 'Rata kiri atau tengah' ),
 			'limits'   => array( 'Satu link per item, dipasang di judulnya.' ),
 		),
@@ -329,7 +329,7 @@ function kls_changelog(): array {
 		return array(
 			'1.2.0' => array(
 				'Six new widgets: Testimonials, Countdown, Team Cards, Process Steps, Opening Hours and Feature Grid.',
-				'A Karyalokart tab in Elementor\'s icon picker with 60 icons, usable in any widget that has an icon setting. On the site they are inline SVG, so no icon font loads.',
+				'A Karyalokart tab in Elementor\'s icon picker with 70 icons, usable in any widget that has an icon setting. On the site they are inline SVG, so no icon font loads.',
 			),
 			'1.1.1' => array(
 				'Ships the full GPLv2 licence text as a LICENSE file.',
@@ -349,7 +349,7 @@ function kls_changelog(): array {
 	return array(
 		'1.2.0' => array(
 			'Enam widget baru: Testimonials, Countdown, Team Cards, Process Steps, Opening Hours dan Feature Grid.',
-			'Tab Karyalokart di pemilih ikon Elementor berisi 60 ikon, bisa dipakai di widget apa pun yang punya pilihan ikon. Di situs ikonnya berupa SVG inline, tanpa memuat font ikon.',
+			'Tab Karyalokart di pemilih ikon Elementor berisi 70 ikon, bisa dipakai di widget apa pun yang punya pilihan ikon. Di situs ikonnya berupa SVG inline, tanpa memuat font ikon.',
 		),
 		'1.1.1' => array(
 			'Menyertakan teks lengkap lisensi GPLv2 sebagai file LICENSE.',

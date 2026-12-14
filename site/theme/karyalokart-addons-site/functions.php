@@ -192,14 +192,15 @@ add_shortcode(
 				return;
 			}
 			$svgs   = \Karyalokart\Addons\Elementor\IconLibrary::svgs();
-			$groups = array(
-				'travel'   => array( 'Travel', array( 'plane', 'suitcase', 'ticket', 'passport', 'map-pin', 'map', 'compass', 'globe', 'mountain', 'volcano', 'beach', 'palm-tree', 'wave', 'sun', 'boat', 'train', 'bus', 'car', 'scooter', 'hotel', 'camera', 'backpack', 'tent', 'temple', 'rice-field', 'binoculars' ) ),
-				'business' => array( kls_t( 'Bisnis', 'Business' ), array( 'chat-call', 'phone', 'mail', 'calendar', 'clock', 'wallet', 'card', 'discount', 'tag', 'receipt', 'chart-up', 'truck', 'store', 'shield-check', 'check-circle', 'star', 'heart', 'users', 'headset', 'gift', 'megaphone', 'bolt', 'leaf', 'sparkle' ) ),
-				'cute'     => array( kls_t( 'Lucu', 'Playful' ), array( 'sun-smile', 'cloud-smile', 'cat-suitcase', 'turtle-snorkel', 'coffee-smile', 'pin-smile', 'star-smile', 'heart-smile', 'coconut', 'fish-smile' ) ),
+			$labels = array(
+				'travel'    => 'Travel',
+				'business'  => kls_t( 'Bisnis', 'Business' ),
+				'interface' => kls_t( 'Antarmuka', 'Interface' ),
 			);
-			// Icons added to the plugin later still show, under the last group.
-			$listed = array_merge( ...array_map( static fn( $g ) => $g[1], array_values( $groups ) ) );
-			$groups['cute'][1] = array_merge( $groups['cute'][1], array_diff( array_keys( $svgs ), $listed ) );
+			$groups = array();
+			foreach ( \Karyalokart\Addons\Elementor\IconLibrary::groups() as $key => $names ) {
+				$groups[ $key ] = array( $labels[ $key ] ?? ucfirst( (string) $key ), (array) $names );
+			}
 			?>
 			<div class="kls-iconlib">
 				<?php foreach ( $groups as $key => $group ) : ?>
