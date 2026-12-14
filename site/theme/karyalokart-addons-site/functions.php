@@ -12,6 +12,7 @@ defined( 'ABSPATH' ) || exit;
 
 define( 'KLS_VERSION', '1.1.0' );
 
+require __DIR__ . '/inc/i18n.php';
 require __DIR__ . '/inc/data.php';
 
 add_action(
@@ -29,6 +30,10 @@ add_action(
 	static function () {
 		$dir = get_stylesheet_directory_uri() . '/fonts/';
 		printf( '<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n", esc_url( $dir . 'geist.woff2' ) );
+		$icons = get_stylesheet_directory_uri() . '/assets/';
+		printf( '<link rel="icon" href="%s" sizes="32x32">' . "\n", esc_url( $icons . 'icon-32.png' ) );
+		printf( '<link rel="icon" href="%s" sizes="512x512">' . "\n", esc_url( $icons . 'icon-512.png' ) );
+		printf( '<link rel="apple-touch-icon" href="%s">' . "\n", esc_url( $icons . 'icon-180.png' ) );
 		if ( is_singular() && has_excerpt() ) {
 			printf( '<meta name="description" content="%s">' . "\n", esc_attr( wp_strip_all_tags( get_the_excerpt() ) ) );
 		}
@@ -56,14 +61,14 @@ function kls_current_widget(): string {
 	}
 	$post   = get_post();
 	$parent = $post && $post->post_parent ? get_post( $post->post_parent ) : null;
-	if ( ! $parent || 'widget' !== $parent->post_name ) {
+	if ( ! $parent || ! in_array( $parent->post_name, array( 'widget', 'widgets' ), true ) ) {
 		return '';
 	}
 	return isset( kls_widgets()[ $post->post_name ] ) ? $post->post_name : '';
 }
 
 function kls_widget_url( string $slug ): string {
-	return home_url( '/widget/' . $slug . '/' );
+	return kls_url( '/widget/' . $slug . '/' );
 }
 
 function kls_logo( string $class = '' ): string {
@@ -90,14 +95,19 @@ add_shortcode(
 			$r = kls_release();
 			?>
 			<div class="kls-hero">
-				<p class="kls-byline">Add-on Elementor dari <a href="https://karyalokart.com/"><?php echo kls_logo( 'kls-logo--inline' ); // phpcs:ignore WordPress.Security.EscapeOutput -- built from escaped parts. ?></a></p>
-				<h1 class="kls-hero__title">14 widget Elementor, siap pakai untuk situs travel dan usaha kecil.</h1>
-				<p class="kls-lead">Kartu tur, itinerary per hari, tanggal keberangkatan, tabel harga, FAQ dan lainnya. Gratis, open source, dan cukup dengan Elementor versi gratis.</p>
+				<p class="kls-byline"><?php echo esc_html( kls_t( 'Add-on Elementor dari', 'Elementor add-on by' ) ); ?> <a href="https://karyalokart.com/"><?php echo kls_logo( 'kls-logo--inline' ); // phpcs:ignore WordPress.Security.EscapeOutput -- built from escaped parts. ?></a></p>
+				<h1 class="kls-hero__title"><?php echo esc_html( kls_t( '14 widget Elementor, siap pakai untuk situs travel dan usaha kecil.', '14 Elementor widgets, ready for travel and small-business sites.' ) ); ?></h1>
+				<p class="kls-lead"><?php echo esc_html( kls_t( 'Kartu tur, itinerary per hari, tanggal keberangkatan, tabel harga, FAQ dan lainnya. Gratis, open source, dan cukup dengan Elementor versi gratis.', 'Tour cards, day-by-day itineraries, departure dates, pricing tables, FAQs and more. Free, open source, and the free version of Elementor is all you need.' ) ); ?></p>
 				<div class="kls-actions">
-					<a class="kls-button kls-button--brand" href="<?php echo esc_url( $r['zip'] ); ?>" download>Unduh plugin <?php echo esc_html( $r['version'] ); ?></a>
-					<a class="kls-button kls-button--outline" href="#contoh">Coba widgetnya</a>
+					<a class="kls-button kls-button--brand" href="<?php echo esc_url( $r['zip'] ); ?>" download><?php echo esc_html( kls_t( 'Unduh plugin', 'Download plugin' ) ); ?> <?php echo esc_html( $r['version'] ); ?></a>
+					<a class="kls-button kls-button--outline" href="#<?php echo esc_attr( kls_t( 'contoh', 'examples' ) ); ?>"><?php echo esc_html( kls_t( 'Coba widgetnya', 'Try the widgets' ) ); ?></a>
 				</div>
-				<p class="kls-meta"><span>v<?php echo esc_html( $r['version'] ); ?></span><span>GPLv2</span><span>WordPress <?php echo esc_html( $r['wp'] ); ?>+</span><span>Elementor <?php echo esc_html( $r['el'] ); ?>+ gratis</span><a href="<?php echo esc_url( $r['repo'] ); ?>">GitHub</a></p>
+				<ul class="kls-icon-strip" role="list" aria-label="<?php echo esc_attr( kls_t( '14 widget', '14 widgets' ) ); ?>">
+					<?php foreach ( kls_widgets() as $slug => $w ) : ?>
+						<li><a href="<?php echo esc_url( kls_widget_url( $slug ) ); ?>" title="<?php echo esc_attr( $w['name'] ); ?>"><?php echo kls_icon( $slug ); // phpcs:ignore WordPress.Security.EscapeOutput -- SVG from the theme folder. ?><span class="screen-reader-text"><?php echo esc_html( $w['name'] ); ?></span></a></li>
+					<?php endforeach; ?>
+				</ul>
+				<p class="kls-meta"><span>v<?php echo esc_html( $r['version'] ); ?></span><span>GPLv2</span><span>WordPress <?php echo esc_html( $r['wp'] ); ?>+</span><span>Elementor <?php echo esc_html( $r['el'] ); ?>+ <?php echo esc_html( kls_t( 'gratis', 'free' ) ); ?></span><a href="<?php echo esc_url( $r['repo'] ); ?>">GitHub</a></p>
 			</div>
 			<?php
 		}
@@ -132,12 +142,42 @@ add_shortcode(
 			return '';
 		}
 		return sprintf(
-			'<div class="kls-card__head">%1$s<span class="kls-card__name">%2$s</span><a class="kls-card__link" href="%3$s">Detail<span class="screen-reader-text"> %2$s</span></a></div>',
+			'<div class="kls-card__head">%1$s<span class="kls-card__name">%2$s</span><a class="kls-card__link" href="%3$s">%4$s<span class="screen-reader-text"> %2$s</span></a></div>',
 			kls_icon( $slug ),
 			esc_html( $all[ $slug ]['name'] ),
-			esc_url( kls_widget_url( $slug ) )
+			esc_url( kls_widget_url( $slug ) ),
+			esc_html( kls_t( 'Detail', 'Details' ) )
 		);
 	}
+);
+
+/**
+ * [kls_panel] The 14 widget icons as they sit in the Elementor panel: icon above, name below.
+ */
+add_shortcode(
+	'kls_panel',
+	static fn() => kls_buffer(
+		static function () {
+			?>
+			<div class="kls-panel">
+				<div class="kls-panel__bar">
+					<span class="kls-panel__search" aria-hidden="true"><?php echo esc_html( kls_t( 'Cari widget...', 'Search widget...' ) ); ?></span>
+					<span class="kls-panel__cat">Karyalokart <span class="kls-mono">14</span></span>
+				</div>
+				<ul class="kls-panel__grid" role="list">
+					<?php foreach ( kls_widgets() as $slug => $w ) : ?>
+						<li>
+							<a class="kls-panel__item" href="<?php echo esc_url( kls_widget_url( $slug ) ); ?>">
+								<?php echo kls_icon( $slug ); // phpcs:ignore WordPress.Security.EscapeOutput -- SVG from the theme folder. ?>
+								<span><?php echo esc_html( $w['name'] ); ?></span>
+							</a>
+						</li>
+					<?php endforeach; ?>
+				</ul>
+			</div>
+			<?php
+		}
+	)
 );
 
 /**
@@ -154,7 +194,7 @@ add_shortcode(
 				<section class="kls-group" aria-labelledby="kls-group-<?php echo esc_attr( $group ); ?>">
 					<div class="kls-group__head">
 						<h3 id="kls-group-<?php echo esc_attr( $group ); ?>"><?php echo esc_html( $info['name'] ); ?></h3>
-						<p><?php echo esc_html( count( $items ) . ' widget. ' . $info['intro'] ); ?></p>
+						<p><?php echo esc_html( count( $items ) . ' ' . kls_t( 'widget', 'widgets' ) . '. ' . $info['intro'] ); ?></p>
 					</div>
 					<ul class="kls-tiles" role="list">
 						<?php foreach ( $items as $slug => $w ) : ?>
@@ -179,9 +219,9 @@ add_shortcode(
  */
 add_shortcode(
 	'kls_scope',
-	static fn() => '<div class="kls-scope"><h2>Yang dikerjakan plugin ini, dan yang tidak</h2>'
-		. '<p class="kls-lead">Widget mengambil font dan warna dari tema serta Global Fonts dan Global Colors di Elementor. Semua warna, font, jarak dan garis bisa diubah di tab Style tiap widget.</p>'
-		. '<p class="kls-note">Daftar di samping ini dibuat dengan widget Inclusions / Exclusions dari plugin ini.</p></div>'
+	static fn() => '<div class="kls-scope"><h2>' . esc_html( kls_t( 'Yang dikerjakan plugin ini, dan yang tidak', 'What this plugin does, and what it does not' ) ) . '</h2>'
+		. '<p class="kls-lead">' . esc_html( kls_t( 'Widget mengambil font dan warna dari tema serta Global Fonts dan Global Colors di Elementor. Semua warna, font, jarak dan garis bisa diubah di tab Style tiap widget.', 'Widgets take their fonts and colours from your theme and from Global Fonts and Global Colors in Elementor. Every colour, font, spacing and border can be changed in each widget\'s Style tab.' ) ) . '</p>'
+		. '<p class="kls-note">' . esc_html( kls_t( 'Daftar di samping ini dibuat dengan widget Inclusions / Exclusions dari plugin ini.', 'The lists next to this text are made with the plugin\'s Inclusions / Exclusions widget.' ) ) . '</p></div>'
 );
 
 /**
@@ -195,14 +235,21 @@ add_shortcode(
 			?>
 			<div class="kls-install">
 				<ol class="kls-steps">
-					<li><span class="kls-steps__title">Pasang Elementor versi gratis</span>Plugins &gt; Add New Plugin, cari <code>Elementor</code>, lalu Install dan Activate.</li>
-					<li><span class="kls-steps__title">Unggah file ZIP</span>Plugins &gt; Add New Plugin &gt; Upload Plugin, pilih <code>karyalokart-addons-<?php echo esc_html( $r['version'] ); ?>.zip</code>, lalu Install Now.</li>
-					<li><span class="kls-steps__title">Aktifkan</span>Klik Activate Plugin. Tidak ada license key, tidak perlu daftar akun.</li>
-					<li><span class="kls-steps__title">Pakai widgetnya</span>Buka halaman dengan Elementor, lalu cari <code>Karyalokart</code> di panel widget.</li>
+					<?php if ( 'en' === kls_lang() ) : ?>
+						<li><span class="kls-steps__title">Install free Elementor</span>Plugins &gt; Add New Plugin, search for <code>Elementor</code>, then Install and Activate.</li>
+						<li><span class="kls-steps__title">Upload the ZIP</span>Plugins &gt; Add New Plugin &gt; Upload Plugin, choose <code>karyalokart-addons-<?php echo esc_html( $r['version'] ); ?>.zip</code>, then Install Now.</li>
+						<li><span class="kls-steps__title">Activate</span>Click Activate Plugin. No licence key, no account to sign up for.</li>
+						<li><span class="kls-steps__title">Use the widgets</span>Open a page with Elementor and search for <code>Karyalokart</code> in the widget panel.</li>
+					<?php else : ?>
+						<li><span class="kls-steps__title">Pasang Elementor versi gratis</span>Plugins &gt; Add New Plugin, cari <code>Elementor</code>, lalu Install dan Activate.</li>
+						<li><span class="kls-steps__title">Unggah file ZIP</span>Plugins &gt; Add New Plugin &gt; Upload Plugin, pilih <code>karyalokart-addons-<?php echo esc_html( $r['version'] ); ?>.zip</code>, lalu Install Now.</li>
+						<li><span class="kls-steps__title">Aktifkan</span>Klik Activate Plugin. Tidak ada license key, tidak perlu daftar akun.</li>
+						<li><span class="kls-steps__title">Pakai widgetnya</span>Buka halaman dengan Elementor, lalu cari <code>Karyalokart</code> di panel widget.</li>
+					<?php endif; ?>
 				</ol>
 				<div class="kls-install__foot">
-					<a class="kls-button kls-button--brand" href="<?php echo esc_url( $r['zip'] ); ?>" download>Unduh plugin <?php echo esc_html( $r['version'] ); ?></a>
-					<p class="kls-note">Belum ada di direktori WordPress.org. Versi direktori, dengan update otomatis dari dashboard, menyusul setelah lolos review. Widget yang tidak dipakai bisa dimatikan di Dashboard &gt; Karyalokart Addons.</p>
+					<a class="kls-button kls-button--brand" href="<?php echo esc_url( $r['zip'] ); ?>" download><?php echo esc_html( kls_t( 'Unduh plugin', 'Download plugin' ) ); ?> <?php echo esc_html( $r['version'] ); ?></a>
+					<p class="kls-note"><?php echo esc_html( kls_t( 'Belum ada di direktori WordPress.org. Versi direktori, dengan update otomatis dari dashboard, menyusul setelah lolos review. Widget yang tidak dipakai bisa dimatikan di Dashboard > Karyalokart Addons.', 'Not in the WordPress.org directory yet. The directory version, with automatic updates from the dashboard, follows once it passes review. Widgets you do not use can be turned off under Dashboard > Karyalokart Addons.' ) ); ?></p>
 				</div>
 			</div>
 			<?php
@@ -230,7 +277,7 @@ add_shortcode(
 						</ul>
 					</section>
 				<?php endforeach; ?>
-				<p class="kls-note">Diuji dengan <?php echo esc_html( $r['tested'] ); ?>. Versi yang lebih lama belum diuji. Kode sumber dan laporan bug ada di <a href="<?php echo esc_url( $r['repo'] ); ?>">GitHub</a>.</p>
+				<p class="kls-note"><?php echo esc_html( kls_t( 'Diuji dengan', 'Tested with' ) . ' ' . $r['tested'] . '. ' . kls_t( 'Versi yang lebih lama belum diuji. Kode sumber dan laporan bug ada di', 'Older versions are not tested. Source code and bug reports are on' ) ); ?> <a href="<?php echo esc_url( $r['repo'] ); ?>">GitHub</a>.</p>
 			</div>
 			<?php
 		}
@@ -248,8 +295,8 @@ add_shortcode(
 			$widgets = kls_widgets();
 			?>
 			<details class="kls-sidebar" open>
-				<summary>Semua widget</summary>
-				<nav aria-label="Daftar widget">
+				<summary><?php echo esc_html( kls_t( 'Semua widget', 'All widgets' ) ); ?></summary>
+				<nav aria-label="<?php echo esc_attr( kls_t( 'Daftar widget', 'Widget list' ) ); ?>">
 					<?php foreach ( kls_groups() as $group => $info ) : ?>
 						<p class="kls-sidebar__group"><?php echo esc_html( $info['name'] ); ?></p>
 						<ul role="list">
@@ -259,7 +306,7 @@ add_shortcode(
 									continue;
 								}
 								?>
-								<li><a href="<?php echo esc_url( kls_widget_url( $slug ) ); ?>"<?php echo $slug === $current ? ' aria-current="page"' : ''; ?>><?php echo esc_html( $w['name'] ); ?></a></li>
+								<li><a href="<?php echo esc_url( kls_widget_url( $slug ) ); ?>"<?php echo $slug === $current ? ' aria-current="page"' : ''; ?>><?php echo kls_icon( $slug ); // phpcs:ignore WordPress.Security.EscapeOutput -- SVG from the theme folder. ?><?php echo esc_html( $w['name'] ); ?></a></li>
 							<?php endforeach; ?>
 						</ul>
 					<?php endforeach; ?>
@@ -284,12 +331,12 @@ add_shortcode(
 			$w = kls_widgets()[ $slug ];
 			?>
 			<div class="kls-demo-head">
-				<nav class="kls-crumbs" aria-label="Lokasi halaman">
-					<a href="<?php echo esc_url( home_url( '/widget/' ) ); ?>">Widget</a>
+				<nav class="kls-crumbs" aria-label="<?php echo esc_attr( kls_t( 'Lokasi halaman', 'Breadcrumb' ) ); ?>">
+					<a href="<?php echo esc_url( kls_url( '/widget/' ) ); ?>"><?php echo esc_html( kls_t( 'Widget', 'Widgets' ) ); ?></a>
 					<span aria-hidden="true">/</span>
 					<span><?php echo esc_html( kls_groups()[ $w['group'] ]['name'] ); ?></span>
 				</nav>
-				<h1><?php echo esc_html( $w['name'] ); ?></h1>
+				<div class="kls-demo-title"><?php echo kls_icon( $slug ); // phpcs:ignore WordPress.Security.EscapeOutput -- SVG from the theme folder. ?><h1><?php echo esc_html( $w['name'] ); ?></h1></div>
 				<p class="kls-lead"><?php echo esc_html( $w['lead'] ); ?></p>
 				<p class="kls-preview-label"><span>Preview</span><span class="kls-mono">kla-<?php echo esc_html( $slug ); ?></span></p>
 			</div>
@@ -318,19 +365,19 @@ add_shortcode(
 			$ids  = array_filter( array_map( 'intval', (array) get_post_meta( get_the_ID(), '_kls_photo_ids', true ) ) );
 			?>
 			<div class="kls-demo-info">
-				<p class="kls-note">Isi demo di atas hanya contoh: tur, harga dan tanggalnya tidak nyata.</p>
+				<p class="kls-note"><?php echo esc_html( kls_t( 'Isi demo di atas hanya contoh: tur, harga dan tanggalnya tidak nyata.', 'The demo above is example content: the tours, prices and dates are not real.' ) ); ?></p>
 				<section>
-					<h2>Pengaturan utama</h2>
+					<h2><?php echo esc_html( kls_t( 'Pengaturan utama', 'Main settings' ) ); ?></h2>
 					<ul>
 						<?php foreach ( $w['settings'] as $line ) : ?>
 							<li><?php echo esc_html( $line ); ?></li>
 						<?php endforeach; ?>
-						<li>Warna, font, jarak dan sudut bisa diubah di tab Style</li>
+						<li><?php echo esc_html( kls_t( 'Warna, font, jarak dan sudut bisa diubah di tab Style', 'Colours, fonts, spacing and corners in the Style tab' ) ); ?></li>
 					</ul>
 				</section>
 				<?php if ( $w['limits'] ) : ?>
 					<section>
-						<h2>Perlu diketahui</h2>
+						<h2><?php echo esc_html( kls_t( 'Perlu diketahui', 'Good to know' ) ); ?></h2>
 						<ul>
 							<?php foreach ( $w['limits'] as $line ) : ?>
 								<li><?php echo esc_html( $line ); ?></li>
@@ -340,7 +387,7 @@ add_shortcode(
 				<?php endif; ?>
 				<?php if ( $ids ) : ?>
 					<section>
-						<h2>Foto</h2>
+						<h2><?php echo esc_html( kls_t( 'Foto', 'Photos' ) ); ?></h2>
 						<ul class="kls-credits">
 							<?php
 							$seen = array();
@@ -351,17 +398,17 @@ add_shortcode(
 								}
 								$seen[ $author ] = true;
 								?>
-								<li><a href="<?php echo esc_url( (string) get_post_meta( $id, '_kls_credit_url', true ) ); ?>" rel="noopener"><?php echo esc_html( $author ); ?></a> di Unsplash</li>
+								<li><a href="<?php echo esc_url( (string) get_post_meta( $id, '_kls_credit_url', true ) ); ?>" rel="noopener"><?php echo esc_html( $author ); ?></a> <?php echo esc_html( kls_t( 'di Unsplash', 'on Unsplash' ) ); ?></li>
 							<?php endforeach; ?>
 						</ul>
 					</section>
 				<?php endif; ?>
-				<nav class="kls-pager" aria-label="Widget lain">
+				<nav class="kls-pager" aria-label="<?php echo esc_attr( kls_t( 'Widget lain', 'More widgets' ) ); ?>">
 					<?php if ( $prev ) : ?>
-						<a class="kls-pager__prev" href="<?php echo esc_url( kls_widget_url( $prev ) ); ?>"><span class="kls-pager__dir">Sebelumnya</span><?php echo esc_html( $all[ $prev ]['name'] ); ?></a>
+						<a class="kls-pager__prev" href="<?php echo esc_url( kls_widget_url( $prev ) ); ?>"><span class="kls-pager__dir"><?php echo esc_html( kls_t( 'Sebelumnya', 'Previous' ) ); ?></span><?php echo esc_html( $all[ $prev ]['name'] ); ?></a>
 					<?php endif; ?>
 					<?php if ( $next ) : ?>
-						<a class="kls-pager__next" href="<?php echo esc_url( kls_widget_url( $next ) ); ?>"><span class="kls-pager__dir">Berikutnya</span><?php echo esc_html( $all[ $next ]['name'] ); ?></a>
+						<a class="kls-pager__next" href="<?php echo esc_url( kls_widget_url( $next ) ); ?>"><span class="kls-pager__dir"><?php echo esc_html( kls_t( 'Berikutnya', 'Next' ) ); ?></span><?php echo esc_html( $all[ $next ]['name'] ); ?></a>
 					<?php endif; ?>
 				</nav>
 			</div>
@@ -375,6 +422,6 @@ add_shortcode(
  */
 add_shortcode(
 	'kls_widget_index',
-	static fn() => '<div class="kls-index-head"><h1>Semua widget</h1><p class="kls-lead">Empat belas widget dalam dua kelompok. Tiap widget punya halaman sendiri berisi widget aslinya.</p></div>'
+	static fn() => '<div class="kls-index-head"><h1>' . esc_html( kls_t( 'Semua widget', 'All widgets' ) ) . '</h1><p class="kls-lead">' . esc_html( kls_t( 'Empat belas widget dalam dua kelompok. Tiap widget punya halaman sendiri berisi widget aslinya.', 'Fourteen widgets in two groups. Each widget has its own page with the real widget on it.' ) ) . '</p></div>'
 		. do_shortcode( '[kls_catalog]' )
 );

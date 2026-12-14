@@ -24,6 +24,8 @@ Text Domain: karyalokart-addons-site
  * - Example cards are a mixed-size grid because the widgets inside really are different sizes (R-05, R-14).
  * - One hard ink offset shadow, on the hero frame only (R-12): lifts the focal demo off the yellow band, print-style.
  * - Motion: hover colour changes only (MOTION 1). No entrance animations.
+ * - Hero icon strip keeps 7 per row on phones; at 320px the tiles shrink to about 38px (above the 24px WCAG 2.5.8
+ *   minimum) because 44px tiles would overflow, and each icon is also reachable from the full-size panel below.
  */
 
 @font-face { font-family: "Geist"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("fonts/geist.woff2") format("woff2"); }
@@ -241,6 +243,8 @@ img { max-width: 100%; height: auto; }
 	background: var(--brand);
 }
 .e-con.kls-frame {
+	max-width: 56rem;
+	margin-inline: auto;
 	--padding-top: 0.5rem; --padding-bottom: 0.5rem; --padding-left: 0.5rem; --padding-right: 0.5rem; --gap: 0;
 	position: relative;
 	z-index: 1;
@@ -338,6 +342,8 @@ img { max-width: 100%; height: auto; }
 .kls-sidebar summary { min-height: 44px; display: flex; align-items: center; font-weight: 600; font-size: 0.9375rem; }
 .kls-sidebar ul { list-style: none; margin: 0 0 0.75rem; padding: 0; }
 .kls-sidebar__group { margin: 0.75rem 0 0.25rem; font-size: 0.8125rem; font-weight: 600; color: var(--muted-fg); }
+.kls-sidebar a .kls-icon { flex: none; width: 20px; height: 20px; margin-right: 0.6rem; color: var(--muted-fg); }
+.kls-sidebar a:hover .kls-icon, .kls-sidebar a[aria-current="page"] .kls-icon { color: var(--fg); }
 .kls-sidebar a { display: flex; align-items: center; min-height: 36px; padding: 0 0.6rem; border-radius: var(--radius-sm); color: var(--muted-fg); font-size: 0.9375rem; text-decoration: none; }
 .kls-sidebar a:hover { color: var(--fg); background: var(--muted); }
 .kls-sidebar a[aria-current="page"] { color: var(--brand-fg); background: var(--brand-soft); font-weight: 600; box-shadow: inset 3px 0 0 var(--brand); }
@@ -351,6 +357,9 @@ img { max-width: 100%; height: auto; }
 .kls-crumbs { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; color: var(--muted-fg); font-size: 0.875rem; margin-bottom: 0.75rem; }
 .kls-crumbs a { color: var(--muted-fg); min-height: 44px; display: inline-flex; align-items: center; }
 .kls-crumbs a:hover { color: var(--fg); }
+.kls-demo-title { display: flex; align-items: center; gap: 1rem; margin-bottom: 0.5em; }
+.kls-demo-title h1 { margin: 0; }
+.kls-demo-title .kls-icon { flex: none; width: 56px; height: 56px; padding: 10px; border-radius: var(--radius); background: var(--brand); color: var(--brand-fg); }
 .kls-demo-head h1 { font-size: clamp(2rem, 1.5rem + 2vw, 2.75rem); letter-spacing: -0.035em; }
 .kls-demo-head .kls-lead { max-width: 42rem; }
 .kls-preview-label { display: flex; align-items: center; gap: 0.75rem; margin: 1.75rem 0 0; font-size: 0.875rem; font-weight: 600; }
@@ -420,4 +429,80 @@ button.kls-button--outline:hover, button.kls-button--outline:focus, button.kls-b
    Both panes crop the same way (object-fit: cover, centred), so the two photos stay aligned. */
 @media (max-width: 47.99rem) {
 	.kls-highlight .kla-compare__pane--first .kla-compare__img { aspect-ratio: 4 / 5; object-fit: cover; }
+}
+
+/* Hero icon strip: all 14 widget icons, each a link to its demo. Shows what is in the box before any text. */
+.kls-icon-strip { list-style: none; margin: 0 auto 1.5rem; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 44px)); justify-content: center; gap: 0.25rem; }
+@media (min-width: 48rem) { .kls-icon-strip { grid-template-columns: repeat(14, 48px); gap: 0.5rem; } }
+.kls-icon-strip a { display: grid; place-items: center; width: 100%; aspect-ratio: 1; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg); color: var(--fg); transition: background-color 0.15s ease, border-color 0.15s ease; }
+.kls-icon-strip a:hover { background: var(--brand); border-color: var(--brand); }
+.kls-icon-strip .kls-icon { width: 26px; height: 26px; }
+
+/* Desktop: keep the highlight photo shorter than the screen (16:9 crop); both panes crop the same way. */
+@media (min-width: 48rem) {
+	.kls-highlight .kla-compare__pane--first .kla-compare__img { aspect-ratio: 16 / 9; object-fit: cover; }
+}
+/* Image Comparison demo page: same idea, capped width so the photo is not taller than the screen. */
+.kls-preview .kla-compare { max-width: 44rem; margin-inline: auto; }
+
+/* Header GitHub button: logo plus label, no star count (a low count reads as "nobody uses this"). */
+.kls-nav__gh { margin-left: 0.5rem; }
+.kls-nav__gh .kls-button { gap: 0.45rem; }
+.kls-nav__gh + .kls-nav__cta { margin-left: 0.25rem; }
+@media (max-width: 47.99rem) {
+	.kls-nav__gh { margin: 0.5rem 0 0; }
+	.kls-nav__gh .kls-button { width: 100%; }
+	.kls-nav__gh + .kls-nav__cta { margin-left: 0; }
+}
+
+/* Icon panel: the 14 widget icons as tiles, the way they sit in the Elementor widget panel. */
+.kls-panel { max-width: 60rem; margin-inline: auto; border: 1px solid var(--border); border-radius: calc(var(--radius) + 0.25rem); background: var(--muted); padding: 0.75rem; }
+.kls-panel__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; padding: 0.25rem 0.25rem 0.75rem; }
+.kls-panel__search { flex: 1 1 12rem; max-width: 20rem; padding: 0.5rem 0.75rem; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg); color: var(--muted-fg); font-size: 0.875rem; }
+.kls-panel__cat { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; font-weight: 600; }
+.kls-panel__cat .kls-mono { padding: 0.05rem 0.5rem; border-radius: 999px; background: var(--brand); color: var(--brand-fg); font-size: 0.75rem; }
+.kls-panel__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 7rem), 1fr)); gap: 0.5rem; }
+@media (min-width: 56rem) { .kls-panel__grid { grid-template-columns: repeat(7, minmax(0, 1fr)); } }
+.kls-panel__item {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 0.6rem;
+	height: 100%;
+	min-height: 6.5rem;
+	padding: 0.9rem 0.5rem;
+	border: 1px solid var(--border);
+	border-radius: var(--radius-sm);
+	background: var(--bg);
+	color: var(--fg);
+	font-size: 0.8125rem;
+	font-weight: 500;
+	line-height: 1.3;
+	text-align: center;
+	text-decoration: none;
+	transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.kls-panel__item:hover { background: var(--brand-soft); border-color: var(--brand); }
+.kls-panel__item .kls-icon { width: 34px; height: 34px; }
+
+/* Language switch: two letters in a segmented pill; the current language is filled yellow. */
+.kls-lang { display: inline-flex; align-items: center; height: 44px; padding: 3px; border: 1px solid var(--border); border-radius: var(--radius-sm); font-size: 0.8125rem; font-weight: 600; }
+.kls-lang > * { display: inline-grid; place-items: center; min-width: 38px; height: 100%; border-radius: 0.375rem; text-decoration: none; }
+.kls-lang a { color: var(--muted-fg); }
+.kls-lang a:hover { color: var(--fg); background: var(--muted); }
+.kls-lang [aria-current] { background: var(--brand); color: var(--brand-fg); }
+
+/* Phones: logo, language switch and Menu share one header row. Below 360px the logo shrinks and the slash goes. */
+@media (max-width: 47.99rem) {
+	.kls-header__inner { column-gap: 0.5rem; }
+	.kls-brand { gap: 0.4rem; }
+	.kls-header__tools { gap: 0.375rem; }
+	.kls-lang > * { min-width: 34px; }
+	.kls-menu-toggle { padding-inline: 0.8rem; }
+}
+@media (max-width: 22.49rem) {
+	.kls-brand .kls-logo img { width: 60px; }
+	.kls-brand__sep { display: none; }
+	.kls-brand__product { font-size: 0.9375rem; }
 }

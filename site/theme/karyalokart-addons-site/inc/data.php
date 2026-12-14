@@ -18,7 +18,7 @@ function kls_release(): array {
 		'wp'       => '6.5',
 		'php'      => '7.4',
 		'el'       => '3.20',
-		'tested'   => 'WordPress 7.2, Elementor 4.4.3 dan PHP 8.3, dengan tema Hello Elementor dan Twenty Twenty-Five',
+		'tested'   => kls_t( 'WordPress 7.2, Elementor 4.4.3 dan PHP 8.3, dengan tema Hello Elementor dan Twenty Twenty-Five', 'WordPress 7.2, Elementor 4.4.3 and PHP 8.3, with the Hello Elementor and Twenty Twenty-Five themes' ),
 	);
 }
 
@@ -128,23 +128,133 @@ function kls_widgets(): array {
 			'limits'   => array( 'Pengaturan satu jawaban terbuka butuh browser rilis 2024 atau lebih baru. Di browser lama, beberapa jawaban bisa terbuka bersamaan.' ),
 		),
 	);
+	$en  = 'en' === kls_lang() ? kls_widgets_en() : array();
 	$out = array();
 	foreach ( array( 'travel' => $travel, 'business' => $business ) as $group => $items ) {
 		foreach ( $items as $slug => $item ) {
-			$out[ $slug ] = array_merge( $item, array( 'slug' => $slug, 'group' => $group ) );
+			$out[ $slug ] = array_merge( $item, $en[ $slug ] ?? array(), array( 'slug' => $slug, 'group' => $group ) );
 		}
 	}
 	return $out;
 }
 
+/**
+ * English text for kls_widgets(). Same keys; names are already English.
+ */
+function kls_widgets_en(): array {
+	return array(
+		'tour-card'           => array(
+			'short'    => 'One tour with photo, destination, duration, starting price and a button.',
+			'lead'     => 'One tour package in one card: photo, destination and duration on one line, a short description, the starting price, then a button to the tour page.',
+			'settings' => array( 'Photo, title, location, duration and description', 'Price, currency, struck-through price and a short label', 'Photo on top or at the side', 'The thin rule above the price row can be turned off' ),
+			'limits'   => array(),
+		),
+		'tour-grid'           => array(
+			'short'    => 'Tour catalogue with separate column counts for desktop, tablet and phone.',
+			'lead'     => 'A catalogue of tours typed straight into the widget. The first tour can span the full row.',
+			'settings' => array( 'Each tour has the same fields as Tour Card', 'Columns per screen size', 'First tour spans the row', 'Equal card heights' ),
+			'limits'   => array( 'Tours are typed into the widget. It cannot pull tours from posts or a custom post type yet.' ),
+		),
+		'tour-itinerary'      => array(
+			'short'    => 'Day-by-day plan as a timeline, stacked sections or an accordion.',
+			'lead'     => 'A day-by-day travel plan. Show it as a timeline, stacked sections, or an accordion that opens and closes.',
+			'settings' => array( 'Day label, title, location, time summary, description and photo', 'Three layouts: timeline, stacked, accordion', 'First day open when the page loads' ),
+			'limits'   => array( 'Each day has one line for times or activities, not a nested list of activities.' ),
+		),
+		'destination-gallery' => array(
+			'short'    => 'Photo grid from the Media Library with an on-page viewer.',
+			'lead'     => 'A photo grid from the Media Library. Photos open in a viewer that works with the keyboard: arrows to move, Escape to close.',
+			'settings' => array( 'Even grid or a large first photo', 'Columns and photo ratio', 'Captions come from the Media Library', 'A click opens the viewer, the image file, or nothing' ),
+			'limits'   => array( 'The viewer needs the HTML dialog element. In old browsers, photos open as plain image files.' ),
+		),
+		'trip-facts'          => array(
+			'short'    => 'Duration, group size, difficulty, pickup point and other facts.',
+			'lead'     => 'Key trip facts in columns that are quick to scan. A fact with an empty value is not shown.',
+			'settings' => array( 'A label and value per fact, named freely', 'Optional heading', 'Columns per screen size' ),
+			'limits'   => array(),
+		),
+		'inclusions'          => array(
+			'short'    => 'What the price includes and what it does not.',
+			'lead'     => 'Two lists side by side: what the price includes and what it does not. Type one item per line.',
+			'settings' => array( 'Heading and items of both lists', 'Colour of the tick and dash marks', 'Space between the lists' ),
+			'limits'   => array(),
+		),
+		'best-time'           => array(
+			'short'    => 'Twelve months rated Best, Good or Not recommended.',
+			'lead'     => 'A twelve-month strip. Each rating has its own pattern and is named in text, so it does not rely on colour.',
+			'settings' => array( 'Rating and note per month', 'The three rating names can be changed', 'Months per row', 'Pattern colours and strip height' ),
+			'limits'   => array(),
+		),
+		'route-stops'         => array(
+			'short'    => 'Stops in order with the distance or travel time to the next one.',
+			'lead'     => 'Stops in order, with the travel time or distance to the next stop. Top to bottom or left to right.',
+			'settings' => array( 'Name, short note and travel time per stop', 'Vertical or horizontal', 'Colour of the stop numbers' ),
+			'limits'   => array( 'Text only, no map.' ),
+		),
+		'departure-dates'     => array(
+			'short'    => 'Departure date table with price, status and a booking button.',
+			'lead'     => 'A table of departure dates with price, a status you type yourself, and a booking button per date. Past dates can be hidden automatically.',
+			'settings' => array( 'Start and end date, price, status and link per row', 'Mark one date as closed for booking', 'Column names and button text', 'Hide dates that have passed' ),
+			'limits'   => array( 'Past dates are hidden when the page is generated. A cache plugin may keep showing them until its cache expires.' ),
+		),
+		'packing-checklist'   => array(
+			'short'    => 'Packing list visitors can tick off.',
+			'lead'     => 'A packing list visitors can tick while they read, with a button that clears every tick. Nothing is stored or sent.',
+			'settings' => array( 'Groups and items, one item per line', 'Text of the clear button', 'Groups per row', 'Strike through ticked items' ),
+			'limits'   => array( 'Ticks are gone after a reload. That is on purpose, so no visitor data is stored.' ),
+		),
+		'pricing-table'       => array(
+			'short'    => 'One plan with price, period and what it includes.',
+			'lead'     => 'One plan per widget: price, period, and a list of what is and is not included. Place several side by side to compare.',
+			'settings' => array( 'Plan name, description, price, currency and period', 'Included or not included items', 'Button, link and a note under the button', 'Highlight one plan with a label of your choice' ),
+			'limits'   => array( 'One plan per widget. For equal heights, put all plans in one Row container with Align items: Stretch and Size: Grow.' ),
+		),
+		'whatsapp-cta'        => array(
+			'short'    => 'A button that opens a WhatsApp chat with a first message.',
+			'lead'     => 'A button that opens a WhatsApp chat with your number, with an optional first message.',
+			'settings' => array( 'Number with country code', 'First message', 'Button text, icon and its position', 'Open in a new tab' ),
+			'limits'   => array( 'The button stays hidden until the number is valid. Start with the country code and drop the leading 0, for example 62 812 ....' ),
+		),
+		'image-comparison'    => array(
+			'short'    => 'Two photos from the same angle with a divider you can drag.',
+			'lead'     => 'Two photos from the same angle with a divider you drag with a mouse, by touch, or with the arrow keys.',
+			'settings' => array( 'Two photos, alt text and labels on the photos', 'Starting position of the divider', 'Colour of the line and arrows' ),
+			'limits'   => array( 'Works best with two photos of the same size. Without JavaScript, both photos show one after the other.' ),
+		),
+		'faq-accordion'       => array(
+			'short'    => 'Questions and answers that open and close, with optional structured data.',
+			'lead'     => 'Questions and answers that open and close. You can keep only one answer open at a time, and add FAQ structured data.',
+			'settings' => array( 'Questions and answers', 'First answer open on load', 'Only one answer open at a time', 'FAQ structured data for search engines' ),
+			'limits'   => array( 'Keeping one answer open needs a browser released in 2024 or later. In older browsers, several answers can be open at once.' ),
+		),
+	);
+}
+
 function kls_groups(): array {
 	return array(
-		'travel'   => array( 'name' => 'Travel', 'intro' => 'Untuk agen tur, operator lokal dan situs destinasi.' ),
-		'business' => array( 'name' => 'Bisnis', 'intro' => 'Untuk situs usaha apa pun.' ),
+		'travel'   => array( 'name' => 'Travel', 'intro' => kls_t( 'Untuk agen tur, operator lokal dan situs destinasi.', 'For tour agencies, local operators and destination sites.' ) ),
+		'business' => array( 'name' => kls_t( 'Bisnis', 'Business' ), 'intro' => kls_t( 'Untuk situs usaha apa pun.', 'For any business site.' ) ),
 	);
 }
 
 function kls_changelog(): array {
+	if ( 'en' === kls_lang() ) {
+		return array(
+			'1.1.1' => array(
+				'Ships the full GPLv2 licence text as a LICENSE file.',
+				'Translations load the standard WordPress way, with no extra code in the plugin.',
+				'Shorter plugin description so it fits the WordPress.org directory.',
+			),
+			'1.1.0' => array(
+				'Eight new widgets: Trip Facts, Inclusions / Exclusions, Best Time to Visit, Route Stops, Departure Dates, Packing Checklist, Image Comparison and FAQ Accordion.',
+				'Every widget has its own line icon in the Elementor panel (editor only).',
+			),
+			'1.0.0' => array(
+				'First release: Tour Card, Tour Grid, Tour Itinerary, Destination Gallery, Pricing Table and WhatsApp CTA.',
+				'Widget Manager under Dashboard > Karyalokart Addons to turn off widgets you do not use.',
+			),
+		);
+	}
 	return array(
 		'1.1.1' => array(
 			'Menyertakan teks lengkap lisensi GPLv2 sebagai file LICENSE.',

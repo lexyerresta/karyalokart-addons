@@ -1,6 +1,7 @@
 <?php
 /**
- * Builds addons.karyalokart.com: home, /widget/ and one demo page per widget.
+ * Builds addons.karyalokart.com in Indonesian (/, /widget/<slug>/) and English (/en/, /en/widgets/<slug>/):
+ * home, widget index and one demo page per widget.
  * Run with WP-CLI: wp eval-file /share/build-site.php
  * Safe to run again: pages are updated in place, photos are imported once.
  *
@@ -77,127 +78,12 @@ $sc   = function ( $code ) use ( $w ) {
 $text = function ( $html ) use ( $w ) {
 	return $w( 'text-editor', array( 'editor' => $html ) );
 };
+// Paths are written in their Indonesian form; kls_url() maps them to /en/widgets/... while English pages are built.
 $link = function ( $path ) {
-	return array( 'url' => home_url( $path ), 'is_external' => '', 'nofollow' => '' );
+	return array( 'url' => kls_url( $path ), 'is_external' => '', 'nofollow' => '' );
 };
 
-// ---------------------------------------------------------------- shared demo content
-$tours = array(
-	array(
-		'_id' => 't1', 'image' => $img( 'rice' ), 'title' => 'Sawah dan pura di Ubud', 'location' => 'Ubud, Bali', 'duration' => '3 hari 2 malam',
-		'description' => 'Jalan pagi di sawah Tegallalang, mandi di pura air Tirta Empul, malam di pasar seni Ubud.',
-		'price_prefix' => 'Mulai', 'price' => '2.450.000', 'currency' => 'Rp', 'currency_place' => 'before', 'label' => 'Grup kecil',
-		'cta_label' => 'Lihat itinerary', 'cta_link' => $link( '/widget/tour-itinerary/' ),
-	),
-	array(
-		'_id' => 't2', 'image' => $img( 'cliff' ), 'title' => 'Satu hari di Nusa Penida', 'location' => 'Nusa Penida, Bali', 'duration' => '1 hari',
-		'description' => 'Menyeberang pagi dari Sanur, melihat tebing Kelingking, lalu snorkeling sebelum kapal sore.',
-		'price_prefix' => 'Mulai', 'price' => '1.150.000', 'original_price' => '1.350.000', 'currency' => 'Rp', 'currency_place' => 'before',
-		'cta_label' => 'Lihat tanggal', 'cta_link' => $link( '/widget/departure-dates/' ),
-	),
-	array(
-		'_id' => 't3', 'image' => $img( 'volcano' ), 'title' => 'Matahari terbit di Bromo', 'location' => 'Probolinggo, Jawa Timur', 'duration' => '2 hari 1 malam',
-		'description' => 'Jip ke titik pandang sebelum subuh, lalu berjalan kaki ke bibir kawah.',
-		'price_prefix' => 'Mulai', 'price' => '1.800.000', 'currency' => 'Rp', 'currency_place' => 'before',
-		'cta_label' => 'Lihat tanggal', 'cta_link' => $link( '/widget/departure-dates/' ),
-	),
-	array(
-		'_id' => 't4', 'image' => $img( 'temple' ), 'title' => 'Danau dan pura di Bedugul', 'location' => 'Tabanan, Bali', 'duration' => '1 hari',
-		'description' => 'Pura di tepi danau, kebun raya, dan pasar buah di jalan pulang.',
-		'price_prefix' => 'Mulai', 'price' => '750.000', 'currency' => 'Rp', 'currency_place' => 'before',
-		'cta_label' => 'Lihat tanggal', 'cta_link' => $link( '/widget/departure-dates/' ),
-	),
-);
-$card = function ( $tour, $extra = array() ) {
-	return array_merge( array_diff_key( $tour, array( '_id' => 1 ) ), $extra );
-};
-$days = array(
-	array( '_id' => 'd1', 'day_label' => 'Hari 1', 'day_title' => 'Tiba di Ubud', 'location' => 'Ubud', 'summary' => 'Jemput di bandara pukul 10.00, check-in pukul 14.00', 'description' => '<p>Sore hari jalan kaki di jalur Campuhan, makan malam di dekat pasar seni.</p>', 'image' => $img( 'rice' ) ),
-	array( '_id' => 'd2', 'day_label' => 'Hari 2', 'day_title' => 'Sawah dan pura air', 'location' => 'Tegallalang, Tampaksiring', 'summary' => 'Berangkat 06.30, kembali sekitar 15.00', 'description' => '<p>Pagi di sawah Tegallalang sebelum ramai, lalu ke pura Tirta Empul. Sarung disediakan.</p>' ),
-	array( '_id' => 'd3', 'day_label' => 'Hari 3', 'day_title' => 'Danau Bratan dan pulang', 'location' => 'Bedugul', 'summary' => 'Check-out 08.00, tiba di bandara sekitar 16.00', 'description' => '<p>Mampir di pura Ulun Danu Beratan, lalu diantar ke bandara.</p>', 'image' => $img( 'temple' ) ),
-);
-
-$demos = array(
-	'tour-card'           => array(
-		$inner( 'kls-split kls-split--top', array(
-			$inner( 'kls-plain', array( $text( '<p class="kls-demo-label">Foto di atas</p>' ), $w( 'kla-tour-card', $card( $tours[0] ) ) ) ),
-			$inner( 'kls-plain', array( $text( '<p class="kls-demo-label">Dengan harga coret dan label</p>' ), $w( 'kla-tour-card', $card( $tours[1], array( 'label' => 'Hemat 15%' ) ) ) ) ),
-		) ),
-		$text( '<p class="kls-demo-label">Foto di samping</p>' ),
-		$w( 'kla-tour-card', $card( $tours[2], array( 'layout' => 'side' ) ) ),
-	),
-	'tour-grid'           => array( $w( 'kla-tour-grid', array( 'tours' => $tours, 'lead' => 'yes', 'equal_height' => 'yes', 'columns' => '3', 'columns_tablet' => '2', 'columns_mobile' => '1' ) ) ),
-	'tour-itinerary'      => array(
-		$text( '<p class="kls-demo-label">Linimasa</p>' ),
-		$w( 'kla-tour-itinerary', array( 'presentation' => 'timeline', 'days' => $days ) ),
-		$text( '<p class="kls-demo-label">Akordeon</p>' ),
-		$w( 'kla-tour-itinerary', array( 'presentation' => 'accordion', 'open_first' => 'yes', 'days' => $days ) ),
-	),
-	'destination-gallery' => array( $w( 'kla-destination-gallery', array( 'images' => array_values( array_filter( array( $img( 'rice' ), $img( 'temple' ), $img( 'cliff' ), $img( 'volcano' ), $img( 'waterfall' ), $img( 'boat' ) ), static fn( $i ) => '' !== $i['id'] ) ), 'layout' => 'lead', 'link_to' => 'lightbox', 'show_captions' => 'yes' ) ) ),
-	'trip-facts'          => array( $w( 'kla-trip-facts', array( 'heading' => 'Fakta perjalanan', 'facts' => array(
-		array( '_id' => 'a1', 'label' => 'Durasi', 'value' => '3 hari 2 malam' ),
-		array( '_id' => 'a2', 'label' => 'Ukuran grup', 'value' => 'Paling banyak 8 orang' ),
-		array( '_id' => 'a3', 'label' => 'Tingkat kesulitan', 'value' => 'Ringan, jalan kaki 2 sampai 3 jam per hari' ),
-		array( '_id' => 'a4', 'label' => 'Titik jemput', 'value' => 'Bandara Ngurah Rai atau hotel di Ubud' ),
-		array( '_id' => 'a5', 'label' => 'Bahasa pemandu', 'value' => 'Indonesia, Inggris' ),
-		array( '_id' => 'a6', 'label' => 'Usia minimum', 'value' => '' ),
-	) ) ) ),
-	'inclusions'          => array( $w( 'kla-inclusions', array(
-		'included_heading' => 'Termasuk', 'included_items' => "Hotel 2 malam\nSarapan\nMobil ber-AC dan sopir\nPemandu lokal\nTiket masuk di itinerary",
-		'excluded_heading' => 'Tidak termasuk', 'excluded_items' => "Tiket pesawat\nMakan siang dan makan malam\nTip pemandu dan sopir",
-	) ) ),
-	'best-time'           => array( $w( 'kla-best-time', array_merge(
-		array( 'heading' => 'Waktu terbaik ke Bali', 'label_best' => 'Terbaik', 'label_good' => 'Baik', 'label_poor' => 'Tidak disarankan', 'note_1' => 'Puncak musim hujan', 'note_7' => 'Musim kemarau, tempat wisata ramai', 'note_12' => 'Hujan dan libur akhir tahun' ),
-		array_combine( array_map( static fn( $m ) => 'month_' . $m, range( 1, 12 ) ), array( 'poor', 'poor', 'good', 'good', 'best', 'best', 'best', 'best', 'best', 'good', 'good', 'poor' ) )
-	) ) ),
-	'route-stops'         => array(
-		$text( '<p class="kls-demo-label">Atas ke bawah</p>' ),
-		$w( 'kla-route-stops', array( 'direction' => 'vertical', 'stops' => array(
-			array( '_id' => 's1', 'name' => 'Bandara Ngurah Rai', 'note' => 'Penjemputan', 'leg' => '1 jam 15 menit dengan mobil' ),
-			array( '_id' => 's2', 'name' => 'Ubud', 'note' => 'Menginap 2 malam', 'leg' => '30 menit, 12 km' ),
-			array( '_id' => 's3', 'name' => 'Tegallalang', 'leg' => '1 jam 30 menit, 55 km' ),
-			array( '_id' => 's4', 'name' => 'Danau Bratan', 'note' => 'Pura Ulun Danu Beratan' ),
-		) ) ),
-		$text( '<p class="kls-demo-label">Kiri ke kanan</p>' ),
-		$w( 'kla-route-stops', array( 'direction' => 'horizontal', 'stops' => array(
-			array( '_id' => 's5', 'name' => 'Sanur', 'leg' => '45 menit dengan kapal cepat' ),
-			array( '_id' => 's6', 'name' => 'Pelabuhan Banjar Nyuh', 'leg' => '1 jam dengan mobil' ),
-			array( '_id' => 's7', 'name' => 'Kelingking' ),
-		) ) ),
-	),
-	'departure-dates'     => array( $w( 'kla-departure-dates', array(
-		'heading' => 'Keberangkatan Sawah dan pura di Ubud', 'col_date' => 'Tanggal', 'col_price' => 'Harga', 'col_status' => 'Status', 'cta_label' => 'Tanya jadwal', 'hide_past' => 'yes',
-		'departures' => array(
-			array( '_id' => 'p0', 'start' => gmdate( 'Y-m-d', strtotime( '-10 days' ) ), 'end' => gmdate( 'Y-m-d', strtotime( '-8 days' ) ), 'price' => 'Rp 2.450.000', 'status' => 'Sudah lewat, tidak tampil' ),
-			array( '_id' => 'p1', 'start' => gmdate( 'Y-m-d', strtotime( '+30 days' ) ), 'end' => gmdate( 'Y-m-d', strtotime( '+32 days' ) ), 'price' => 'Rp 2.450.000', 'status' => 'Tersedia', 'link' => $link( '/widget/whatsapp-cta/' ) ),
-			array( '_id' => 'p2', 'start' => gmdate( 'Y-m-d', strtotime( '+44 days' ) ), 'end' => gmdate( 'Y-m-d', strtotime( '+46 days' ) ), 'price' => 'Rp 2.450.000', 'status' => 'Penuh', 'closed' => 'yes', 'link' => $link( '/widget/whatsapp-cta/' ) ),
-			array( '_id' => 'p3', 'start' => gmdate( 'Y-m-d', strtotime( '+72 days' ) ), 'end' => gmdate( 'Y-m-d', strtotime( '+74 days' ) ), 'price' => 'Rp 2.650.000', 'status' => 'Tersedia, musim libur', 'link' => $link( '/widget/whatsapp-cta/' ) ),
-		),
-	) ) ),
-	'packing-checklist'   => array( $w( 'kla-packing-checklist', array( 'heading' => 'Barang bawaan', 'reset_label' => 'Hapus semua centang', 'groups' => array(
-		array( '_id' => 'g1', 'group' => 'Pakaian', 'items' => "Jaket hujan tipis\nSepatu untuk jalan kaki\nTopi\nSarung untuk masuk pura" ),
-		array( '_id' => 'g2', 'group' => 'Lain-lain', 'items' => "Tabir surya\nBotol minum\nObat pribadi\nUang tunai pecahan kecil" ),
-	) ) ) ),
-	'pricing-table'       => array( $inner( 'kls-split kls-split--top', array(
-		$w( 'kla-pricing-table', array( 'plan_name' => 'Gabung grup', 'description' => 'Berangkat bersama tamu lain di tanggal yang sudah ada.', 'price' => '2.450.000', 'currency' => 'Rp', 'period' => 'per orang', 'cta_label' => 'Lihat tanggal', 'cta_link' => $link( '/widget/departure-dates/' ),
-			'features' => array( array( '_id' => 'f1', 'text' => 'Hotel dan sarapan', 'included' => 'yes' ), array( '_id' => 'f2', 'text' => 'Pemandu lokal', 'included' => 'yes' ), array( '_id' => 'f3', 'text' => 'Atur jadwal sendiri', 'included' => '' ) ) ) ),
-		$w( 'kla-pricing-table', array( 'plan_name' => 'Privat', 'description' => 'Hanya rombonganmu, tanggal dan jam bebas.', 'price' => '3.900.000', 'currency' => 'Rp', 'period' => 'per orang, minimal 2', 'highlight' => 'yes', 'highlight_label' => 'Bisa atur jadwal', 'cta_label' => 'Tanya lewat WhatsApp', 'cta_link' => $link( '/widget/whatsapp-cta/' ), 'note' => 'Harga untuk 2 orang. Rombongan lebih besar, harga per orang turun.',
-			'features' => array( array( '_id' => 'f4', 'text' => 'Hotel dan sarapan', 'included' => 'yes' ), array( '_id' => 'f5', 'text' => 'Pemandu lokal', 'included' => 'yes' ), array( '_id' => 'f6', 'text' => 'Atur jadwal sendiri', 'included' => 'yes' ) ) ) ),
-	) ) ),
-	'whatsapp-cta'        => array(
-		$w( 'kla-whatsapp-cta', array( 'phone' => '62 899 9999 6698', 'message' => 'Halo Karyalokart, saya mau tanya soal Karyalokart Addons.', 'label' => 'Tanya Karyalokart lewat WhatsApp' ) ),
-		$text( '<p class="kls-demo-caption">Tombol ini sungguhan: membuka chat WhatsApp ke Karyalokart.</p>' ),
-	),
-	'image-comparison'    => array( $w( 'kla-image-comparison', array( 'first_image' => $img( 'compare_bw' ), 'second_image' => $img( 'compare' ), 'first_label' => 'Hitam putih', 'second_label' => 'Warna', 'start' => array( 'unit' => '%', 'size' => 50 ) ) ) ),
-	'faq-accordion'       => array( $w( 'kla-faq-accordion', array( 'open_first' => 'yes', 'exclusive' => 'yes', 'schema' => 'yes', 'items' => array(
-		array( '_id' => 'q1', 'question' => 'Apakah butuh Elementor Pro?', 'answer' => '<p>Tidak. Keempat belas widget berjalan dengan Elementor versi gratis.</p>' ),
-		array( '_id' => 'q2', 'question' => 'Tombol WhatsApp tidak muncul di halaman. Kenapa?', 'answer' => '<p>Tombol baru tampil setelah nomornya valid. Awali dengan kode negara dan buang angka 0 di depan nomor, misalnya 62 812 untuk nomor ponsel Indonesia. Di editor Elementor, widget menampilkan pesan tentang apa yang perlu diperbaiki.</p>' ),
-		array( '_id' => 'q3', 'question' => 'Dari mana teks alternatif dan keterangan foto galeri?', 'answer' => '<p>Dari tiap foto di Media Library. Ubah fotonya di sana, galeri ikut berubah di semua halaman yang memakainya.</p>' ),
-		array( '_id' => 'q4', 'question' => 'Bisakah Tour Grid mengambil tur dari post?', 'answer' => '<p>Belum di versi ini. Tur diketik langsung di widget.</p>' ),
-	) ) ) ),
-);
-
-// ---------------------------------------------------------------- pages
+// ---------------------------------------------------------------- saving pages
 // Attachment ids of the imported photos that a page's data uses, for the credits list.
 $photos_in = function ( $data ) use ( $photos ) {
 	$found = array();
@@ -213,7 +99,7 @@ $photos_in = function ( $data ) use ( $photos ) {
 };
 
 $save = function ( $slug, $title, $excerpt, $data, $parent = 0, $order = 0 ) use ( $photos_in ) {
-	$existing = get_page_by_path( $parent ? get_post_field( 'post_name', $parent ) . '/' . $slug : $slug );
+	$existing = get_page_by_path( $parent ? get_page_uri( $parent ) . '/' . $slug : $slug );
 	$args     = array(
 		'post_type'    => 'page',
 		'post_status'  => 'publish',
@@ -235,92 +121,235 @@ $save = function ( $slug, $title, $excerpt, $data, $parent = 0, $order = 0 ) use
 	update_post_meta( $page_id, '_elementor_data', wp_slash( wp_json_encode( $data ) ) );
 	update_post_meta( $page_id, '_kls_photo_ids', $photos_in( $data ) );
 	delete_post_meta( $page_id, '_elementor_css' );
-	WP_CLI::log( "$slug: $page_id" );
+	WP_CLI::log( get_page_uri( $page_id ) . ": $page_id" );
 	return $page_id;
 };
 
-$compare_hero = $w( 'kla-image-comparison', array( 'first_image' => $img( 'compare_dark' ), 'second_image' => $img( 'compare' ), 'first_label' => 'Gelap', 'second_label' => 'Cerah', 'start' => array( 'unit' => '%', 'size' => 50 ) ) );
-$example = function ( $slug, $widgets, $size = '' ) use ( $inner, $sc ) {
-	return $inner( 'kls-card' . ( $size ? ' kls-card--' . $size : '' ), array_merge( array( $sc( '[kls_card slug="' . $slug . '"]' ) ), $widgets ) );
-};
+$home_ids = array();
+foreach ( array( 'id', 'en' ) as $lang ) {
+	$GLOBALS['kls_lang'] = $lang;
+	$t     = static fn( $id, $en ) => 'en' === $lang ? $en : $id;
+	$price = static fn( $idr ) => 'en' === $lang ? str_replace( '.', ',', $idr ) : $idr;
 
-$home = $save(
-	'beranda',
-	'Karyalokart Addons for Elementor',
-	'14 widget Elementor gratis dan open source untuk situs travel dan usaha kecil: kartu tur, itinerary, tanggal keberangkatan, tabel harga, FAQ dan lainnya.',
-	array(
-		$box( 'kls-section kls-section--first', array( $sc( '[kls_hero]' ) ) ),
-		$box( 'kls-section kls-highlight', array(
-			$inner( 'kls-frame', array(
-				$compare_hero,
-				$text( '<p class="kls-frame-caption"><span><strong>Image Comparison</strong>, salah satu dari 14 widget. Geser garisnya dari gelap ke cerah.</span><span>Bisa pakai mouse, sentuhan, atau tombol panah.</span></p>' ),
-			) ),
-		) ),
-		$box( 'kls-section kls-examples', array(
-			$inner( 'kls-plain kls-section-head-wrap', array( $sc( '[kls_section_head id="contoh" title="Coba langsung di sini" lead="Kartu di bawah ini berisi widget aslinya, bukan gambar. Centang, buka tutup, klik tombolnya."]' ) ) ),
-			$example( 'tour-card', array( $w( 'kla-tour-card', $card( $tours[0] ) ) ), 'tall' ),
-			$example( 'best-time', array( $demos['best-time'][0] ), 'wide' ),
-			$example( 'faq-accordion', array( $demos['faq-accordion'][0] ), 'wide' ),
-			$example( 'packing-checklist', array( $w( 'kla-packing-checklist', array( 'heading' => '', 'reset_label' => 'Hapus semua centang', 'columns' => '1', 'groups' => array( array( '_id' => 'g9', 'group' => 'Pakaian', 'items' => "Jaket hujan tipis\nSepatu untuk jalan kaki\nSarung untuk masuk pura" ) ) ) ) ) ),
-			$example( 'pricing-table', array( $w( 'kla-pricing-table', array( 'plan_name' => 'Privat', 'description' => 'Hanya rombonganmu, tanggal dan jam bebas.', 'price' => '3.900.000', 'currency' => 'Rp', 'period' => 'per orang', 'cta_label' => 'Lihat demo lengkap', 'cta_link' => $link( '/widget/pricing-table/' ),
-				'features' => array( array( '_id' => 'f7', 'text' => 'Hotel dan sarapan', 'included' => 'yes' ), array( '_id' => 'f8', 'text' => 'Pemandu lokal', 'included' => 'yes' ), array( '_id' => 'f9', 'text' => 'Tiket pesawat', 'included' => '' ) ) ) ) ) ),
-			$example( 'trip-facts', array( $w( 'kla-trip-facts', array( 'columns' => '2', 'facts' => array(
-				array( '_id' => 'b1', 'label' => 'Durasi', 'value' => '3 hari 2 malam' ),
-				array( '_id' => 'b2', 'label' => 'Ukuran grup', 'value' => 'Paling banyak 8 orang' ),
-				array( '_id' => 'b3', 'label' => 'Tingkat kesulitan', 'value' => 'Ringan' ),
-				array( '_id' => 'b4', 'label' => 'Bahasa pemandu', 'value' => 'Indonesia, Inggris' ),
-			) ) ) ) ),
-			$example( 'route-stops', array( $demos['route-stops'][3] ), 'wide' ),
-			$example( 'whatsapp-cta', array( $demos['whatsapp-cta'][0], $demos['whatsapp-cta'][1] ) ),
-		) ),
-		$box( 'kls-section', array(
-			$sc( '[kls_section_head id="widget" title="Semua widget" lead="Sepuluh untuk travel, empat untuk usaha apa pun. Tiap widget punya halaman sendiri berisi widget aslinya."]' ),
-			$sc( '[kls_catalog]' ),
-		) ),
-		$box( 'kls-section kls-split', array(
-			$sc( '[kls_scope]' ),
-			$inner( 'kls-card kls-card--pad', array( $w( 'kla-inclusions', array(
-				'included_heading' => 'Yang dikerjakan', 'included_items' => "Menambah kategori Karyalokart berisi 14 widget di panel Elementor\nMemberi tiap widget ikon sendiri di panel\nMengikuti font dan warna tema\nMematikan widget yang tidak dipakai beserta CSS dan JavaScript-nya\nBerjalan dengan Elementor versi gratis",
-				'excluded_heading' => 'Yang tidak dikerjakan', 'excluded_items' => "Menerima pemesanan atau pembayaran\nMenyimpan data pengunjung\nMemanggil layanan luar atau menambah tracking\nMemuat font web atau memaksakan warna brand\nMengisi contoh tur, harga, rating atau ulasan sendiri",
-			) ) ) ),
-		) ),
-		$box( 'kls-section', array(
-			$sc( '[kls_section_head id="cara-pasang" title="Cara pasang" lead="Empat langkah, sekitar dua menit."]' ),
-			$sc( '[kls_install]' ),
-		) ),
-		$box( 'kls-section kls-section--last', array(
-			$sc( '[kls_section_head id="changelog" title="Changelog"]' ),
-			$sc( '[kls_changelog]' ),
-		) ),
-	)
-);
-
-$index = $save( 'widget', 'Semua widget', 'Daftar 14 widget Karyalokart Addons, masing-masing dengan halaman demo berisi widget aslinya.', array( $box( 'kls-section kls-section--first kls-section--last', array( $sc( '[kls_widget_index]' ) ) ) ) );
-
-$order = 0;
-foreach ( kls_widgets() as $slug => $info ) {
-	$order++;
-	$save(
-		$slug,
-		$info['name'],
-		$info['lead'],
+	// ------------------------------------------------------------ shared demo content
+	$tours = array(
 		array(
-			$box( 'kls-section kls-section--first kls-section--last kls-docs', array(
-				$sc( '[kls_sidebar]' ),
-				$inner( 'kls-plain kls-docs-main', array(
-					$sc( '[kls_demo_head]' ),
-					$inner( 'kls-preview', $demos[ $slug ] ),
-					$sc( '[kls_demo_info]' ),
+			'_id' => 't1', 'image' => $img( 'rice' ), 'title' => $t( 'Sawah dan pura di Ubud', 'Rice fields and temples in Ubud' ), 'location' => 'Ubud, Bali', 'duration' => $t( '3 hari 2 malam', '3 days, 2 nights' ),
+			'description' => $t( 'Jalan pagi di sawah Tegallalang, mandi di pura air Tirta Empul, malam di pasar seni Ubud.', 'A morning walk in the Tegallalang rice fields, a dip at the Tirta Empul water temple, an evening at the Ubud art market.' ),
+			'price_prefix' => $t( 'Mulai', 'From' ), 'price' => $price( '2.450.000' ), 'currency' => 'Rp', 'currency_place' => 'before', 'label' => $t( 'Grup kecil', 'Small group' ),
+			'cta_label' => $t( 'Lihat itinerary', 'See itinerary' ), 'cta_link' => $link( '/widget/tour-itinerary/' ),
+		),
+		array(
+			'_id' => 't2', 'image' => $img( 'cliff' ), 'title' => $t( 'Satu hari di Nusa Penida', 'A day on Nusa Penida' ), 'location' => 'Nusa Penida, Bali', 'duration' => $t( '1 hari', '1 day' ),
+			'description' => $t( 'Menyeberang pagi dari Sanur, melihat tebing Kelingking, lalu snorkeling sebelum kapal sore.', 'An early crossing from Sanur, the Kelingking cliffs, then snorkelling before the afternoon boat.' ),
+			'price_prefix' => $t( 'Mulai', 'From' ), 'price' => $price( '1.150.000' ), 'original_price' => $price( '1.350.000' ), 'currency' => 'Rp', 'currency_place' => 'before',
+			'cta_label' => $t( 'Lihat tanggal', 'See dates' ), 'cta_link' => $link( '/widget/departure-dates/' ),
+		),
+		array(
+			'_id' => 't3', 'image' => $img( 'volcano' ), 'title' => $t( 'Matahari terbit di Bromo', 'Sunrise at Bromo' ), 'location' => $t( 'Probolinggo, Jawa Timur', 'Probolinggo, East Java' ), 'duration' => $t( '2 hari 1 malam', '2 days, 1 night' ),
+			'description' => $t( 'Jip ke titik pandang sebelum subuh, lalu berjalan kaki ke bibir kawah.', 'A jeep to the viewpoint before dawn, then a walk to the crater rim.' ),
+			'price_prefix' => $t( 'Mulai', 'From' ), 'price' => $price( '1.800.000' ), 'currency' => 'Rp', 'currency_place' => 'before',
+			'cta_label' => $t( 'Lihat tanggal', 'See dates' ), 'cta_link' => $link( '/widget/departure-dates/' ),
+		),
+		array(
+			'_id' => 't4', 'image' => $img( 'temple' ), 'title' => $t( 'Danau dan pura di Bedugul', 'Lake and temple in Bedugul' ), 'location' => 'Tabanan, Bali', 'duration' => $t( '1 hari', '1 day' ),
+			'description' => $t( 'Pura di tepi danau, kebun raya, dan pasar buah di jalan pulang.', 'A lakeside temple, the botanic garden, and a fruit market on the way back.' ),
+			'price_prefix' => $t( 'Mulai', 'From' ), 'price' => $price( '750.000' ), 'currency' => 'Rp', 'currency_place' => 'before',
+			'cta_label' => $t( 'Lihat tanggal', 'See dates' ), 'cta_link' => $link( '/widget/departure-dates/' ),
+		),
+	);
+	$card = function ( $tour, $extra = array() ) {
+		return array_merge( array_diff_key( $tour, array( '_id' => 1 ) ), $extra );
+	};
+	$days = array(
+		array( '_id' => 'd1', 'day_label' => $t( 'Hari 1', 'Day 1' ), 'day_title' => $t( 'Tiba di Ubud', 'Arrive in Ubud' ), 'location' => 'Ubud', 'summary' => $t( 'Jemput di bandara pukul 10.00, check-in pukul 14.00', 'Airport pickup at 10:00, check-in at 14:00' ), 'description' => $t( '<p>Sore hari jalan kaki di jalur Campuhan, makan malam di dekat pasar seni.</p>', '<p>An afternoon walk on the Campuhan ridge, dinner near the art market.</p>' ), 'image' => $img( 'rice' ) ),
+		array( '_id' => 'd2', 'day_label' => $t( 'Hari 2', 'Day 2' ), 'day_title' => $t( 'Sawah dan pura air', 'Rice fields and a water temple' ), 'location' => 'Tegallalang, Tampaksiring', 'summary' => $t( 'Berangkat 06.30, kembali sekitar 15.00', 'Leave at 06:30, back around 15:00' ), 'description' => $t( '<p>Pagi di sawah Tegallalang sebelum ramai, lalu ke pura Tirta Empul. Sarung disediakan.</p>', '<p>Tegallalang before the crowds, then the Tirta Empul temple. Sarongs provided.</p>' ) ),
+		array( '_id' => 'd3', 'day_label' => $t( 'Hari 3', 'Day 3' ), 'day_title' => $t( 'Danau Bratan dan pulang', 'Lake Bratan and home' ), 'location' => 'Bedugul', 'summary' => $t( 'Check-out 08.00, tiba di bandara sekitar 16.00', 'Check-out at 08:00, at the airport around 16:00' ), 'description' => $t( '<p>Mampir di pura Ulun Danu Beratan, lalu diantar ke bandara.</p>', '<p>A stop at Ulun Danu Beratan temple, then a drive to the airport.</p>' ), 'image' => $img( 'temple' ) ),
+	);
+	$demo_label = static fn( $id_text, $en_text ) => $text( '<p class="kls-demo-label">' . $t( $id_text, $en_text ) . '</p>' );
+
+	$demos = array(
+		'tour-card'           => array(
+			$inner( 'kls-split kls-split--top', array(
+				$inner( 'kls-plain', array( $demo_label( 'Foto di atas', 'Photo on top' ), $w( 'kla-tour-card', $card( $tours[0] ) ) ) ),
+				$inner( 'kls-plain', array( $demo_label( 'Dengan harga coret dan label', 'With a struck-through price and a label' ), $w( 'kla-tour-card', $card( $tours[1], array( 'label' => $t( 'Hemat 15%', 'Save 15%' ) ) ) ) ) ),
+			) ),
+			$demo_label( 'Foto di samping', 'Photo at the side' ),
+			$w( 'kla-tour-card', $card( $tours[2], array( 'layout' => 'side' ) ) ),
+		),
+		'tour-grid'           => array( $w( 'kla-tour-grid', array( 'tours' => $tours, 'lead' => 'yes', 'equal_height' => 'yes', 'columns' => '3', 'columns_tablet' => '2', 'columns_mobile' => '1' ) ) ),
+		'tour-itinerary'      => array(
+			$demo_label( 'Linimasa', 'Timeline' ),
+			$w( 'kla-tour-itinerary', array( 'presentation' => 'timeline', 'days' => $days ) ),
+			$demo_label( 'Akordeon', 'Accordion' ),
+			$w( 'kla-tour-itinerary', array( 'presentation' => 'accordion', 'open_first' => 'yes', 'days' => $days ) ),
+		),
+		'destination-gallery' => array( $w( 'kla-destination-gallery', array( 'images' => array_values( array_filter( array( $img( 'rice' ), $img( 'temple' ), $img( 'cliff' ), $img( 'volcano' ), $img( 'waterfall' ), $img( 'boat' ) ), static fn( $i ) => '' !== $i['id'] ) ), 'layout' => 'lead', 'link_to' => 'lightbox', 'show_captions' => 'yes' ) ) ),
+		'trip-facts'          => array( $w( 'kla-trip-facts', array( 'heading' => $t( 'Fakta perjalanan', 'Trip facts' ), 'facts' => array(
+			array( '_id' => 'a1', 'label' => $t( 'Durasi', 'Duration' ), 'value' => $t( '3 hari 2 malam', '3 days, 2 nights' ) ),
+			array( '_id' => 'a2', 'label' => $t( 'Ukuran grup', 'Group size' ), 'value' => $t( 'Paling banyak 8 orang', 'Up to 8 people' ) ),
+			array( '_id' => 'a3', 'label' => $t( 'Tingkat kesulitan', 'Difficulty' ), 'value' => $t( 'Ringan, jalan kaki 2 sampai 3 jam per hari', 'Easy, 2 to 3 hours of walking a day' ) ),
+			array( '_id' => 'a4', 'label' => $t( 'Titik jemput', 'Pickup' ), 'value' => $t( 'Bandara Ngurah Rai atau hotel di Ubud', 'Ngurah Rai airport or a hotel in Ubud' ) ),
+			array( '_id' => 'a5', 'label' => $t( 'Bahasa pemandu', 'Guide language' ), 'value' => $t( 'Indonesia, Inggris', 'Indonesian, English' ) ),
+			array( '_id' => 'a6', 'label' => $t( 'Usia minimum', 'Minimum age' ), 'value' => '' ),
+		) ) ) ),
+		'inclusions'          => array( $w( 'kla-inclusions', array(
+			'included_heading' => $t( 'Termasuk', 'Included' ),
+			'included_items'   => $t( "Hotel 2 malam\nSarapan\nMobil ber-AC dan sopir\nPemandu lokal\nTiket masuk di itinerary", "2 hotel nights\nBreakfast\nAir-conditioned car and driver\nLocal guide\nEntry tickets on the itinerary" ),
+			'excluded_heading' => $t( 'Tidak termasuk', 'Not included' ),
+			'excluded_items'   => $t( "Tiket pesawat\nMakan siang dan makan malam\nTip pemandu dan sopir", "Flights\nLunch and dinner\nTips for the guide and driver" ),
+		) ) ),
+		'best-time'           => array( $w( 'kla-best-time', array_merge(
+			array( 'heading' => $t( 'Waktu terbaik ke Bali', 'Best time to visit Bali' ), 'label_best' => $t( 'Terbaik', 'Best' ), 'label_good' => $t( 'Baik', 'Good' ), 'label_poor' => $t( 'Tidak disarankan', 'Not recommended' ), 'note_1' => $t( 'Puncak musim hujan', 'Peak of the rainy season' ), 'note_7' => $t( 'Musim kemarau, tempat wisata ramai', 'Dry season, busy sights' ), 'note_12' => $t( 'Hujan dan libur akhir tahun', 'Rain and year-end holidays' ) ),
+			array_combine( array_map( static fn( $m ) => 'month_' . $m, range( 1, 12 ) ), array( 'poor', 'poor', 'good', 'good', 'best', 'best', 'best', 'best', 'best', 'good', 'good', 'poor' ) )
+		) ) ),
+		'route-stops'         => array(
+			$demo_label( 'Atas ke bawah', 'Top to bottom' ),
+			$w( 'kla-route-stops', array( 'direction' => 'vertical', 'stops' => array(
+				array( '_id' => 's1', 'name' => $t( 'Bandara Ngurah Rai', 'Ngurah Rai airport' ), 'note' => $t( 'Penjemputan', 'Pickup' ), 'leg' => $t( '1 jam 15 menit dengan mobil', '1 hr 15 min by car' ) ),
+				array( '_id' => 's2', 'name' => 'Ubud', 'note' => $t( 'Menginap 2 malam', '2 nights' ), 'leg' => $t( '30 menit, 12 km', '30 min, 12 km' ) ),
+				array( '_id' => 's3', 'name' => 'Tegallalang', 'leg' => $t( '1 jam 30 menit, 55 km', '1 hr 30 min, 55 km' ) ),
+				array( '_id' => 's4', 'name' => $t( 'Danau Bratan', 'Lake Bratan' ), 'note' => $t( 'Pura Ulun Danu Beratan', 'Ulun Danu Beratan temple' ) ),
+			) ) ),
+			$demo_label( 'Kiri ke kanan', 'Left to right' ),
+			$w( 'kla-route-stops', array( 'direction' => 'horizontal', 'stops' => array(
+				array( '_id' => 's5', 'name' => 'Sanur', 'leg' => $t( '45 menit dengan kapal cepat', '45 min by fast boat' ) ),
+				array( '_id' => 's6', 'name' => $t( 'Pelabuhan Banjar Nyuh', 'Banjar Nyuh harbour' ), 'leg' => $t( '1 jam dengan mobil', '1 hr by car' ) ),
+				array( '_id' => 's7', 'name' => 'Kelingking' ),
+			) ) ),
+		),
+		'departure-dates'     => array( $w( 'kla-departure-dates', array(
+			'heading' => $t( 'Keberangkatan Sawah dan pura di Ubud', 'Departures: Rice fields and temples in Ubud' ), 'col_date' => $t( 'Tanggal', 'Dates' ), 'col_price' => $t( 'Harga', 'Price' ), 'col_status' => 'Status', 'cta_label' => $t( 'Tanya jadwal', 'Ask about this date' ), 'hide_past' => 'yes',
+			'departures' => array(
+				array( '_id' => 'p0', 'start' => gmdate( 'Y-m-d', strtotime( '-10 days' ) ), 'end' => gmdate( 'Y-m-d', strtotime( '-8 days' ) ), 'price' => 'Rp ' . $price( '2.450.000' ), 'status' => $t( 'Sudah lewat, tidak tampil', 'Past, not shown' ) ),
+				array( '_id' => 'p1', 'start' => gmdate( 'Y-m-d', strtotime( '+30 days' ) ), 'end' => gmdate( 'Y-m-d', strtotime( '+32 days' ) ), 'price' => 'Rp ' . $price( '2.450.000' ), 'status' => $t( 'Tersedia', 'Available' ), 'link' => $link( '/widget/whatsapp-cta/' ) ),
+				array( '_id' => 'p2', 'start' => gmdate( 'Y-m-d', strtotime( '+44 days' ) ), 'end' => gmdate( 'Y-m-d', strtotime( '+46 days' ) ), 'price' => 'Rp ' . $price( '2.450.000' ), 'status' => $t( 'Penuh', 'Full' ), 'closed' => 'yes', 'link' => $link( '/widget/whatsapp-cta/' ) ),
+				array( '_id' => 'p3', 'start' => gmdate( 'Y-m-d', strtotime( '+72 days' ) ), 'end' => gmdate( 'Y-m-d', strtotime( '+74 days' ) ), 'price' => 'Rp ' . $price( '2.650.000' ), 'status' => $t( 'Tersedia, musim libur', 'Available, holiday season' ), 'link' => $link( '/widget/whatsapp-cta/' ) ),
+			),
+		) ) ),
+		'packing-checklist'   => array( $w( 'kla-packing-checklist', array( 'heading' => $t( 'Barang bawaan', 'What to pack' ), 'reset_label' => $t( 'Hapus semua centang', 'Clear all ticks' ), 'groups' => array(
+			array( '_id' => 'g1', 'group' => $t( 'Pakaian', 'Clothing' ), 'items' => $t( "Jaket hujan tipis\nSepatu untuk jalan kaki\nTopi\nSarung untuk masuk pura", "Light rain jacket\nWalking shoes\nHat\nSarong for temple visits" ) ),
+			array( '_id' => 'g2', 'group' => $t( 'Lain-lain', 'Other' ), 'items' => $t( "Tabir surya\nBotol minum\nObat pribadi\nUang tunai pecahan kecil", "Sunscreen\nWater bottle\nPersonal medicine\nSmall cash notes" ) ),
+		) ) ) ),
+		'pricing-table'       => array( $inner( 'kls-split kls-split--top', array(
+			$w( 'kla-pricing-table', array( 'plan_name' => $t( 'Gabung grup', 'Join a group' ), 'description' => $t( 'Berangkat bersama tamu lain di tanggal yang sudah ada.', 'Travel with other guests on a set date.' ), 'price' => $price( '2.450.000' ), 'currency' => 'Rp', 'period' => $t( 'per orang', 'per person' ), 'cta_label' => $t( 'Lihat tanggal', 'See dates' ), 'cta_link' => $link( '/widget/departure-dates/' ),
+				'features' => array( array( '_id' => 'f1', 'text' => $t( 'Hotel dan sarapan', 'Hotel and breakfast' ), 'included' => 'yes' ), array( '_id' => 'f2', 'text' => $t( 'Pemandu lokal', 'Local guide' ), 'included' => 'yes' ), array( '_id' => 'f3', 'text' => $t( 'Atur jadwal sendiri', 'Choose your own schedule' ), 'included' => '' ) ) ) ),
+			$w( 'kla-pricing-table', array( 'plan_name' => $t( 'Privat', 'Private' ), 'description' => $t( 'Hanya rombonganmu, tanggal dan jam bebas.', 'Just your group, any date and time.' ), 'price' => $price( '3.900.000' ), 'currency' => 'Rp', 'period' => $t( 'per orang, minimal 2', 'per person, minimum 2' ), 'highlight' => 'yes', 'highlight_label' => $t( 'Bisa atur jadwal', 'Flexible dates' ), 'cta_label' => $t( 'Tanya lewat WhatsApp', 'Ask on WhatsApp' ), 'cta_link' => $link( '/widget/whatsapp-cta/' ), 'note' => $t( 'Harga untuk 2 orang. Rombongan lebih besar, harga per orang turun.', 'Price for 2 people. Larger groups pay less per person.' ),
+				'features' => array( array( '_id' => 'f4', 'text' => $t( 'Hotel dan sarapan', 'Hotel and breakfast' ), 'included' => 'yes' ), array( '_id' => 'f5', 'text' => $t( 'Pemandu lokal', 'Local guide' ), 'included' => 'yes' ), array( '_id' => 'f6', 'text' => $t( 'Atur jadwal sendiri', 'Choose your own schedule' ), 'included' => 'yes' ) ) ) ),
+		) ) ),
+		'whatsapp-cta'        => array(
+			$w( 'kla-whatsapp-cta', array( 'phone' => '62 899 9999 6698', 'message' => $t( 'Halo Karyalokart, saya mau tanya soal Karyalokart Addons.', 'Hi Karyalokart, I have a question about Karyalokart Addons.' ), 'label' => $t( 'Tanya Karyalokart lewat WhatsApp', 'Ask Karyalokart on WhatsApp' ) ) ),
+			$text( '<p class="kls-demo-caption">' . $t( 'Tombol ini sungguhan: membuka chat WhatsApp ke Karyalokart.', 'This button is real: it opens a WhatsApp chat with Karyalokart.' ) . '</p>' ),
+		),
+		'image-comparison'    => array( $w( 'kla-image-comparison', array( 'first_image' => $img( 'compare_bw' ), 'second_image' => $img( 'compare' ), 'first_label' => $t( 'Hitam putih', 'Black and white' ), 'second_label' => $t( 'Warna', 'Colour' ), 'start' => array( 'unit' => '%', 'size' => 50 ) ) ) ),
+		'faq-accordion'       => array( $w( 'kla-faq-accordion', array( 'open_first' => 'yes', 'exclusive' => 'yes', 'schema' => 'yes', 'items' => array(
+			array( '_id' => 'q1', 'question' => $t( 'Apakah butuh Elementor Pro?', 'Do I need Elementor Pro?' ), 'answer' => $t( '<p>Tidak. Keempat belas widget berjalan dengan Elementor versi gratis.</p>', '<p>No. All fourteen widgets run on the free version of Elementor.</p>' ) ),
+			array( '_id' => 'q2', 'question' => $t( 'Tombol WhatsApp tidak muncul di halaman. Kenapa?', 'The WhatsApp button does not show on the page. Why?' ), 'answer' => $t( '<p>Tombol baru tampil setelah nomornya valid. Awali dengan kode negara dan buang angka 0 di depan nomor, misalnya 62 812 untuk nomor ponsel Indonesia. Di editor Elementor, widget menampilkan pesan tentang apa yang perlu diperbaiki.</p>', '<p>The button only shows once the number is valid. Start with the country code and drop the leading 0, for example 62 812 for an Indonesian mobile number. In the Elementor editor, the widget shows a message about what to fix.</p>' ) ),
+			array( '_id' => 'q3', 'question' => $t( 'Dari mana teks alternatif dan keterangan foto galeri?', 'Where do the gallery alt text and captions come from?' ), 'answer' => $t( '<p>Dari tiap foto di Media Library. Ubah fotonya di sana, galeri ikut berubah di semua halaman yang memakainya.</p>', '<p>From each photo in the Media Library. Change them there and the gallery updates on every page that uses it.</p>' ) ),
+			array( '_id' => 'q4', 'question' => $t( 'Bisakah Tour Grid mengambil tur dari post?', 'Can Tour Grid pull tours from posts?' ), 'answer' => $t( '<p>Belum di versi ini. Tur diketik langsung di widget.</p>', '<p>Not in this version. Tours are typed straight into the widget.</p>' ) ),
+		) ) ) ),
+	);
+
+	// ------------------------------------------------------------ home
+	$compare_hero = $w( 'kla-image-comparison', array( 'first_image' => $img( 'compare_dark' ), 'second_image' => $img( 'compare' ), 'first_label' => $t( 'Gelap', 'Dark' ), 'second_label' => $t( 'Cerah', 'Bright' ), 'start' => array( 'unit' => '%', 'size' => 50 ) ) );
+	$example      = function ( $slug, $widgets, $size = '' ) use ( $inner, $sc ) {
+		return $inner( 'kls-card' . ( $size ? ' kls-card--' . $size : '' ), array_merge( array( $sc( '[kls_card slug="' . $slug . '"]' ) ), $widgets ) );
+	};
+	$head         = static fn( $anchor, $title, $lead = '' ) => '[kls_section_head id="' . $anchor . '" title="' . esc_attr( $title ) . '"' . ( $lead ? ' lead="' . esc_attr( $lead ) . '"' : '' ) . ']';
+
+	$home = $save(
+		$t( 'beranda', 'en' ),
+		'Karyalokart Addons for Elementor',
+		$t( '14 widget Elementor gratis dan open source untuk situs travel dan usaha kecil: kartu tur, itinerary, tanggal keberangkatan, tabel harga, FAQ dan lainnya.', '14 free, open-source Elementor widgets for travel and small-business sites: tour cards, itineraries, departure dates, pricing tables, FAQs and more.' ),
+		array(
+			$box( 'kls-section kls-section--first', array( $sc( '[kls_hero]' ) ) ),
+			$box( 'kls-section kls-highlight', array(
+				$inner( 'kls-frame', array(
+					$compare_hero,
+					$text( '<p class="kls-frame-caption"><span>' . $t( '<strong>Image Comparison</strong>, salah satu dari 14 widget. Geser garisnya dari gelap ke cerah.', '<strong>Image Comparison</strong>, one of the 14 widgets. Drag the line from dark to bright.' ) . '</span><span>' . $t( 'Bisa pakai mouse, sentuhan, atau tombol panah.', 'Works with a mouse, touch, or the arrow keys.' ) . '</span></p>' ),
 				) ),
 			) ),
-		),
-		$index,
-		$order
+			$box( 'kls-section', array(
+				$sc( $head( $t( 'ikon', 'icons' ), $t( '14 ikon, satu untuk tiap widget', '14 icons, one for each widget' ), $t( 'Setelah plugin aktif, kategori Karyalokart muncul di panel widget Elementor dengan ikon-ikon ini. Klik ikonnya untuk melihat demo widgetnya.', 'Once the plugin is active, a Karyalokart category with these icons appears in the Elementor widget panel. Click an icon to see that widget\'s demo.' ) ) ),
+				$sc( '[kls_panel]' ),
+			) ),
+			$box( 'kls-section kls-examples', array(
+				$inner( 'kls-plain kls-section-head-wrap', array( $sc( $head( $t( 'contoh', 'examples' ), $t( 'Coba langsung di sini', 'Try them right here' ), $t( 'Kartu di bawah ini berisi widget aslinya, bukan gambar. Centang, buka tutup, klik tombolnya.', 'These cards hold the real widgets, not pictures. Tick the boxes, open the answers, press the buttons.' ) ) ) ) ),
+				$example( 'tour-card', array( $w( 'kla-tour-card', $card( $tours[0] ) ) ), 'tall' ),
+				$example( 'best-time', array( $demos['best-time'][0] ), 'wide' ),
+				$example( 'faq-accordion', array( $demos['faq-accordion'][0] ), 'wide' ),
+				$example( 'packing-checklist', array( $w( 'kla-packing-checklist', array( 'heading' => '', 'reset_label' => $t( 'Hapus semua centang', 'Clear all ticks' ), 'columns' => '1', 'groups' => array( array( '_id' => 'g9', 'group' => $t( 'Pakaian', 'Clothing' ), 'items' => $t( "Jaket hujan tipis\nSepatu untuk jalan kaki\nSarung untuk masuk pura", "Light rain jacket\nWalking shoes\nSarong for temple visits" ) ) ) ) ) ) ),
+				$example( 'pricing-table', array( $w( 'kla-pricing-table', array( 'plan_name' => $t( 'Privat', 'Private' ), 'description' => $t( 'Hanya rombonganmu, tanggal dan jam bebas.', 'Just your group, any date and time.' ), 'price' => $price( '3.900.000' ), 'currency' => 'Rp', 'period' => $t( 'per orang', 'per person' ), 'cta_label' => $t( 'Lihat demo lengkap', 'See the full demo' ), 'cta_link' => $link( '/widget/pricing-table/' ),
+					'features' => array( array( '_id' => 'f7', 'text' => $t( 'Hotel dan sarapan', 'Hotel and breakfast' ), 'included' => 'yes' ), array( '_id' => 'f8', 'text' => $t( 'Pemandu lokal', 'Local guide' ), 'included' => 'yes' ), array( '_id' => 'f9', 'text' => $t( 'Tiket pesawat', 'Flights' ), 'included' => '' ) ) ) ) ) ),
+				$example( 'trip-facts', array( $w( 'kla-trip-facts', array( 'columns' => '2', 'facts' => array(
+					array( '_id' => 'b1', 'label' => $t( 'Durasi', 'Duration' ), 'value' => $t( '3 hari 2 malam', '3 days, 2 nights' ) ),
+					array( '_id' => 'b2', 'label' => $t( 'Ukuran grup', 'Group size' ), 'value' => $t( 'Paling banyak 8 orang', 'Up to 8 people' ) ),
+					array( '_id' => 'b3', 'label' => $t( 'Tingkat kesulitan', 'Difficulty' ), 'value' => $t( 'Ringan', 'Easy' ) ),
+					array( '_id' => 'b4', 'label' => $t( 'Bahasa pemandu', 'Guide language' ), 'value' => $t( 'Indonesia, Inggris', 'Indonesian, English' ) ),
+				) ) ) ) ),
+				$example( 'route-stops', array( $demos['route-stops'][3] ), 'wide' ),
+				$example( 'whatsapp-cta', array( $demos['whatsapp-cta'][0], $demos['whatsapp-cta'][1] ) ),
+			) ),
+			$box( 'kls-section', array(
+				$sc( $head( $t( 'widget', 'widgets' ), $t( 'Semua widget', 'All widgets' ), $t( 'Sepuluh untuk travel, empat untuk usaha apa pun. Tiap widget punya halaman sendiri berisi widget aslinya.', 'Ten for travel, four for any business. Each widget has its own page with the real widget on it.' ) ) ),
+				$sc( '[kls_catalog]' ),
+			) ),
+			$box( 'kls-section kls-split', array(
+				$sc( '[kls_scope]' ),
+				$inner( 'kls-card kls-card--pad', array( $w( 'kla-inclusions', array(
+					'included_heading' => $t( 'Yang dikerjakan', 'What it does' ),
+					'included_items'   => $t( "Menambah kategori Karyalokart berisi 14 widget di panel Elementor\nMemberi tiap widget ikon sendiri di panel\nMengikuti font dan warna tema\nMematikan widget yang tidak dipakai beserta CSS dan JavaScript-nya\nBerjalan dengan Elementor versi gratis", "Adds a Karyalokart category with 14 widgets to the Elementor panel\nGives every widget its own icon in the panel\nFollows your theme's fonts and colours\nTurns off unused widgets along with their CSS and JavaScript\nRuns on the free version of Elementor" ),
+					'excluded_heading' => $t( 'Yang tidak dikerjakan', 'What it does not do' ),
+					'excluded_items'   => $t( "Menerima pemesanan atau pembayaran\nMenyimpan data pengunjung\nMemanggil layanan luar atau menambah tracking\nMemuat font web atau memaksakan warna brand\nMengisi contoh tur, harga, rating atau ulasan sendiri", "Take bookings or payments\nStore visitor data\nCall outside services or add tracking\nLoad web fonts or force brand colours\nInvent sample tours, prices, ratings or reviews" ),
+				) ) ) ),
+			) ),
+			$box( 'kls-section', array(
+				$sc( $head( $t( 'cara-pasang', 'install' ), $t( 'Cara pasang', 'How to install' ), $t( 'Empat langkah, sekitar dua menit.', 'Four steps, about two minutes.' ) ) ),
+				$sc( '[kls_install]' ),
+			) ),
+			$box( 'kls-section kls-section--last', array(
+				$sc( $head( 'changelog', 'Changelog' ) ),
+				$sc( '[kls_changelog]' ),
+			) ),
+		)
 	);
+	$home_ids[ $lang ] = $home;
+
+	// ------------------------------------------------------------ widget index and demo pages
+	$index = $save(
+		$t( 'widget', 'widgets' ),
+		$t( 'Semua widget', 'All widgets' ),
+		$t( 'Daftar 14 widget Karyalokart Addons, masing-masing dengan halaman demo berisi widget aslinya.', 'The 14 Karyalokart Addons widgets, each with a demo page that holds the real widget.' ),
+		array( $box( 'kls-section kls-section--first kls-section--last', array( $sc( '[kls_widget_index]' ) ) ) ),
+		'en' === $lang ? $home : 0
+	);
+
+	$order = 0;
+	foreach ( kls_widgets() as $slug => $info ) {
+		$order++;
+		$save(
+			$slug,
+			$info['name'],
+			$info['lead'],
+			array(
+				$box( 'kls-section kls-section--first kls-section--last kls-docs', array(
+					$sc( '[kls_sidebar]' ),
+					$inner( 'kls-plain kls-docs-main', array(
+						$sc( '[kls_demo_head]' ),
+						$inner( 'kls-preview', $demos[ $slug ] ),
+						$sc( '[kls_demo_info]' ),
+					) ),
+				) ),
+			),
+			$index,
+			$order
+		);
+	}
 }
+unset( $GLOBALS['kls_lang'] );
 
 update_option( 'show_on_front', 'page' );
-update_option( 'page_on_front', $home );
+update_option( 'page_on_front', $home_ids['id'] );
 update_option( 'elementor_disable_color_schemes', 'yes' );
 update_option( 'elementor_disable_typography_schemes', 'yes' );
 \Elementor\Plugin::$instance->files_manager->clear_cache();
