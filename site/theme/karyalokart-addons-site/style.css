@@ -1,0 +1,423 @@
+/*
+Theme Name: Karyalokart Addons Site
+Template: hello-elementor
+Description: Child theme for addons.karyalokart.com, the home of Karyalokart Addons for Elementor.
+Author: Karyalokart
+Author URI: https://karyalokart.com/
+Version: 1.1.0
+License: GPL-2.0-or-later
+Text Domain: karyalokart-addons-site
+*/
+
+/*
+ * Design read: product page plus live widget catalogue for WordPress site builders, in a
+ * shadcn/ui-inspired component-library language (asked for by the owner), dial ENERGY 2 / RHYTHM 2 / MOTION 1.
+ *
+ * Decisions (one line each, antislop R-31):
+ * - Zinc neutrals with thin borders and 12px cards: the component-library look the owner asked for; it lets the
+ *   live widgets read as "components" you can pick up.
+ * - Karyalokart yellow #FFE52A is the brand colour and the one accent: download buttons, the icon chips, the active
+ *   item, and one full-width yellow band behind the hero comparison, echoing the yellow blocks on karyalokart.com.
+ *   The band is the single focal point of the home page.
+ * - Geist for text, Geist Mono for versions and widget IDs: the shadcn face, and mono for things people copy.
+ * - Light only (R-21): the owner wants the bright Karyalokart look; a dark mode would drop the brand's yellow-on-white.
+ * - Example cards are a mixed-size grid because the widgets inside really are different sizes (R-05, R-14).
+ * - One hard ink offset shadow, on the hero frame only (R-12): lifts the focal demo off the yellow band, print-style.
+ * - Motion: hover colour changes only (MOTION 1). No entrance animations.
+ */
+
+@font-face { font-family: "Geist"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("fonts/geist.woff2") format("woff2"); }
+@font-face { font-family: "Geist Mono"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("fonts/geist-mono.woff2") format("woff2"); }
+
+:root {
+	--bg: #ffffff;
+	--fg: #09090b;
+	--muted: #f4f4f5;
+	--muted-fg: #52525b;
+	--border: #e4e4e7;
+	--card: #ffffff;
+	--primary: #18181b;
+	--primary-fg: #fafafa;
+	--brand: #ffe52a;
+	--brand-hover: #f5d900;
+	--brand-fg: #18181b;
+	--ring: #18181b;
+	--radius: 0.75rem;
+	--radius-sm: 0.5rem;
+	--width: 76rem;
+	--gutter: clamp(1rem, 4vw, 2rem);
+	--section: clamp(4rem, 9vw, 7rem);
+	--brand-soft: #fff7bf;
+	color-scheme: light;
+}
+
+html { scroll-padding-top: 5rem; }
+body {
+	background: var(--bg);
+	color: var(--fg);
+	font-family: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+	font-size: 1rem;
+	line-height: 1.6;
+	-webkit-font-smoothing: antialiased;
+	font-feature-settings: "ss01" on;
+}
+::selection { background: var(--brand); color: var(--brand-fg); }
+h1, h2, h3 { color: var(--fg); font-family: inherit; line-height: 1.15; margin: 0 0 0.5em; letter-spacing: -0.025em; }
+h1 { font-size: clamp(2.25rem, 1.3rem + 4.2vw, 4.25rem); font-weight: 700; letter-spacing: -0.04em; }
+h2 { font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.5rem); font-weight: 650; }
+h3 { font-size: 1.125rem; font-weight: 600; letter-spacing: -0.01em; }
+p { margin: 0 0 1em; }
+a { color: var(--fg); text-decoration-color: color-mix(in srgb, var(--fg) 40%, transparent); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+a:hover { text-decoration-color: var(--fg); }
+a, button, summary, label[for], [role="button"], input[type="checkbox"] { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; border-radius: 4px; }
+code, .kls-mono { font-family: "Geist Mono", ui-monospace, monospace; font-size: 0.875em; }
+code { background: var(--muted); border: 1px solid var(--border); padding: 0.1em 0.4em; border-radius: 0.375rem; overflow-wrap: anywhere; }
+img { max-width: 100%; height: auto; }
+.skip-link:focus { background: var(--brand); color: var(--brand-fg); }
+
+/* Elementor content inherits the site text colour. */
+.elementor, .elementor-widget-container { color: var(--fg); }
+
+/* Buttons */
+.kls-button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5rem;
+	min-height: 44px;
+	padding: 0.55rem 1.1rem;
+	border: 1px solid transparent;
+	border-radius: var(--radius-sm);
+	font-size: 0.9375rem;
+	font-weight: 550;
+	line-height: 1.2;
+	text-decoration: none;
+	transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.kls-button--sm { min-height: 44px; padding: 0.4rem 0.9rem; font-size: 0.875rem; }
+.kls-button--brand { background: var(--brand); color: var(--brand-fg); }
+.kls-button--brand:hover { background: var(--brand-hover); }
+.kls-button--brand:active { background: #e6cb00; }
+.kls-button--outline { background: var(--bg); color: var(--fg); border-color: var(--border); font: inherit; font-size: 0.9375rem; font-weight: 550; }
+.kls-button--outline:hover { background: var(--muted); }
+.kls-button--outline:active { background: color-mix(in srgb, var(--muted) 60%, var(--border)); }
+.kls-icon-button {
+	display: inline-grid;
+	place-items: center;
+	width: 44px;
+	height: 44px;
+	border: 1px solid var(--border);
+	border-radius: var(--radius-sm);
+	background: var(--bg);
+	color: var(--fg);
+	padding: 0;
+}
+.kls-icon-button:hover { background: var(--muted); }
+
+.kls-logo { display: inline-block; line-height: 0; }
+.kls-logo img { width: 72px; height: auto; }
+
+/* Header */
+.kls-header {
+	position: sticky;
+	top: 0;
+	z-index: 50;
+	background: color-mix(in srgb, var(--bg) 85%, transparent);
+	backdrop-filter: saturate(1.4) blur(10px);
+	border-bottom: 1px solid var(--border);
+}
+.admin-bar .kls-header { top: 32px; }
+.kls-header__inner {
+	max-width: var(--width);
+	margin: 0 auto;
+	padding: 0.5rem var(--gutter);
+	display: flex;
+	align-items: center;
+	gap: 0.75rem 1.5rem;
+	flex-wrap: wrap;
+	min-height: 64px;
+}
+.kls-brand { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; min-height: 44px; margin-right: auto; }
+.kls-brand__sep { color: var(--border); font-size: 1.5rem; font-weight: 300; }
+.kls-brand__product { font-weight: 600; font-size: 1rem; letter-spacing: -0.01em; }
+.kls-header__tools { display: flex; gap: 0.5rem; order: 3; }
+.kls-nav ul { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: 0.25rem; }
+.kls-nav a:not(.kls-button) {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	padding: 0 0.75rem;
+	border-radius: var(--radius-sm);
+	color: var(--muted-fg);
+	font-size: 0.9375rem;
+	font-weight: 500;
+	text-decoration: none;
+}
+.kls-nav a:not(.kls-button):hover { color: var(--fg); background: var(--muted); }
+.kls-nav a[aria-current="page"] { color: var(--fg); box-shadow: inset 0 -2px 0 var(--brand); border-radius: 0; }
+.kls-nav__cta { margin-left: 0.5rem; }
+.kls-menu-toggle { display: none; }
+
+@media (max-width: 47.99rem) {
+	.admin-bar .kls-header { top: 0; }
+	.kls-header { position: static; }
+	.kls-js .kls-menu-toggle { display: inline-flex; }
+	.kls-js .kls-menu-toggle[aria-expanded="true"] { background: var(--muted); }
+	.kls-js .kls-nav { display: none; flex-basis: 100%; order: 4; }
+	.kls-js .kls-nav.is-open { display: block; }
+	.kls-nav { flex-basis: 100%; order: 4; }
+	.kls-nav ul { flex-direction: column; align-items: stretch; padding-bottom: 0.75rem; }
+	.kls-nav a:not(.kls-button) { padding: 0 0.5rem; }
+	.kls-nav__cta { margin: 0.5rem 0 0; }
+	.kls-nav__cta .kls-button { width: 100%; }
+}
+
+/* Sections built by site/build-site.php. Elementor containers read these custom properties. */
+.e-con.kls-section { --padding-top: var(--section); --padding-bottom: 0; --padding-left: var(--gutter); --padding-right: var(--gutter); --content-width: var(--width); --gap: 2rem; --row-gap: 2rem; --column-gap: 2rem; }
+.e-con.kls-section--first { --padding-top: clamp(3rem, 7vw, 5.5rem); }
+.e-con.kls-section--last { --padding-bottom: var(--section); }
+.e-con.kls-plain { --padding-top: 0; --padding-bottom: 0; --padding-left: 0; --padding-right: 0; --gap: 1rem; --row-gap: 1rem; }
+.e-con.kls-split > .e-con-inner,
+.e-con-full.kls-split {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+	gap: clamp(2rem, 5vw, 4rem);
+	align-items: start;
+}
+/* Side-by-side demos inside a preview box: narrower columns so two cards fit next to each other. */
+.kls-preview .e-con-full.kls-split { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1.5rem; }
+
+/* Cards */
+.e-con.kls-card,
+.kls-card {
+	--padding-top: 0;
+	--padding-bottom: 1.5rem;
+	--padding-left: 1.5rem;
+	--padding-right: 1.5rem;
+	--gap: 1.25rem;
+	--row-gap: 1.25rem;
+	background: var(--card);
+	border: 1px solid var(--border);
+	border-radius: var(--radius);
+	min-width: 0;
+}
+.e-con.kls-card--pad { --padding-top: 1.5rem; }
+.kls-card__head {
+	display: flex;
+	align-items: center;
+	gap: 0.6rem;
+	margin: 0 -1.5rem;
+	padding: 0.85rem 1.5rem;
+	border-bottom: 1px solid var(--border);
+	font-size: 0.875rem;
+}
+.kls-card__head .kls-icon { width: 28px; height: 28px; padding: 4px; border-radius: 0.375rem; background: var(--brand); color: var(--brand-fg); }
+.kls-card__name { font-weight: 600; }
+.kls-card__link { margin-left: auto; color: var(--muted-fg); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; padding: 0 0.25rem; margin-block: -0.6rem; }
+.kls-card__link:hover { color: var(--fg); text-decoration: underline; }
+
+/* Home: hero */
+.kls-hero { max-width: 52rem; margin: 0 auto; text-align: center; }
+.kls-byline { display: inline-flex; align-items: center; gap: 0.6rem; color: var(--muted-fg); font-size: 0.9375rem; margin-bottom: 1.5rem; }
+.kls-byline a { display: inline-flex; align-items: center; min-height: 44px; }
+.kls-logo--inline img { width: 64px; }
+.kls-hero__title { margin-bottom: 1.25rem; text-wrap: balance; }
+.kls-lead { font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem); color: var(--muted-fg); line-height: 1.55; text-wrap: pretty; }
+.kls-hero .kls-lead { max-width: 40rem; margin-inline: auto; }
+.kls-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin: 2rem 0 1.5rem; }
+.kls-meta { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin: 0; font-family: "Geist Mono", ui-monospace, monospace; font-size: 0.8125rem; color: var(--muted-fg); }
+.kls-meta > * { display: inline-flex; align-items: center; padding: 0.2rem 0.7rem; border: 1px solid var(--border); border-radius: 999px; background: var(--bg); }
+.kls-meta a { position: relative; color: var(--fg); text-decoration: none; border-color: var(--fg); }
+.kls-meta a::after { content: ""; position: absolute; inset: -0.6rem -0.25rem; }
+.kls-meta a:hover { background: var(--brand); }
+
+/* Home: highlight comparison on a full-width yellow band, the page's one focal point. */
+.e-con.kls-highlight {
+	--padding-top: clamp(2.5rem, 6vw, 4.5rem);
+	--padding-bottom: clamp(2.5rem, 6vw, 4.5rem);
+	margin-top: clamp(2.5rem, 6vw, 4rem);
+	background: var(--brand);
+}
+.e-con.kls-frame {
+	--padding-top: 0.5rem; --padding-bottom: 0.5rem; --padding-left: 0.5rem; --padding-right: 0.5rem; --gap: 0;
+	position: relative;
+	z-index: 1;
+	background: var(--card);
+	border: 1px solid var(--fg);
+	border-radius: calc(var(--radius) + 0.5rem);
+	box-shadow: 0.5rem 0.5rem 0 var(--fg);
+	overflow: hidden;
+}
+.e-con.kls-frame .kla-compare, .e-con.kls-frame img { border-radius: var(--radius); }
+.kls-frame-caption { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem 1rem; padding: 0.75rem 0.5rem 0.25rem; font-size: 0.875rem; color: var(--muted-fg); }
+.kls-frame-caption strong { color: var(--fg); font-weight: 600; }
+
+/* Home: example cards. Spans follow the real size of each widget. */
+.e-con.kls-examples > .e-con-inner {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+	grid-auto-flow: dense;
+	gap: 1rem;
+	align-items: start;
+}
+.e-con.kls-examples > .e-con-inner > .kls-section-head-wrap { grid-column: 1 / -1; }
+@media (min-width: 64rem) {
+	.e-con.kls-examples > .e-con-inner { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+	.e-con.kls-card--wide { grid-column: span 2; }
+	.e-con.kls-card--tall { grid-row: span 2; }
+}
+.kls-section-head { max-width: 44rem; margin-bottom: 0.5rem; }
+.kls-section-head h2 { margin-bottom: 0.4rem; }
+
+/* Catalogue */
+.kls-group + .kls-group { margin-top: 3rem; }
+.kls-group__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 1rem; margin-bottom: 1rem; }
+.kls-group__head h3 { font-size: 1.25rem; margin: 0; }
+.kls-group__head p { margin: 0; color: var(--muted-fg); font-size: 0.9375rem; }
+.kls-tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); gap: 0.75rem; }
+.kls-tile {
+	display: grid;
+	grid-template-columns: 28px 1fr;
+	gap: 0.15rem 0.85rem;
+	height: 100%;
+	padding: 1rem 1.1rem;
+	border: 1px solid var(--border);
+	border-radius: var(--radius);
+	background: var(--card);
+	text-decoration: none;
+	transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.kls-tile:hover { background: var(--muted); border-color: color-mix(in srgb, var(--fg) 25%, var(--border)); }
+.kls-tile { grid-template-columns: 40px 1fr; }
+.kls-tile .kls-icon { grid-row: span 2; width: 40px; height: 40px; padding: 7px; border-radius: var(--radius-sm); background: var(--brand-soft); color: var(--brand-fg); }
+.kls-tile:hover .kls-icon { background: var(--brand); }
+.kls-tile__name { font-weight: 600; }
+.kls-tile__short { color: var(--muted-fg); font-size: 0.875rem; line-height: 1.45; }
+.kls-icon { display: block; width: 32px; height: 32px; color: var(--fg); }
+
+/* Scope, install, changelog */
+.kls-scope .kls-lead { max-width: 32rem; }
+.kls-note { color: var(--muted-fg); font-size: 0.9375rem; }
+.kls-steps { list-style: none; counter-reset: step; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1rem; }
+.kls-steps li { counter-increment: step; position: relative; padding: 1.25rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); color: var(--muted-fg); font-size: 0.9375rem; }
+.kls-steps li::before {
+	content: counter(step);
+	display: inline-grid;
+	place-items: center;
+	width: 2rem;
+	height: 2rem;
+	margin-bottom: 1rem;
+	border-radius: 999px;
+	background: var(--muted);
+	border: 1px solid var(--border);
+	color: var(--fg);
+	font-family: "Geist Mono", ui-monospace, monospace;
+	font-size: 0.875rem;
+	font-weight: 600;
+}
+.kls-steps__title { display: block; color: var(--fg); font-weight: 600; font-size: 1rem; margin-bottom: 0.25rem; }
+.kls-install__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 1.5rem; }
+.kls-install__foot .kls-note { flex: 1 1 24rem; margin: 0; }
+.kls-changelog { max-width: 48rem; }
+.kls-release { display: grid; grid-template-columns: 7rem 1fr; gap: 0.5rem 1.5rem; padding: 1.25rem 0; border-top: 1px solid var(--border); }
+.kls-release h3 { margin: 0; font-size: 1rem; }
+.kls-release ul { margin: 0; padding-left: 1.1rem; color: var(--muted-fg); }
+.kls-release li + li { margin-top: 0.35rem; }
+@media (max-width: 35rem) { .kls-release { grid-template-columns: 1fr; } }
+
+/* Widget pages: docs layout with a widget list. */
+.e-con.kls-docs > .e-con-inner { display: grid; grid-template-columns: 1fr; gap: 2rem; }
+@media (min-width: 64rem) {
+	.e-con.kls-docs > .e-con-inner { grid-template-columns: 14rem minmax(0, 1fr); gap: 3.5rem; }
+	.e-con.kls-docs .kls-sidebar { position: sticky; top: 6rem; }
+}
+.e-con.kls-docs-main { --gap: 2rem; --row-gap: 2rem; min-width: 0; }
+.kls-sidebar { border: 1px solid var(--border); border-radius: var(--radius); padding: 0.25rem 1rem; }
+.kls-sidebar summary { min-height: 44px; display: flex; align-items: center; font-weight: 600; font-size: 0.9375rem; }
+.kls-sidebar ul { list-style: none; margin: 0 0 0.75rem; padding: 0; }
+.kls-sidebar__group { margin: 0.75rem 0 0.25rem; font-size: 0.8125rem; font-weight: 600; color: var(--muted-fg); }
+.kls-sidebar a { display: flex; align-items: center; min-height: 36px; padding: 0 0.6rem; border-radius: var(--radius-sm); color: var(--muted-fg); font-size: 0.9375rem; text-decoration: none; }
+.kls-sidebar a:hover { color: var(--fg); background: var(--muted); }
+.kls-sidebar a[aria-current="page"] { color: var(--brand-fg); background: var(--brand-soft); font-weight: 600; box-shadow: inset 3px 0 0 var(--brand); }
+@media (min-width: 64rem) {
+	.kls-sidebar { border: 0; padding: 0; }
+	.kls-sidebar summary { pointer-events: none; list-style: none; color: var(--fg); }
+	.kls-sidebar summary::-webkit-details-marker { display: none; }
+}
+@media (pointer: coarse) { .kls-sidebar a { min-height: 44px; } }
+
+.kls-crumbs { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; color: var(--muted-fg); font-size: 0.875rem; margin-bottom: 0.75rem; }
+.kls-crumbs a { color: var(--muted-fg); min-height: 44px; display: inline-flex; align-items: center; }
+.kls-crumbs a:hover { color: var(--fg); }
+.kls-demo-head h1 { font-size: clamp(2rem, 1.5rem + 2vw, 2.75rem); letter-spacing: -0.035em; }
+.kls-demo-head .kls-lead { max-width: 42rem; }
+.kls-preview-label { display: flex; align-items: center; gap: 0.75rem; margin: 1.75rem 0 0; font-size: 0.875rem; font-weight: 600; }
+.kls-preview-label .kls-mono { font-weight: 400; color: var(--muted-fg); }
+.e-con.kls-preview {
+	--padding-top: clamp(1.5rem, 4vw, 2.5rem); --padding-bottom: clamp(1.5rem, 4vw, 2.5rem); --padding-left: clamp(1rem, 4vw, 2.5rem); --padding-right: clamp(1rem, 4vw, 2.5rem);
+	--gap: 1.5rem; --row-gap: 1.5rem;
+	border: 1px solid var(--border);
+	border-radius: var(--radius);
+	background: var(--card);
+	min-width: 0;
+}
+.kls-demo-label { margin: 0; font-size: 0.8125rem; font-weight: 600; color: var(--muted-fg); }
+.kls-demo-caption { margin: 0; font-size: 0.875rem; color: var(--muted-fg); }
+.kls-demo-info { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 0 2.5rem; }
+.kls-demo-info > .kls-note { grid-column: 1 / -1; margin-top: -1rem; }
+.kls-demo-info section { padding-top: 1rem; border-top: 1px solid var(--border); margin-bottom: 1.5rem; }
+.kls-demo-info h2 { font-size: 1rem; letter-spacing: -0.01em; }
+.kls-demo-info ul { margin: 0; padding-left: 1.1rem; color: var(--muted-fg); font-size: 0.9375rem; }
+.kls-demo-info li + li { margin-top: 0.35rem; }
+.kls-pager { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1rem; margin-top: 0.5rem; }
+.kls-pager a {
+	display: flex;
+	flex-direction: column;
+	gap: 0.15rem;
+	padding: 1rem 1.25rem;
+	border: 1px solid var(--border);
+	border-radius: var(--radius);
+	font-weight: 600;
+	text-decoration: none;
+}
+.kls-pager a:hover { background: var(--muted); }
+.kls-pager__next { text-align: right; grid-column: -2; }
+.kls-pager__dir { font-size: 0.8125rem; font-weight: 400; color: var(--muted-fg); }
+.kls-index-head { max-width: 44rem; margin-bottom: 2.5rem; }
+
+/* Footer */
+.kls-footer { border-top: 1px solid var(--border); margin-top: var(--section); background: var(--muted); }
+.kls-footer__inner {
+	max-width: var(--width);
+	margin: 0 auto;
+	padding: 2.5rem var(--gutter) 3rem;
+	display: grid;
+	grid-template-columns: auto minmax(0, 44rem);
+	gap: 1.5rem 3rem;
+	align-items: start;
+}
+.kls-footer__brand { display: inline-flex; min-height: 44px; align-items: center; }
+.kls-footer__brand .kls-logo img { width: 96px; }
+.kls-footer__text { color: var(--muted-fg); font-size: 0.9375rem; }
+.kls-footer__fine { font-size: 0.8125rem; }
+@media (max-width: 40rem) { .kls-footer__inner { grid-template-columns: 1fr; } }
+
+@media (prefers-reduced-motion: reduce) {
+	*, *::before, *::after { transition: none !important; }
+	html { scroll-behavior: auto; }
+}
+
+/* Short links outside running prose get a 44px tall hit area without changing line spacing. */
+.kls-credits a, .kls-footer__text a { display: inline-block; padding-block: 0.7rem; margin-block: -0.7rem; }
+
+/* Hello Elementor paints buttons white-on-pink on hover and focus; keep the site's own button colours in every state. */
+button.kls-button--outline, button.kls-button--outline:hover, button.kls-button--outline:focus, button.kls-button--outline[aria-expanded="true"] { color: var(--fg); border-color: var(--border); }
+button.kls-button--outline:hover, button.kls-button--outline:focus, button.kls-button--outline[aria-expanded="true"] { background: var(--muted); }
+
+/* Phones: a 3:2 photo is only ~200px tall at 375px; crop the highlight to 4:5 so the slider stays the first thing you see.
+   Both panes crop the same way (object-fit: cover, centred), so the two photos stay aligned. */
+@media (max-width: 47.99rem) {
+	.kls-highlight .kla-compare__pane--first .kla-compare__img { aspect-ratio: 4 / 5; object-fit: cover; }
+}
