@@ -195,6 +195,12 @@ add_shortcode(
 			$labels = array(
 				'travel'    => 'Travel',
 				'business'  => kls_t( 'Bisnis', 'Business' ),
+				'food'      => kls_t( 'Kuliner', 'Food' ),
+				'nature'    => kls_t( 'Alam dan cuaca', 'Nature and weather' ),
+				'property'  => kls_t( 'Properti', 'Property' ),
+				'health'    => kls_t( 'Kesehatan', 'Health' ),
+				'education' => kls_t( 'Pendidikan', 'Education' ),
+				'media'     => kls_t( 'Media dan file', 'Media and files' ),
 				'interface' => kls_t( 'Antarmuka', 'Interface' ),
 			);
 			$groups = array();
@@ -203,7 +209,20 @@ add_shortcode(
 			}
 			?>
 			<div class="kls-iconlib">
-				<?php foreach ( $groups as $key => $group ) : ?>
+				<?php
+				$i    = 0;
+				$rest = count( $svgs ) - count( array_merge( ...array_map( static fn( $g ) => $g[1], array_slice( array_values( $groups ), 0, 2 ) ) ) );
+				foreach ( $groups as $key => $group ) :
+					if ( 2 === $i++ && $rest > 0 ) :
+						?>
+						<details class="kls-iconlib__more">
+							<summary class="kls-button kls-button--outline">
+								<span class="kls-iconlib__show"><?php echo esc_html( sprintf( kls_t( 'Lihat %d ikon lainnya', 'Show %d more icons' ), $rest ) ); ?></span>
+								<span class="kls-iconlib__hide"><?php echo esc_html( kls_t( 'Sembunyikan', 'Hide' ) ); ?></span>
+							</summary>
+						<?php
+					endif;
+					?>
 					<section class="kls-iconlib__group kls-iconlib__group--<?php echo esc_attr( $key ); ?>" aria-label="<?php echo esc_attr( $group[0] ); ?>">
 						<h3 class="kls-iconlib__title"><?php echo esc_html( $group[0] ); ?> <span class="kls-mono"><?php echo esc_html( (string) count( array_intersect( $group[1], array_keys( $svgs ) ) ) ); ?></span></h3>
 						<ul class="kls-iconlib__grid" role="list">
@@ -221,6 +240,9 @@ add_shortcode(
 						</ul>
 					</section>
 				<?php endforeach; ?>
+				<?php if ( $i > 2 && $rest > 0 ) : ?>
+					</details>
+				<?php endif; ?>
 			</div>
 			<?php
 		}

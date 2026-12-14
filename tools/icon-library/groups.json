@@ -25,7 +25,13 @@
   "tent",
   "temple",
   "rice-field",
-  "binoculars"
+  "binoculars",
+  "anchor",
+  "signpost",
+  "route",
+  "bicycle",
+  "island",
+  "lighthouse"
  ],
  "business": [
   "message",
@@ -51,7 +57,87 @@
   "megaphone",
   "bolt",
   "leaf",
-  "sparkle"
+  "sparkle",
+  "briefcase",
+  "target",
+  "rocket",
+  "coins",
+  "bank",
+  "qr-code",
+  "cart",
+  "package"
+ ],
+ "food": [
+  "utensils",
+  "coffee",
+  "bowl",
+  "chef-hat",
+  "cake",
+  "ice-cream",
+  "burger",
+  "juice",
+  "fish",
+  "apple",
+  "rice",
+  "pot"
+ ],
+ "nature": [
+  "cloud",
+  "cloud-rain",
+  "cloud-sun",
+  "moon",
+  "umbrella",
+  "wind",
+  "thermometer",
+  "droplet",
+  "flower",
+  "tree",
+  "flame",
+  "sunrise"
+ ],
+ "property": [
+  "building",
+  "key",
+  "door",
+  "bed",
+  "sofa",
+  "bath",
+  "pool",
+  "parking",
+  "wifi",
+  "stairs"
+ ],
+ "health": [
+  "first-aid",
+  "pill",
+  "heart-pulse",
+  "tooth",
+  "hospital",
+  "dumbbell",
+  "bandage",
+  "spa"
+ ],
+ "education": [
+  "book",
+  "book-open",
+  "graduation-cap",
+  "pencil",
+  "award",
+  "trophy",
+  "lightbulb",
+  "calculator"
+ ],
+ "media": [
+  "file",
+  "folder",
+  "video",
+  "music",
+  "mic",
+  "printer",
+  "paperclip",
+  "share",
+  "bookmark",
+  "bell"
  ],
  "interface": [
   "check",
@@ -73,6 +159,16 @@
   "link",
   "quote",
   "play",
-  "image"
+  "image",
+  "user",
+  "lock",
+  "eye",
+  "filter",
+  "settings",
+  "refresh",
+  "trash",
+  "copy",
+  "upload",
+  "more"
  ]
 }
