@@ -1,0 +1,110 @@
+/* Shared by every Karyalokart widget. All selectors are prefixed with .kla- */
+
+.kla-sr-only {
+	position: absolute !important;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+.kla-editor-hint {
+	margin: 0;
+	padding: 1em;
+	border: 1px dashed currentColor;
+	font-size: 0.875em;
+	line-height: 1.5;
+}
+
+/* Colors come from custom properties set on the widget wrapper by the Style controls,
+   so theme link rules and stylesheet order cannot override an editor's choice. */
+a.kla-button,
+a.kla-button:visited {
+	color: var(--kla-btn-text, currentColor);
+	text-decoration: none;
+}
+
+.kla-button {
+	box-sizing: border-box;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5em;
+	min-height: 44px;
+	padding: 0.625em 1.125em;
+	border: 1px solid var(--kla-btn-border, currentColor);
+	border-radius: 2px;
+	background-color: var(--kla-btn-bg, transparent);
+	font-family: inherit;
+	font-size: 1em;
+	font-weight: 600;
+	line-height: 1.2;
+	text-align: center;
+	cursor: pointer;
+	transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+a.kla-button:hover,
+a.kla-button:focus-visible {
+	color: var(--kla-btn-text-hover, var(--kla-btn-text, currentColor));
+	border-color: var(--kla-btn-border-hover, var(--kla-btn-border, currentColor));
+	background-color: var(--kla-btn-bg-hover, color-mix(in srgb, currentColor 8%, var(--kla-btn-bg, transparent)));
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}
+
+a.kla-button:active {
+	background-color: var(--kla-btn-bg-hover, color-mix(in srgb, currentColor 16%, var(--kla-btn-bg, transparent)));
+}
+
+.kla-button:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 3px;
+}
+
+.kla-price {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: var(--kla-align, start);
+	gap: 0.125em 0.5em;
+	margin: 0;
+	line-height: 1.2;
+}
+
+.kla-price__prefix {
+	flex-basis: 100%;
+	font-size: 0.875em;
+}
+
+.kla-price__amount {
+	font-size: 1.75em;
+	font-weight: 700;
+	font-variant-numeric: tabular-nums lining-nums;
+	overflow-wrap: anywhere;
+}
+
+.kla-price__currency {
+	font-size: 0.55em;
+	font-weight: 600;
+}
+
+.kla-price__period,
+.kla-price__original {
+	font-size: 0.875em;
+}
+
+.kla-price__original {
+	text-decoration: line-through;
+	font-variant-numeric: tabular-nums lining-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.kla-button {
+		transition: none;
+	}
+}

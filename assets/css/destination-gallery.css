@@ -1,0 +1,204 @@
+.kla-gallery {
+	--kla-columns: 3;
+	box-sizing: border-box;
+	display: grid;
+	grid-template-columns: repeat(var(--kla-columns), minmax(0, 1fr));
+	align-items: start;
+	gap: 0.75em;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.kla-gallery > .kla-gallery__item {
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+}
+
+.kla-gallery > .kla-gallery__item::before,
+.kla-gallery > .kla-gallery__item::marker {
+	content: none;
+}
+
+.kla-gallery--lead > .kla-gallery__item:first-child {
+	grid-column: 1 / -1;
+}
+
+.kla-gallery__figure {
+	margin: 0;
+}
+
+.kla-gallery__frame {
+	display: block;
+	aspect-ratio: 4 / 3;
+	overflow: hidden;
+}
+
+.kla-gallery--lead > .kla-gallery__item:first-child .kla-gallery__frame {
+	aspect-ratio: 21 / 9;
+}
+
+.kla-gallery__frame img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	object-fit: cover;
+	border-radius: 0;
+}
+
+a.kla-gallery__link {
+	cursor: zoom-in;
+}
+
+a.kla-gallery__link:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 3px;
+}
+
+.kla-gallery .kla-gallery__caption {
+	margin-top: 0.5em;
+	font-size: 0.875em;
+	line-height: 1.45;
+}
+
+@media (max-width: 1024px) {
+	.kla-gallery {
+		--kla-columns: 2;
+	}
+}
+
+@media (max-width: 767px) {
+	.kla-gallery {
+		--kla-columns: 1;
+	}
+
+	.kla-gallery--lead > .kla-gallery__item:first-child .kla-gallery__frame {
+		aspect-ratio: 4 / 3;
+	}
+}
+
+/* Viewer. A dark surround keeps attention on the photo; text is #fff on #111 (18.9:1). */
+html.kla-lightbox-open {
+	overflow: hidden;
+}
+
+.kla-lightbox {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 100%;
+	height: 100%;
+	max-height: 100%;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: #111;
+	color: #fff;
+	font-size: 1rem;
+}
+
+.kla-lightbox[open] {
+	display: grid;
+	grid-template-rows: minmax(0, 1fr) auto;
+}
+
+.kla-lightbox::backdrop {
+	background: #111;
+}
+
+.kla-lightbox__figure {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	min-height: 0;
+	margin: 0;
+	padding: 1.5rem 1rem 0.5rem;
+}
+
+.kla-lightbox__image {
+	display: block;
+	min-height: 0;
+	max-width: 100%;
+	max-height: 100%;
+	object-fit: contain;
+}
+
+.kla-lightbox__image[hidden] {
+	display: none;
+}
+
+.kla-lightbox__status:empty {
+	display: none;
+}
+
+.kla-lightbox .kla-lightbox__status,
+.kla-lightbox .kla-lightbox__caption {
+	margin: 0.75rem 0 0;
+	color: #fff;
+	font-style: normal;
+	max-width: 60ch;
+	text-align: center;
+	line-height: 1.5;
+}
+
+.kla-lightbox__caption[hidden] {
+	display: none;
+}
+
+.kla-lightbox__bar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem;
+	padding: 0.75rem 1rem 1rem;
+}
+
+.kla-lightbox__counter {
+	flex: 1 1 auto;
+	margin: 0;
+	font-variant-numeric: tabular-nums;
+}
+
+/* Doubled class beats theme button:hover/:focus rules, which would recolor these buttons. */
+.kla-lightbox .kla-lightbox__button {
+	min-width: 44px;
+	min-height: 44px;
+	margin: 0;
+	padding: 0.5rem 1rem;
+	border: 1px solid #fff;
+	border-radius: 2px;
+	background: transparent;
+	color: #fff;
+	font: inherit;
+	font-weight: 600;
+	line-height: 1.2;
+	text-transform: none;
+	cursor: pointer;
+}
+
+.kla-lightbox .kla-lightbox__button[hidden] {
+	display: none;
+}
+
+.kla-lightbox .kla-lightbox__button:focus {
+	background: transparent;
+	color: #fff;
+}
+
+.kla-lightbox .kla-lightbox__button:hover {
+	background: #333;
+	color: #fff;
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}
+
+.kla-lightbox .kla-lightbox__button:active {
+	background: #444;
+}
+
+.kla-lightbox .kla-lightbox__button:focus-visible {
+	outline: 2px solid #fff;
+	outline-offset: 2px;
+}

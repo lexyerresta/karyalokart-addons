@@ -1,0 +1,101 @@
+.kla-plan {
+	--kla-rule-color: color-mix(in srgb, currentColor 25%, transparent);
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
+	gap: 1em;
+	height: 100%;
+	padding: 2em 1.75em;
+	border: 1px solid var(--kla-rule-color);
+	text-align: var(--kla-align, start);
+}
+
+.kla-plan *,
+.kla-plan *::before,
+.kla-plan *::after {
+	box-sizing: border-box;
+}
+
+/* Highlight is carried by border weight and the optional label, not by color. */
+.kla-plan--highlight {
+	border-width: 3px;
+	border-color: currentColor;
+}
+
+.kla-plan > * {
+	margin: 0;
+}
+
+.kla-plan .kla-plan__flag {
+	margin: 0;
+	font-size: 0.875em;
+	font-weight: 700;
+	line-height: 1.4;
+}
+
+.kla-plan .kla-plan__name {
+	margin: 0;
+	font-size: 1.25em;
+	line-height: 1.25;
+	overflow-wrap: anywhere;
+}
+
+.kla-plan .kla-price__amount {
+	font-size: 2.5em;
+	line-height: 1.05;
+}
+
+.kla-plan__description {
+	line-height: 1.55;
+}
+
+.kla-plan .kla-plan__features {
+	margin: 0.5em 0 0;
+	padding: 0;
+	list-style: none;
+	border-top: 1px solid var(--kla-rule-color);
+}
+
+.kla-plan .kla-plan__feature {
+	display: flex;
+	align-items: baseline;
+	justify-content: var(--kla-align, start);
+	gap: 0.625em;
+	margin: 0;
+	padding: 0.625em 0;
+	border-bottom: 1px solid var(--kla-rule-color);
+	line-height: 1.45;
+	text-align: start;
+}
+
+.kla-plan .kla-plan__feature::before,
+.kla-plan .kla-plan__feature::marker {
+	content: none;
+}
+
+.kla-plan__mark {
+	flex: 0 0 auto;
+	width: 1em;
+	height: 1em;
+	align-self: center;
+}
+
+.kla-plan__cta {
+	align-self: var(--kla-align, start);
+	margin-top: auto;
+}
+
+.kla-plan .kla-plan__note {
+	font-size: 0.875em;
+	line-height: 1.45;
+}
+
+@media (max-width: 767px) {
+	.kla-plan {
+		padding: 1.5em 1.25em;
+	}
+
+	.kla-plan__cta {
+		align-self: stretch;
+	}
+}

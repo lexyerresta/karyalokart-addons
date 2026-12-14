@@ -1,0 +1,14 @@
+/* Loaded only in the Elementor editor: marks Karyalokart widgets in the panel. Never on the live site. */
+#elementor-panel .elementor-element[data-library-element-type^="kla-"]::after {
+	content: "KL";
+	content: "KL" / "";
+	position: absolute;
+	top: 5px;
+	right: 6px;
+	font-size: 10px;
+	font-weight: 700;
+	line-height: 1;
+	letter-spacing: 0;
+	color: var(--e-a-color-txt, #3f444b);
+	pointer-events: none;
+}

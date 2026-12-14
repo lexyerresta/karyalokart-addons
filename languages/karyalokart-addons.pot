@@ -1,0 +1,967 @@
+# Copyright (C) 2026 Karyalokart
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-14T12:28:28+00:00\n"
+"Project-Id-Version: Karyalokart Addons for Elementor 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/karyalokart-addons\n"
+"X-Domain: karyalokart-addons\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Plugin Name of the plugin
+#: karyalokart-addons.php:3
+msgid "Karyalokart Addons for Elementor"
+msgstr ""
+
+#. Description of the plugin
+#: karyalokart-addons.php:4
+msgid "Travel and business widgets for Elementor: Tour Card, Tour Grid, Tour Itinerary, Destination Gallery, Pricing Table and WhatsApp CTA."
+msgstr ""
+
+#. Author of the plugin
+#: karyalokart-addons.php:9
+#: includes/Elementor/Category.php:21
+msgid "Karyalokart"
+msgstr ""
+
+#: includes/Admin/Settings.php:77
+#: includes/Admin/Settings.php:78
+#: includes/Admin/Settings.php:96
+msgid "Karyalokart Addons"
+msgstr ""
+
+#: includes/Admin/Settings.php:102
+msgid "You can still choose widgets here. Your choices apply once Elementor is active."
+msgstr ""
+
+#: includes/Admin/Settings.php:106
+msgid "Turn off widgets you do not use. A turned-off widget is removed from the Elementor panel and its CSS and JavaScript are never loaded. Every widget is on by default."
+msgstr ""
+
+#: includes/Admin/Settings.php:107
+msgid "Turning a widget off does not delete content, but pages that already use it will stop showing it until you turn it back on."
+msgstr ""
+
+#: includes/Admin/Settings.php:137
+msgid "Enabled"
+msgstr ""
+
+#: includes/Admin/Settings.php:146
+msgid "Save widget settings"
+msgstr ""
+
+#. translators: 1: required PHP version, 2: current PHP version
+#: includes/Core/Compatibility.php:33
+#, php-format
+msgid "Karyalokart Addons needs PHP %1$s or newer. This site runs PHP %2$s."
+msgstr ""
+
+#. translators: 1: required WordPress version, 2: current WordPress version
+#: includes/Core/Compatibility.php:46
+#, php-format
+msgid "Karyalokart Addons needs WordPress %1$s or newer. This site runs WordPress %2$s."
+msgstr ""
+
+#: includes/Core/Compatibility.php:54
+msgid "Karyalokart Addons needs Elementor. Install and activate the free Elementor plugin to use the widgets."
+msgstr ""
+
+#. translators: %s: required Elementor version
+#: includes/Core/Compatibility.php:59
+#, php-format
+msgid "Karyalokart Addons needs Elementor %s or newer. Update Elementor to use the widgets."
+msgstr ""
+
+#: includes/Core/Plugin.php:20
+msgid "Plugin not activated"
+msgstr ""
+
+#: includes/Elementor/Button.php:26
+msgid "Button"
+msgstr ""
+
+#: includes/Elementor/Button.php:44
+#: includes/Elementor/Widgets/PricingTable.php:285
+msgid "Padding"
+msgstr ""
+
+#: includes/Elementor/Button.php:54
+msgid "Border width"
+msgstr ""
+
+#: includes/Elementor/Button.php:70
+#: includes/Elementor/Tour.php:238
+#: includes/Elementor/Widgets/DestinationGallery.php:212
+#: includes/Elementor/Widgets/PricingTable.php:303
+msgid "Corner radius"
+msgstr ""
+
+#: includes/Elementor/Button.php:80
+msgid "Normal"
+msgstr ""
+
+#: includes/Elementor/Button.php:81
+msgid "Hover and focus"
+msgstr ""
+
+#: includes/Elementor/Button.php:86
+msgid "Text color"
+msgstr ""
+
+#: includes/Elementor/Button.php:87
+#: includes/Elementor/Tour.php:296
+#: includes/Elementor/Widgets/PricingTable.php:276
+msgid "Background color"
+msgstr ""
+
+#: includes/Elementor/Button.php:88
+msgid "Border color"
+msgstr ""
+
+#: includes/Elementor/Price.php:37
+msgid "Original price:"
+msgstr ""
+
+#: includes/Elementor/Tour.php:25
+#: includes/Elementor/Tour.php:181
+msgid "Image"
+msgstr ""
+
+#: includes/Elementor/Tour.php:31
+#: includes/Elementor/Widgets/TourItinerary.php:99
+msgid "Image alternative text"
+msgstr ""
+
+#: includes/Elementor/Tour.php:33
+msgid "Describe the photo for people who cannot see it. Leave empty to use the alt text from the Media Library."
+msgstr ""
+
+#: includes/Elementor/Tour.php:36
+msgid "Tour title"
+msgstr ""
+
+#: includes/Elementor/Tour.php:42
+msgid "Destination or location"
+msgstr ""
+
+#: includes/Elementor/Tour.php:47
+msgid "Duration"
+msgstr ""
+
+#: includes/Elementor/Tour.php:49
+msgid "e.g. 5 days, 4 nights"
+msgstr ""
+
+#: includes/Elementor/Tour.php:53
+msgid "Label (optional)"
+msgstr ""
+
+#: includes/Elementor/Tour.php:55
+msgid "A short fact shown above the title, such as the trip style. Leave empty to hide it."
+msgstr ""
+
+#: includes/Elementor/Tour.php:58
+#: includes/Elementor/Widgets/PricingTable.php:71
+msgid "Short description"
+msgstr ""
+
+#: includes/Elementor/Tour.php:64
+msgid "Price prefix"
+msgstr ""
+
+#: includes/Elementor/Tour.php:66
+msgid "From"
+msgstr ""
+
+#: includes/Elementor/Tour.php:69
+msgid "Starting price"
+msgstr ""
+
+#: includes/Elementor/Tour.php:71
+msgid "Type the number as you want it shown, with your own thousands separator."
+msgstr ""
+
+#: includes/Elementor/Tour.php:75
+#: includes/Elementor/Widgets/PricingTable.php:92
+msgid "Currency symbol or code"
+msgstr ""
+
+#: includes/Elementor/Tour.php:77
+#: includes/Elementor/Widgets/PricingTable.php:94
+msgid "e.g. IDR"
+msgstr ""
+
+#: includes/Elementor/Tour.php:80
+#: includes/Elementor/Widgets/PricingTable.php:101
+msgid "Currency position"
+msgstr ""
+
+#: includes/Elementor/Tour.php:84
+#: includes/Elementor/Widgets/PricingTable.php:105
+msgid "Before the price"
+msgstr ""
+
+#: includes/Elementor/Tour.php:85
+#: includes/Elementor/Widgets/PricingTable.php:106
+msgid "After the price"
+msgstr ""
+
+#: includes/Elementor/Tour.php:89
+msgid "Original price (optional)"
+msgstr ""
+
+#: includes/Elementor/Tour.php:91
+msgid "Shown struck through next to the price. Only use it for a real, previous price."
+msgstr ""
+
+#: includes/Elementor/Tour.php:94
+#: includes/Elementor/Widgets/PricingTable.php:175
+#: includes/Elementor/Widgets/WhatsAppCTA.php:101
+msgid "Button text"
+msgstr ""
+
+#: includes/Elementor/Tour.php:96
+msgid "View tour"
+msgstr ""
+
+#: includes/Elementor/Tour.php:99
+#: includes/Elementor/Widgets/PricingTable.php:184
+msgid "Button link"
+msgstr ""
+
+#: includes/Elementor/Tour.php:109
+#: includes/Elementor/Widgets/PricingTable.php:194
+msgid "The button is hidden until a valid link is set."
+msgstr ""
+
+#: includes/Elementor/Tour.php:128
+msgid "Full size"
+msgstr ""
+
+#: includes/Elementor/Tour.php:139
+msgid "Card layout"
+msgstr ""
+
+#: includes/Elementor/Tour.php:143
+msgid "Image above text"
+msgstr ""
+
+#: includes/Elementor/Tour.php:144
+msgid "Image beside text"
+msgstr ""
+
+#: includes/Elementor/Tour.php:146
+msgid "The image moves above the text when the card is too narrow to keep the text at least 320px wide."
+msgstr ""
+
+#: includes/Elementor/Tour.php:153
+msgid "Title HTML tag"
+msgstr ""
+
+#: includes/Elementor/Tour.php:163
+#: includes/Elementor/Widgets/TourItinerary.php:166
+msgid "Image resolution"
+msgstr ""
+
+#: includes/Elementor/Tour.php:189
+#: includes/Elementor/Widgets/DestinationGallery.php:175
+msgid "Aspect ratio"
+msgstr ""
+
+#: includes/Elementor/Tour.php:198
+#: includes/Elementor/Widgets/DestinationGallery.php:169
+#: includes/Elementor/Widgets/TourItinerary.php:228
+msgid "Original"
+msgstr ""
+
+#: includes/Elementor/Tour.php:207
+msgid "Image width (beside text)"
+msgstr ""
+
+#: includes/Elementor/Tour.php:224
+#: includes/Elementor/Widgets/DestinationGallery.php:198
+msgid "Image fit"
+msgstr ""
+
+#: includes/Elementor/Tour.php:228
+#: includes/Elementor/Widgets/DestinationGallery.php:202
+msgid "Fill and crop"
+msgstr ""
+
+#: includes/Elementor/Tour.php:229
+#: includes/Elementor/Widgets/DestinationGallery.php:203
+msgid "Show whole image"
+msgstr ""
+
+#: includes/Elementor/Tour.php:248
+msgid "Space between image and text"
+msgstr ""
+
+#: includes/Elementor/Tour.php:260
+msgid "Card"
+msgstr ""
+
+#: includes/Elementor/Tour.php:268
+#: includes/Elementor/Widgets/PricingTable.php:257
+msgid "Text alignment"
+msgstr ""
+
+#: includes/Elementor/Tour.php:272
+#: includes/Elementor/Widgets/PricingTable.php:261
+#: includes/Elementor/Widgets/WhatsAppCTA.php:152
+msgid "Start"
+msgstr ""
+
+#: includes/Elementor/Tour.php:276
+#: includes/Elementor/Widgets/PricingTable.php:265
+#: includes/Elementor/Widgets/WhatsAppCTA.php:156
+msgid "Center"
+msgstr ""
+
+#: includes/Elementor/Tour.php:280
+#: includes/Elementor/Widgets/WhatsAppCTA.php:160
+msgid "End"
+msgstr ""
+
+#: includes/Elementor/Tour.php:305
+msgid "Text padding"
+msgstr ""
+
+#: includes/Elementor/Tour.php:315
+msgid "Space between text items"
+msgstr ""
+
+#: includes/Elementor/Tour.php:333
+msgid "Card corner radius"
+msgstr ""
+
+#: includes/Elementor/Tour.php:351
+msgid "Line above price"
+msgstr ""
+
+#: includes/Elementor/Tour.php:362
+#: includes/Elementor/Widgets/TourItinerary.php:200
+msgid "Line color"
+msgstr ""
+
+#: includes/Elementor/Tour.php:374
+#: includes/Elementor/Widgets/PricingTable.php:361
+#: includes/Elementor/Widgets/TourItinerary.php:255
+msgid "Text"
+msgstr ""
+
+#: includes/Elementor/Tour.php:380
+msgid "Label"
+msgstr ""
+
+#: includes/Elementor/Tour.php:381
+msgid "Location and duration"
+msgstr ""
+
+#: includes/Elementor/Tour.php:382
+msgid "Title"
+msgstr ""
+
+#: includes/Elementor/Tour.php:383
+#: includes/Elementor/Widgets/PricingTable.php:371
+#: includes/Elementor/Widgets/TourItinerary.php:83
+#: includes/Elementor/Widgets/TourItinerary.php:264
+msgid "Description"
+msgstr ""
+
+#: includes/Elementor/Tour.php:384
+#: includes/Elementor/Widgets/PricingTable.php:81
+#: includes/Elementor/Widgets/PricingTable.php:369
+msgid "Price"
+msgstr ""
+
+#: includes/Elementor/Tour.php:385
+msgid "Price prefix and original price"
+msgstr ""
+
+#: includes/Elementor/Tour.php:401
+#: includes/Elementor/Widgets/DestinationGallery.php:233
+#: includes/Elementor/Widgets/PricingTable.php:389
+#: includes/Elementor/Widgets/TourItinerary.php:280
+msgid "Color"
+msgstr ""
+
+#: includes/Elementor/WidgetManager.php:25
+msgid "Travel and tourism"
+msgstr ""
+
+#: includes/Elementor/WidgetManager.php:26
+msgid "Business and marketing"
+msgstr ""
+
+#: includes/Elementor/WidgetManager.php:40
+#: includes/Elementor/Widgets/TourCard.php:16
+msgid "Tour Card"
+msgstr ""
+
+#: includes/Elementor/WidgetManager.php:41
+msgid "One tour with photo, destination, duration, price and a link."
+msgstr ""
+
+#: includes/Elementor/WidgetManager.php:48
+#: includes/Elementor/Widgets/TourGrid.php:17
+msgid "Tour Grid"
+msgstr ""
+
+#: includes/Elementor/WidgetManager.php:49
+msgid "A catalogue of tours you enter by hand, in a responsive grid."
+msgstr ""
+
+#: includes/Elementor/WidgetManager.php:59
+#: includes/Elementor/Widgets/TourItinerary.php:20
+msgid "Tour Itinerary"
+msgstr ""
+
+#: includes/Elementor/WidgetManager.php:60
+msgid "Day-by-day trip plan as a timeline, stacked sections or accordion."
+msgstr ""
+
+#: includes/Elementor/WidgetManager.php:67
+#: includes/Elementor/Widgets/DestinationGallery.php:17
+msgid "Destination Gallery"
+msgstr ""
+
+#: includes/Elementor/WidgetManager.php:68
+msgid "Photo grid from your Media Library, with an optional keyboard-friendly lightbox."
+msgstr ""
+
+#: includes/Elementor/WidgetManager.php:75
+#: includes/Elementor/Widgets/PricingTable.php:24
+msgid "Pricing Table"
+msgstr ""
+
+#: includes/Elementor/WidgetManager.php:76
+msgid "One package or plan with price and an included/not included list."
+msgstr ""
+
+#: includes/Elementor/WidgetManager.php:83
+#: includes/Elementor/Widgets/WhatsAppCTA.php:17
+msgid "WhatsApp CTA"
+msgstr ""
+
+#: includes/Elementor/WidgetManager.php:84
+msgid "A button that opens a WhatsApp chat with your number and a pre-filled message."
+msgstr ""
+
+#: includes/Elementor/Widgets/Base.php:85
+#: includes/Elementor/Widgets/WhatsAppCTA.php:247
+msgid "(opens in a new tab)"
+msgstr ""
+
+#: includes/Elementor/Widgets/DestinationGallery.php:40
+#: includes/Elementor/Widgets/DestinationGallery.php:48
+#: includes/Elementor/Widgets/DestinationGallery.php:137
+msgid "Images"
+msgstr ""
+
+#: includes/Elementor/Widgets/DestinationGallery.php:51
+msgid "Alt text and captions come from each image in the Media Library. Edit them there so they stay the same wherever the image is used."
+msgstr ""
+
+#: includes/Elementor/Widgets/DestinationGallery.php:58
+msgid "Show captions"
+msgstr ""
+
+#: includes/Elementor/Widgets/DestinationGallery.php:62
+msgid "Only images that have a caption show one."
+msgstr ""
+
+#: includes/Elementor/Widgets/DestinationGallery.php:69
+msgid "When an image is selected"
+msgstr ""
+
+#: includes/Elementor/Widgets/DestinationGallery.php:73
+msgid "Open a larger view on this page"
+msgstr ""
+
+#: includes/Elementor/Widgets/DestinationGallery.php:74
+msgid "Open the image file"
+msgstr ""
+
+#: includes/Elementor/Widgets/DestinationGallery.php:75
+msgid "Do nothing (images are not links)"
+msgstr ""
+
+#: includes/Elementor/Widgets/DestinationGallery.php:85
+#: includes/Elementor/Widgets/TourCard.php:49
+#: includes/Elementor/Widgets/TourGrid.php:63
+#: includes/Elementor/Widgets/TourItinerary.php:122
+msgid "Layout"
+msgstr ""
+
+#: includes/Elementor/Widgets/DestinationGallery.php:93
+msgid "Arrangement"
+msgstr ""
+
+#: includes/Elementor/Widgets/DestinationGallery.php:97
+msgid "Even grid"
+msgstr ""
+
+#: includes/Elementor/Widgets/DestinationGallery.php:98
+msgid "First image across the full width"
+msgstr ""
+
+#: includes/Elementor/Widgets/DestinationGallery.php:106
+#: includes/Elementor/Widgets/TourGrid.php:71
+msgid "Columns"
+msgstr ""
+
+#: includes/Elementor/Widgets/DestinationGallery.php:125
+msgid "Image resolution in the grid"
+msgstr ""
+
+#: includes/Elementor/Widgets/DestinationGallery.php:145
+#: includes/Elementor/Widgets/TourGrid.php:122
+msgid "Column gap"
+msgstr ""
+
+#: includes/Elementor/Widgets/DestinationGallery.php:155
+#: includes/Elementor/Widgets/TourGrid.php:132
+msgid "Row gap"
+msgstr ""
+
+#: includes/Elementor/Widgets/DestinationGallery.php:186
+msgid "First image aspect ratio"
+msgstr ""
+
+#: includes/Elementor/Widgets/DestinationGallery.php:224
+msgid "Captions"
+msgstr ""
+
+#: includes/Elementor/Widgets/DestinationGallery.php:250
+msgid "Space above caption"
+msgstr ""
+
+#: includes/Elementor/Widgets/DestinationGallery.php:271
+msgid "Destination Gallery: choose images from the Media Library in the Content tab. Nothing is shown on the live page until you do."
+msgstr ""
+
+#: includes/Elementor/Widgets/DestinationGallery.php:284
+msgid "Image viewer"
+msgstr ""
+
+#: includes/Elementor/Widgets/DestinationGallery.php:285
+msgid "Close"
+msgstr ""
+
+#: includes/Elementor/Widgets/DestinationGallery.php:286
+msgid "Previous"
+msgstr ""
+
+#: includes/Elementor/Widgets/DestinationGallery.php:287
+msgid "Next"
+msgstr ""
+
+#. translators: 1: current image number, 2: total number of images
+#: includes/Elementor/Widgets/DestinationGallery.php:289
+#, php-format
+msgid "Image %1$s of %2$s"
+msgstr ""
+
+#: includes/Elementor/Widgets/DestinationGallery.php:290
+msgid "Loading image..."
+msgstr ""
+
+#: includes/Elementor/Widgets/DestinationGallery.php:291
+msgid "This image could not be loaded. Close the viewer to return to the gallery."
+msgstr ""
+
+#: includes/Elementor/Widgets/DestinationGallery.php:325
+msgid "View larger"
+msgstr ""
+
+#. translators: %d: image position in the gallery
+#: includes/Elementor/Widgets/DestinationGallery.php:328
+#, php-format
+msgid "View image %d larger"
+msgstr ""
+
+#: includes/Elementor/Widgets/PricingTable.php:43
+#: includes/Elementor/Widgets/PricingTable.php:249
+msgid "Plan"
+msgstr ""
+
+#: includes/Elementor/Widgets/PricingTable.php:51
+#: includes/Elementor/Widgets/PricingTable.php:368
+msgid "Plan name"
+msgstr ""
+
+#: includes/Elementor/Widgets/PricingTable.php:61
+msgid "Plan name HTML tag"
+msgstr ""
+
+#: includes/Elementor/Widgets/PricingTable.php:83
+msgid "Type the number as you want it shown."
+msgstr ""
+
+#: includes/Elementor/Widgets/PricingTable.php:114
+msgid "Billing period or price qualifier"
+msgstr ""
+
+#: includes/Elementor/Widgets/PricingTable.php:116
+msgid "e.g. per person"
+msgstr ""
+
+#: includes/Elementor/Widgets/PricingTable.php:125
+msgid "What is included"
+msgstr ""
+
+#: includes/Elementor/Widgets/PricingTable.php:134
+msgid "Item"
+msgstr ""
+
+#: includes/Elementor/Widgets/PricingTable.php:143
+msgid "Included in this plan"
+msgstr ""
+
+#: includes/Elementor/Widgets/PricingTable.php:147
+msgid "Turn off to list it as not included, which helps when comparing plans."
+msgstr ""
+
+#: includes/Elementor/Widgets/PricingTable.php:154
+#: includes/Elementor/Widgets/PricingTable.php:372
+msgid "Items"
+msgstr ""
+
+#: includes/Elementor/Widgets/PricingTable.php:158
+msgid "Empty item"
+msgstr ""
+
+#: includes/Elementor/Widgets/PricingTable.php:167
+msgid "Button and note"
+msgstr ""
+
+#: includes/Elementor/Widgets/PricingTable.php:177
+msgid "Choose this package"
+msgstr ""
+
+#: includes/Elementor/Widgets/PricingTable.php:201
+msgid "Note below the button (optional)"
+msgstr ""
+
+#: includes/Elementor/Widgets/PricingTable.php:204
+msgid "e.g. Prices for travel between June and August"
+msgstr ""
+
+#: includes/Elementor/Widgets/PricingTable.php:213
+msgid "Highlight"
+msgstr ""
+
+#: includes/Elementor/Widgets/PricingTable.php:221
+msgid "Highlight this plan"
+msgstr ""
+
+#: includes/Elementor/Widgets/PricingTable.php:224
+msgid "Gives the plan a heavier border so it stands out next to other plans."
+msgstr ""
+
+#: includes/Elementor/Widgets/PricingTable.php:231
+msgid "Highlight label (optional)"
+msgstr ""
+
+#: includes/Elementor/Widgets/PricingTable.php:233
+msgid "Shown above the plan name only if you type it. Use a statement you can stand behind, such as who the plan suits."
+msgstr ""
+
+#: includes/Elementor/Widgets/PricingTable.php:321
+msgid "Highlight border color"
+msgstr ""
+
+#: includes/Elementor/Widgets/PricingTable.php:323
+msgid "Used only when the plan is highlighted."
+msgstr ""
+
+#: includes/Elementor/Widgets/PricingTable.php:332
+msgid "Line color between items"
+msgstr ""
+
+#: includes/Elementor/Widgets/PricingTable.php:341
+msgid "Included mark color"
+msgstr ""
+
+#: includes/Elementor/Widgets/PricingTable.php:350
+msgid "Not included mark color"
+msgstr ""
+
+#: includes/Elementor/Widgets/PricingTable.php:367
+msgid "Highlight label"
+msgstr ""
+
+#: includes/Elementor/Widgets/PricingTable.php:370
+msgid "Billing period"
+msgstr ""
+
+#: includes/Elementor/Widgets/PricingTable.php:373
+msgid "Note"
+msgstr ""
+
+#: includes/Elementor/Widgets/PricingTable.php:424
+msgid "Pricing Table: add a plan name, price or included items in the Content tab. Nothing is shown on the live page until you do."
+msgstr ""
+
+#: includes/Elementor/Widgets/PricingTable.php:464
+msgid "Included:"
+msgstr ""
+
+#: includes/Elementor/Widgets/PricingTable.php:464
+msgid "Not included:"
+msgstr ""
+
+#: includes/Elementor/Widgets/TourCard.php:35
+msgid "Tour"
+msgstr ""
+
+#: includes/Elementor/Widgets/TourCard.php:65
+msgid "Tour Card: add a title, image or price in the Content tab. Nothing is shown on the live page until you do."
+msgstr ""
+
+#: includes/Elementor/Widgets/TourGrid.php:36
+#: includes/Elementor/Widgets/TourGrid.php:49
+msgid "Tours"
+msgstr ""
+
+#: includes/Elementor/Widgets/TourGrid.php:53
+msgid "Untitled tour"
+msgstr ""
+
+#: includes/Elementor/Widgets/TourGrid.php:54
+msgid "Drag items to change their order on the page. Empty items are skipped."
+msgstr ""
+
+#: includes/Elementor/Widgets/TourGrid.php:89
+msgid "Feature the first tour"
+msgstr ""
+
+#: includes/Elementor/Widgets/TourGrid.php:92
+msgid "The first tour spans the full row with its image beside the text. Use it for the tour you want people to see first."
+msgstr ""
+
+#: includes/Elementor/Widgets/TourGrid.php:99
+msgid "Equal card height"
+msgstr ""
+
+#: includes/Elementor/Widgets/TourGrid.php:103
+msgid "Cards in a row share one height and their prices line up."
+msgstr ""
+
+#: includes/Elementor/Widgets/TourGrid.php:114
+msgid "Grid"
+msgstr ""
+
+#: includes/Elementor/Widgets/TourGrid.php:142
+msgid "Card vertical alignment"
+msgstr ""
+
+#: includes/Elementor/Widgets/TourGrid.php:146
+msgid "Top"
+msgstr ""
+
+#: includes/Elementor/Widgets/TourGrid.php:147
+msgid "Middle"
+msgstr ""
+
+#: includes/Elementor/Widgets/TourGrid.php:148
+msgid "Bottom"
+msgstr ""
+
+#: includes/Elementor/Widgets/TourGrid.php:172
+msgid "Tour Grid: open a tour in the Tours list and add a title, image or price. Nothing is shown on the live page until you do."
+msgstr ""
+
+#: includes/Elementor/Widgets/TourItinerary.php:39
+#: includes/Elementor/Widgets/TourItinerary.php:108
+#: includes/Elementor/Widgets/TourItinerary.php:182
+msgid "Days"
+msgstr ""
+
+#: includes/Elementor/Widgets/TourItinerary.php:49
+#: includes/Elementor/Widgets/TourItinerary.php:261
+msgid "Day label"
+msgstr ""
+
+#: includes/Elementor/Widgets/TourItinerary.php:51
+msgid "Leave empty to number the days automatically (Day 1, Day 2...)."
+msgstr ""
+
+#: includes/Elementor/Widgets/TourItinerary.php:57
+#: includes/Elementor/Widgets/TourItinerary.php:262
+msgid "Day title"
+msgstr ""
+
+#: includes/Elementor/Widgets/TourItinerary.php:66
+msgid "Location"
+msgstr ""
+
+#: includes/Elementor/Widgets/TourItinerary.php:74
+msgid "Time or activity summary"
+msgstr ""
+
+#: includes/Elementor/Widgets/TourItinerary.php:77
+msgid "e.g. Morning hike, afternoon free"
+msgstr ""
+
+#: includes/Elementor/Widgets/TourItinerary.php:91
+msgid "Image (optional)"
+msgstr ""
+
+#: includes/Elementor/Widgets/TourItinerary.php:101
+msgid "Leave empty to use the alt text from the Media Library."
+msgstr ""
+
+#: includes/Elementor/Widgets/TourItinerary.php:112
+msgid "Untitled day"
+msgstr ""
+
+#: includes/Elementor/Widgets/TourItinerary.php:113
+msgid "Days appear in the order of this list. Drag to reorder."
+msgstr ""
+
+#: includes/Elementor/Widgets/TourItinerary.php:130
+msgid "Presentation"
+msgstr ""
+
+#: includes/Elementor/Widgets/TourItinerary.php:134
+msgid "Vertical timeline"
+msgstr ""
+
+#: includes/Elementor/Widgets/TourItinerary.php:135
+msgid "Stacked day sections"
+msgstr ""
+
+#: includes/Elementor/Widgets/TourItinerary.php:136
+msgid "Accordion (days open and close)"
+msgstr ""
+
+#: includes/Elementor/Widgets/TourItinerary.php:144
+msgid "Open the first day"
+msgstr ""
+
+#: includes/Elementor/Widgets/TourItinerary.php:155
+msgid "Day title HTML tag"
+msgstr ""
+
+#: includes/Elementor/Widgets/TourItinerary.php:190
+msgid "Space between days"
+msgstr ""
+
+#: includes/Elementor/Widgets/TourItinerary.php:202
+msgid "The timeline spine and the lines between days."
+msgstr ""
+
+#: includes/Elementor/Widgets/TourItinerary.php:210
+msgid "Accordion header background"
+msgstr ""
+
+#: includes/Elementor/Widgets/TourItinerary.php:220
+msgid "Image aspect ratio"
+msgstr ""
+
+#: includes/Elementor/Widgets/TourItinerary.php:237
+msgid "Image maximum width"
+msgstr ""
+
+#: includes/Elementor/Widgets/TourItinerary.php:263
+msgid "Location and summary"
+msgstr ""
+
+#: includes/Elementor/Widgets/TourItinerary.php:319
+msgid "Tour Itinerary: open a day in the Days list and add a title or description. Nothing is shown on the live page until you do."
+msgstr ""
+
+#. translators: %d: day number in the itinerary
+#: includes/Elementor/Widgets/TourItinerary.php:333
+#, php-format
+msgid "Day %d"
+msgstr ""
+
+#: includes/Elementor/Widgets/TourItinerary.php:353
+msgid "Day"
+msgstr ""
+
+#: includes/Elementor/Widgets/WhatsAppCTA.php:72
+msgid "WhatsApp"
+msgstr ""
+
+#: includes/Elementor/Widgets/WhatsAppCTA.php:80
+msgid "WhatsApp number with country code"
+msgstr ""
+
+#: includes/Elementor/Widgets/WhatsAppCTA.php:84
+msgid "Start with the country code and drop the leading 0 of the local number. Spaces, dashes and brackets are removed for you."
+msgstr ""
+
+#: includes/Elementor/Widgets/WhatsAppCTA.php:91
+msgid "Pre-filled message (optional)"
+msgstr ""
+
+#: includes/Elementor/Widgets/WhatsAppCTA.php:94
+msgid "Appears in the visitor's chat box. Nothing is sent until they press send."
+msgstr ""
+
+#: includes/Elementor/Widgets/WhatsAppCTA.php:103
+msgid "Chat with us on WhatsApp"
+msgstr ""
+
+#: includes/Elementor/Widgets/WhatsAppCTA.php:111
+#: includes/Elementor/Widgets/WhatsAppCTA.php:183
+msgid "Icon"
+msgstr ""
+
+#: includes/Elementor/Widgets/WhatsAppCTA.php:124
+msgid "Icon position"
+msgstr ""
+
+#: includes/Elementor/Widgets/WhatsAppCTA.php:128
+msgid "Before the text"
+msgstr ""
+
+#: includes/Elementor/Widgets/WhatsAppCTA.php:129
+msgid "After the text"
+msgstr ""
+
+#: includes/Elementor/Widgets/WhatsAppCTA.php:137
+msgid "Open in a new tab"
+msgstr ""
+
+#: includes/Elementor/Widgets/WhatsAppCTA.php:141
+msgid "On computers WhatsApp opens in the browser or desktop app; a new tab keeps your page open."
+msgstr ""
+
+#: includes/Elementor/Widgets/WhatsAppCTA.php:148
+msgid "Alignment"
+msgstr ""
+
+#: includes/Elementor/Widgets/WhatsAppCTA.php:164
+msgid "Full width"
+msgstr ""
+
+#: includes/Elementor/Widgets/WhatsAppCTA.php:191
+msgid "Size"
+msgstr ""
+
+#: includes/Elementor/Widgets/WhatsAppCTA.php:207
+msgid "Space between icon and text"
+msgstr ""
+
+#: includes/Elementor/Widgets/WhatsAppCTA.php:227
+msgid "WhatsApp CTA: enter your WhatsApp number with the country code. The button stays hidden on the live page until the number is valid."
+msgstr ""
+
+#: includes/Elementor/Widgets/WhatsAppCTA.php:228
+msgid "WhatsApp CTA: this number cannot be used. Start with the country code (for Indonesia, 62), drop the leading 0, and use 8 to 15 digits. The button stays hidden on the live page until it is fixed."
+msgstr ""
+
+#: includes/Elementor/Widgets/WhatsAppCTA.php:245
+msgid "Chat on WhatsApp"
+msgstr ""

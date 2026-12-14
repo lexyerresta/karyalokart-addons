@@ -1,0 +1,50 @@
+/* Default fill names the destination app: #FFFFFF on #075E54 is 7.67:1, hover #054A42 is 10.17:1. */
+.kla-whatsapp {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-start;
+}
+
+.kla-whatsapp a.kla-whatsapp__button,
+.kla-whatsapp a.kla-whatsapp__button:visited {
+	width: var(--kla-wa-width, auto);
+	color: var(--kla-btn-text, #fff);
+}
+
+.kla-whatsapp .kla-whatsapp__button {
+	border-color: var(--kla-btn-border, #075e54);
+	background-color: var(--kla-btn-bg, #075e54);
+}
+
+.kla-whatsapp a.kla-whatsapp__button:hover,
+.kla-whatsapp a.kla-whatsapp__button:focus-visible {
+	color: var(--kla-btn-text-hover, var(--kla-btn-text, #fff));
+	border-color: var(--kla-btn-border-hover, var(--kla-btn-border, #054a42));
+	background-color: var(--kla-btn-bg-hover, var(--kla-btn-bg, #054a42));
+}
+
+.kla-whatsapp a.kla-whatsapp__button:active {
+	background-color: var(--kla-btn-bg-hover, var(--kla-btn-bg, #043b35));
+}
+
+/* The ring sits outside the fill, where white text color would vanish on a light page. */
+.kla-whatsapp .kla-whatsapp__button:focus-visible {
+	outline-color: var(--kla-btn-bg, #075e54);
+}
+
+.kla-whatsapp__icon {
+	display: inline-flex;
+	flex: 0 0 auto;
+	font-size: 1.25em;
+	line-height: 1;
+}
+
+.kla-whatsapp__icon svg {
+	width: 1em;
+	height: 1em;
+	fill: currentColor;
+}
+
+.kla-whatsapp__icon i {
+	font-size: 1em;
+}

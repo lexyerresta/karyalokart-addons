@@ -1,0 +1,4 @@
+dist/
+tests/e2e/shots/
+tests/e2e/share/
+__pycache__/

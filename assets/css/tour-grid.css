@@ -1,0 +1,53 @@
+.kla-tour-grid {
+	--kla-columns: 3;
+	display: grid;
+	grid-template-columns: repeat(var(--kla-columns), minmax(0, 1fr));
+	align-items: start;
+	column-gap: 2em;
+	row-gap: 2.5em;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.kla-tour-grid > .kla-tour-grid__item {
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+}
+
+.kla-tour-grid > .kla-tour-grid__item::before,
+.kla-tour-grid > .kla-tour-grid__item::marker {
+	content: none;
+}
+
+.kla-tour-grid--lead > .kla-tour-grid__item:first-child {
+	grid-column: 1 / -1;
+}
+
+.kla-tour-grid--equal {
+	align-items: stretch;
+}
+
+.kla-tour-grid--equal .kla-tour-card {
+	height: 100%;
+}
+
+.kla-tour-grid--equal .kla-tour-card .kla-tour-card__footer {
+	margin-top: auto;
+}
+
+/* Fallbacks if Elementor's generated breakpoint CSS is missing. */
+@media (max-width: 1024px) {
+	.kla-tour-grid {
+		--kla-columns: 2;
+	}
+}
+
+@media (max-width: 767px) {
+	.kla-tour-grid {
+		--kla-columns: 1;
+		column-gap: 1.25em;
+		row-gap: 2em;
+	}
+}
