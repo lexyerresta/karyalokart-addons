@@ -1,7 +1,13 @@
 # Karyalokart Addons for Elementor
 
-Plugin WordPress berisi enam widget Elementor (cukup Elementor gratis): Tour Card, Tour Grid,
-Tour Itinerary, Destination Gallery, Pricing Table, WhatsApp CTA.
+Plugin WordPress berisi 14 widget Elementor (cukup Elementor gratis):
+
+- Travel: Tour Card, Tour Grid, Tour Itinerary, Destination Gallery, Trip Facts, Inclusions / Exclusions,
+  Best Time to Visit, Route Stops, Departure Dates, Packing Checklist.
+- Bisnis: Pricing Table, WhatsApp CTA, Image Comparison, FAQ Accordion.
+
+Tiap widget punya ikon garis sendiri di panel Elementor (hanya di editor). Sumber ikon ada di
+`tools/icons/*.svg`; setelah mengubahnya jalankan `python tools/build-icons.py`.
 
 - Cara pasang di WordPress: [docs/CARA-PASANG.md](docs/CARA-PASANG.md)
 - Deskripsi plugin dan keterbatasan: [readme.txt](readme.txt)

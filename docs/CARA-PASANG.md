@@ -21,7 +21,7 @@ Hello Elementor dan Twenty Twenty-Five. Versi lain kemungkinan besar jalan, tapi
 
 ## 2. Siapkan file ZIP
 
-File yang dipasang: `karyalokart-addons-1.0.0.zip` (ada di folder `dist/` proyek ini).
+File yang dipasang: `karyalokart-addons-1.1.0.zip` (ada di folder `dist/` proyek ini).
 
 **Jangan ekstrak ZIP-nya.** WordPress membutuhkan file ZIP utuh.
 
@@ -46,7 +46,7 @@ Addons selama Elementor belum aktif.
 
 1. Buka **Plugins > Add New Plugin** (Plugin > Tambah Plugin Baru).
 2. Klik tombol **Upload Plugin** (Unggah Plugin) di bagian atas.
-3. Klik **Choose File** (Pilih Berkas), pilih `karyalokart-addons-1.0.0.zip`.
+3. Klik **Choose File** (Pilih Berkas), pilih `karyalokart-addons-1.1.0.zip`.
 4. Klik **Install Now** (Pasang Sekarang).
 5. Setelah muncul "Plugin installed successfully", klik **Activate Plugin** (Aktifkan Plugin).
 
@@ -54,8 +54,10 @@ Addons selama Elementor belum aktif.
 
 - Di menu kiri dashboard muncul **Karyalokart Addons**.
 - Buka halaman mana saja dengan **Edit with Elementor**. Di panel kiri, ketik "Karyalokart" di
-  kolom pencarian widget. Enam widget akan muncul di kategori **Karyalokart**, masing-masing dengan
-  ikonnya: Tour Card, Tour Grid, Tour Itinerary, Destination Gallery, Pricing Table, WhatsApp CTA.
+  kolom pencarian widget. 14 widget akan muncul di kategori **Karyalokart**, masing-masing dengan
+  ikon garisnya sendiri: Tour Card, Tour Grid, Tour Itinerary, Destination Gallery, Trip Facts,
+  Inclusions / Exclusions, Best Time to Visit, Route Stops, Departure Dates, Packing Checklist,
+  Pricing Table, WhatsApp CTA, Image Comparison, FAQ Accordion.
   Tiap kartu widget punya label kecil **KL** di pojok kanan atas sebagai penanda widget
   Karyalokart. Label ini hanya ada di panel editor, tidak tampil di website.
 
@@ -73,6 +75,14 @@ yang bocor ke situs.
 | Destination Gallery | Pilih gambar dari Media Library. Alt text dan caption diambil dari Media Library. |
 | Pricing Table | Nama paket, harga, atau daftar item. Untuk membandingkan paket, taruh beberapa Pricing Table berdampingan dalam satu container (Direction: Row, Align Items: Stretch, Size tiap widget: Grow). |
 | WhatsApp CTA | Nomor WhatsApp dengan kode negara, contoh `62 812 xxxx xxxx` (tanpa angka 0 di depan). |
+| Trip Facts | Isi kolom **Value** di baris yang dipakai (Duration, Group size, dst.). Baris tanpa value tidak tampil. Label bisa diganti dan baris bisa ditambah. |
+| Inclusions / Exclusions | Ketik item satu per baris di kotak Included dan/atau Not included. Daftar kosong tidak tampil. |
+| Best Time to Visit | Pilih penilaian untuk bulan yang kamu tahu (Best, Good, Not recommended). Catatan per bulan opsional. |
+| Route Stops | Nama tiap pemberhentian, urut. Waktu tempuh ke stop berikutnya opsional. |
+| Departure Dates | Tanggal berangkat (tanggal pulang, harga, status, link booking opsional). Tanggal yang sudah lewat otomatis disembunyikan, bisa dimatikan. Status ditulis sendiri, misalnya "Masih tersedia". |
+| Packing Checklist | Item satu per baris, bisa dikelompokkan. Centang pengunjung tidak disimpan ke mana pun. |
+| Image Comparison | Dua gambar, sebaiknya ukuran sama dan diambil dari titik yang sama. |
+| FAQ Accordion | Pertanyaan dan jawaban. Pertanyaan tanpa jawaban tidak tampil. |
 
 Warna dan font mengikuti tema serta Global Colors/Fonts Elementor. Semuanya bisa diubah di tab
 **Style** tiap widget.

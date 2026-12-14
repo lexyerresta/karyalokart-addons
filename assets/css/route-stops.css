@@ -1,0 +1,124 @@
+.kla-route {
+	--kla-rule-color: color-mix(in srgb, currentColor 35%, transparent);
+	--kla-marker: 2.25em;
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.kla-route *,
+.kla-route *::before,
+.kla-route *::after {
+	box-sizing: border-box;
+}
+
+.kla-route > .kla-route__stop {
+	position: relative;
+	display: grid;
+	grid-template-columns: var(--kla-marker) minmax(0, 1fr);
+	column-gap: 1em;
+	margin: 0;
+	padding: 0 0 1.75em;
+}
+
+.kla-route > .kla-route__stop::before,
+.kla-route > .kla-route__stop::marker {
+	content: none;
+}
+
+/* The route line joins each stop's number to the next one. */
+.kla-route > .kla-route__stop::after {
+	content: "";
+	position: absolute;
+	top: var(--kla-marker);
+	bottom: 0;
+	left: calc(var(--kla-marker) / 2);
+	border-left: 1px solid var(--kla-rule-color);
+}
+
+.kla-route > .kla-route__stop:last-child {
+	padding-bottom: 0;
+}
+
+.kla-route > .kla-route__stop:last-child::after {
+	content: none;
+}
+
+.kla-route__number {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: var(--kla-marker);
+	height: var(--kla-marker);
+	border: 1px solid currentColor;
+	font-weight: 700;
+	line-height: 1;
+	font-variant-numeric: tabular-nums lining-nums;
+}
+
+.kla-route__body {
+	min-width: 0;
+	padding-top: 0.3em;
+}
+
+.kla-route .kla-route__name {
+	margin: 0;
+	font-size: 1.125em;
+	line-height: 1.3;
+	overflow-wrap: anywhere;
+}
+
+.kla-route .kla-route__note {
+	margin: 0.25em 0 0;
+	line-height: 1.5;
+}
+
+.kla-route .kla-route__leg {
+	display: flex;
+	align-items: center;
+	gap: 0.5em;
+	margin: 0.75em 0 0;
+	font-size: 0.875em;
+	line-height: 1.4;
+}
+
+.kla-route__leg::before {
+	content: "";
+	flex: none;
+	width: 1.25em;
+	border-top: 1px solid currentColor;
+}
+
+/* Left to right from tablet width up; stops wrap onto a new row when they do not fit. */
+@media (min-width: 768px) {
+	.kla-route--horizontal {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+		row-gap: 2em;
+	}
+
+	.kla-route--horizontal > .kla-route__stop {
+		display: flex;
+		flex-direction: column;
+		gap: 0.75em;
+		padding: 0 1.25em 0 0;
+	}
+
+	.kla-route--horizontal > .kla-route__stop:last-child {
+		padding-right: 0;
+	}
+
+	.kla-route--horizontal > .kla-route__stop::after {
+		top: calc(var(--kla-marker) / 2);
+		bottom: auto;
+		left: calc(var(--kla-marker) + 0.5em);
+		right: 0.5em;
+		border-left: 0;
+		border-top: 1px solid var(--kla-rule-color);
+	}
+
+	.kla-route--horizontal .kla-route__body {
+		padding-top: 0;
+	}
+}

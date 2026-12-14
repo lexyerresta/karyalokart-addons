@@ -1,0 +1,47 @@
+.kla-facts {
+	--kla-rule-color: color-mix(in srgb, currentColor 25%, transparent);
+	--kla-gap: 2em;
+	box-sizing: border-box;
+}
+
+.kla-facts *,
+.kla-facts *::before,
+.kla-facts *::after {
+	box-sizing: border-box;
+}
+
+.kla-facts .kla-facts__heading {
+	margin: 0 0 0.75em;
+	font-size: 1.25em;
+	line-height: 1.25;
+	overflow-wrap: anywhere;
+}
+
+/* Each fact opens with a hairline: the same ledger line as the other Karyalokart widgets. */
+.kla-facts .kla-facts__list {
+	display: grid;
+	grid-template-columns: repeat(var(--kla-columns, 3), minmax(0, 1fr));
+	column-gap: var(--kla-gap);
+	margin: 0;
+	padding: 0;
+}
+
+.kla-facts__item {
+	min-width: 0;
+	padding: 0.875em 0;
+	border-top: 1px solid var(--kla-rule-color);
+}
+
+.kla-facts .kla-facts__label {
+	margin: 0;
+	font-size: 0.8125em;
+	font-weight: 600;
+	line-height: 1.4;
+}
+
+.kla-facts .kla-facts__value {
+	margin: 0.25em 0 0;
+	font-size: 1.0625em;
+	line-height: 1.4;
+	overflow-wrap: anywhere;
+}

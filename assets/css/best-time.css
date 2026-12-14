@@ -1,0 +1,135 @@
+.kla-season {
+	--kla-rule-color: color-mix(in srgb, currentColor 25%, transparent);
+	--kla-bar-color: currentColor;
+	--kla-bar-height: 1.25em;
+	box-sizing: border-box;
+}
+
+.kla-season *,
+.kla-season *::before,
+.kla-season *::after {
+	box-sizing: border-box;
+}
+
+.kla-season .kla-season__heading {
+	margin: 0 0 0.75em;
+	font-size: 1.25em;
+	line-height: 1.25;
+	overflow-wrap: anywhere;
+}
+
+.kla-season .kla-season__months {
+	display: grid;
+	grid-template-columns: repeat(var(--kla-columns, 12), minmax(0, 1fr));
+	gap: 1em 0.25em;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.kla-season .kla-season__cell {
+	display: flex;
+	flex-direction: column;
+	gap: 0.375em;
+	min-width: 0;
+	margin: 0;
+}
+
+.kla-season .kla-season__cell::before,
+.kla-season .kla-season__cell::marker {
+	content: none;
+}
+
+.kla-season__month {
+	font-size: 0.8125em;
+	font-weight: 600;
+	line-height: 1.2;
+	text-align: center;
+	overflow-wrap: anywhere;
+}
+
+/* Rating is carried by the pattern: solid, hatched, outlined. Unrated months keep only a baseline. */
+.kla-season__bar {
+	display: block;
+	height: var(--kla-bar-height);
+	border-bottom: 1px solid var(--kla-rule-color);
+}
+
+.kla-season__bar--best,
+.kla-season__bar--good,
+.kla-season__bar--poor {
+	border: 1px solid var(--kla-bar-color);
+}
+
+.kla-season__bar--best {
+	background-color: var(--kla-bar-color);
+}
+
+.kla-season__bar--good {
+	background-image: repeating-linear-gradient(135deg, var(--kla-bar-color) 0 1.5px, transparent 1.5px 5px);
+}
+
+.kla-season .kla-season__key {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5em 1.5em;
+	margin: 1em 0 0;
+	padding: 0;
+	list-style: none;
+	font-size: 0.875em;
+	line-height: 1.4;
+}
+
+.kla-season .kla-season__key-item {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5em;
+	margin: 0;
+}
+
+.kla-season .kla-season__key-item::before,
+.kla-season .kla-season__key-item::marker {
+	content: none;
+}
+
+.kla-season__swatch {
+	display: inline-block;
+	flex: none;
+	width: 1.75em;
+	height: 0.875em;
+}
+
+.kla-season .kla-season__notes {
+	margin: 1.25em 0 0;
+	padding: 0;
+	border-top: 1px solid var(--kla-rule-color);
+}
+
+.kla-season__note {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.125em 1em;
+	padding: 0.5em 0;
+	border-bottom: 1px solid var(--kla-rule-color);
+	line-height: 1.45;
+}
+
+.kla-season__note dt {
+	flex: 0 0 8em;
+	margin: 0;
+	font-weight: 600;
+}
+
+.kla-season__note dd {
+	flex: 1 1 14rem;
+	min-width: 0;
+	margin: 0;
+}
+
+@media (forced-colors: active) {
+	.kla-season__bar,
+	.kla-season__swatch {
+		forced-color-adjust: none;
+		--kla-bar-color: CanvasText;
+	}
+}

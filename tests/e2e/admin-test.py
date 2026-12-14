@@ -13,7 +13,7 @@ with sync_playwright() as p:
     login(pg,"admin","admin")
     pg.goto(BASE+"/wp-admin/admin.php?page=karyalokart-addons")
     rec("admin menu item present", pg.locator("#toplevel_page_karyalokart-addons").count()==1)
-    rec("6 checkboxes, all checked by default", pg.locator("input[type=checkbox][name*=enabled]").count()==6 and pg.locator("input[type=checkbox][name*=enabled]:checked").count()==6)
+    rec("14 checkboxes, all checked by default", pg.locator("input[type=checkbox][name*=enabled]").count()==14 and pg.locator("input[type=checkbox][name*=enabled]:checked").count()==14)
     rec("grouped by category", pg.locator(".wrap h2").all_text_contents()==["Travel and tourism","Business and marketing"], str(pg.locator(".wrap h2").all_text_contents()))
     pg.screenshot(path=os.path.join(OUT,"admin-settings.png"), full_page=True)
     pg.uncheck("#kla-widget-destination-gallery"); pg.click("#submit"); pg.wait_for_load_state("load")
@@ -30,7 +30,8 @@ with sync_playwright() as p:
     pg.goto(BASE+"/wp-admin/admin.php?page=karyalokart-addons"); pg.check("#kla-widget-destination-gallery"); pg.click("#submit"); pg.wait_for_load_state("load")
     rec("re-enable works", wp("option","get","karyalokart_addons_disabled_widgets","--format=json")=="[]")
     # Elementor editor
-    pg.goto(BASE+"/wp-admin/post.php?post=11&action=elementor"); pg.wait_for_selector("#elementor-preview-iframe", timeout=60000)
+    card_id=wp("post","list","--post_type=page","--name=kla-tour-card","--field=ID")
+    pg.goto(BASE+f"/wp-admin/post.php?post={card_id}&action=elementor"); pg.wait_for_selector("#elementor-preview-iframe", timeout=60000)
     pg.wait_for_timeout(6000)
     fr=pg.frame_locator("#elementor-preview-iframe")
     rec("editor preview renders Tour Card", fr.locator(".kla-tour-card").count()>=2)
@@ -39,8 +40,23 @@ with sync_playwright() as p:
     cats=pg.locator("#elementor-panel-category-karyalokart")
     rec("panel has Karyalokart category", cats.count()==1)
     titles=pg.locator("#elementor-panel-category-karyalokart .elementor-element .title").all_text_contents()
-    rec("panel lists 6 widgets with icons", len(titles)==6 and pg.locator("#elementor-panel-category-karyalokart .elementor-element .icon i").count()==6, str(titles))
+    rec("panel lists 14 widgets", len(titles)==14, str(titles))
+    icons=pg.evaluate("""()=>[...document.querySelectorAll('#elementor-panel-category-karyalokart .elementor-element .icon i')].map(i=>{const s=getComputedStyle(i); const r=i.getBoundingClientRect();
+        return {cls:i.className, mask:(s.maskImage||s.webkitMaskImage||'').slice(0,30), w:Math.round(r.width), h:Math.round(r.height), bg:s.backgroundColor};})""")
+    rec("every panel widget has its own custom icon", len(icons)==14 and len({i["cls"] for i in icons})==14 and all(i["cls"].startswith("kla-icon kla-icon-") and "svg" in i["mask"] for i in icons), str(icons[:2]))
+    rec("panel icons have a visible size", all(i["w"]>=20 and i["h"]>=20 for i in icons), str({(i["w"],i["h"]) for i in icons}))
+    rec("panel icons follow the panel text color", all(i["bg"]!="rgba(0, 0, 0, 0)" for i in icons), icons[0]["bg"] if icons else "")
+    rec("KL marker on all 14 cards", pg.evaluate("""()=>[...document.querySelectorAll('#elementor-panel .elementor-element[data-library-element-type^="kla-"]')].filter(e=>getComputedStyle(e,'::after').content.includes('KL')).length""")==14)
+    pg.locator("#elementor-panel-category-karyalokart").screenshot(path=os.path.join(OUT,"editor-panel-icons.png"))
     pg.screenshot(path=os.path.join(OUT,"editor.png"))
+    # each new widget previews in the editor
+    for slug in ["kla-trip-facts","kla-departures","kla-faq","kla-compare"]:
+        pid=wp("post","list","--post_type=page",f"--name={slug}","--field=ID")
+        pg.goto(BASE+f"/wp-admin/post.php?post={pid}&action=elementor"); pg.wait_for_selector("#elementor-preview-iframe", timeout=60000); pg.wait_for_timeout(5000)
+        fr=pg.frame_locator("#elementor-preview-iframe")
+        rec(f"editor: {slug} shows hint for its empty widget", fr.locator(".kla-editor-hint").count()==1)
+    fr=pg.frame_locator("#elementor-preview-iframe")
+    rec("editor: compare slider active in preview", fr.locator(".kla-compare--ready").count()==1)
     rec("no JS errors in admin/editor", not [e for e in errs if "kla" in e.lower()], "; ".join(errs)[:300])
     ctx.close()
     # editor role cannot reach settings

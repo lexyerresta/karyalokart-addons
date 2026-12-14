@@ -18,7 +18,7 @@ class TourGrid extends Base {
 	}
 
 	public function get_icon(): string {
-		return 'eicon-gallery-grid';
+		return 'kla-icon kla-icon-tour-grid';
 	}
 
 	public function get_keywords(): array {

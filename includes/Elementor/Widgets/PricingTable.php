@@ -25,7 +25,7 @@ class PricingTable extends Base {
 	}
 
 	public function get_icon(): string {
-		return 'eicon-price-table';
+		return 'kla-icon kla-icon-pricing-table';
 	}
 
 	public function get_keywords(): array {

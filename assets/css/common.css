@@ -23,12 +23,14 @@
 /* Colors come from custom properties set on the widget wrapper by the Style controls,
    so theme link rules and stylesheet order cannot override an editor's choice. */
 a.kla-button,
-a.kla-button:visited {
+a.kla-button:visited,
+button.kla-button {
 	color: var(--kla-btn-text, currentColor);
 	text-decoration: none;
 }
 
-.kla-button {
+.kla-button,
+button.kla-button {
 	box-sizing: border-box;
 	display: inline-flex;
 	align-items: center;
@@ -44,12 +46,16 @@ a.kla-button:visited {
 	font-weight: 600;
 	line-height: 1.2;
 	text-align: center;
+	letter-spacing: normal;
+	text-transform: none;
 	cursor: pointer;
 	transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
 a.kla-button:hover,
-a.kla-button:focus-visible {
+a.kla-button:focus-visible,
+button.kla-button:hover,
+button.kla-button:focus-visible {
 	color: var(--kla-btn-text-hover, var(--kla-btn-text, currentColor));
 	border-color: var(--kla-btn-border-hover, var(--kla-btn-border, currentColor));
 	background-color: var(--kla-btn-bg-hover, color-mix(in srgb, currentColor 8%, var(--kla-btn-bg, transparent)));
@@ -57,7 +63,8 @@ a.kla-button:focus-visible {
 	text-underline-offset: 0.2em;
 }
 
-a.kla-button:active {
+a.kla-button:active,
+button.kla-button:active {
 	background-color: var(--kla-btn-bg-hover, color-mix(in srgb, currentColor 16%, var(--kla-btn-bg, transparent)));
 }
 

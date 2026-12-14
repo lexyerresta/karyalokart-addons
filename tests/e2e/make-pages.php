@@ -46,6 +46,65 @@ $pages = array(
 		$w( 'kla-whatsapp-cta', array( 'phone' => '0812 0000 0000' ) ),
 		$w( 'kla-whatsapp-cta', array( 'phone' => '6281200000000', 'label' => '', 'new_tab' => '', 'align' => 'stretch' ) ),
 	), array( 'flex_direction' => 'column' ) ) ),
+	'kla-trip-facts' => array( $box( array(
+		$w( 'kla-trip-facts', array( 'heading' => 'Test trip facts', 'facts' => array(
+			array( '_id' => 'a1', 'label' => 'Duration', 'value' => '3 days, 2 nights' ),
+			array( '_id' => 'a2', 'label' => 'Group size', 'value' => '' ),
+			array( '_id' => 'a3', 'label' => 'Difficulty', 'value' => 'Moderate' ),
+			array( '_id' => 'a4', 'label' => 'Pickup', 'value' => 'Test hotel lobby in a long place name for wrapping checks' ),
+			array( '_id' => 'a5', 'label' => 'Guide languages', 'value' => '<b>English</b>, Bahasa Indonesia' ),
+		) ) ),
+		$w( 'kla-trip-facts', array() ),
+	), array( 'flex_direction' => 'column' ) ) ),
+	'kla-inclusions' => array( $box( array(
+		$w( 'kla-inclusions', array( 'included_items' => "Test hotel two nights\nTest breakfast\n\n  Test guide  ", 'excluded_items' => "Test flights\nTest tips" ) ),
+		$w( 'kla-inclusions', array( 'included_items' => "Only included item", 'excluded_heading' => 'Not included' ) ),
+		$w( 'kla-inclusions', array() ),
+	), array( 'flex_direction' => 'column' ) ) ),
+	'kla-best-time' => array( $box( array(
+		$w( 'kla-best-time', array( 'heading' => 'Test best time', 'month_1' => 'poor', 'month_2' => 'poor', 'month_4' => 'good', 'month_5' => 'best', 'month_6' => 'best', 'month_7' => 'best', 'month_8' => 'best', 'month_9' => 'good', 'month_12' => 'evil',
+			'note_7' => 'Test note: dry season, busy trails', 'note_1' => 'Test note: heavy rain' ) ),
+		$w( 'kla-best-time', array() ),
+	), array( 'flex_direction' => 'column' ) ) ),
+	'kla-route' => array( $box( array_map( function ( $dir ) use ( $w ) {
+		return $w( 'kla-route-stops', array( 'direction' => $dir, 'stops' => array(
+			array( '_id' => 's1', 'name' => "Test airport ($dir)", 'note' => 'Test pickup note', 'leg' => '1 h by car' ),
+			array( '_id' => 's2', 'name' => 'Test town', 'leg' => '2 h 30 min by car, 85 km' ),
+			array( '_id' => 's3', 'leg' => '' ),
+			array( '_id' => 's4', 'name' => 'Test final stop with a long name for wrapping', 'leg' => 'should not show' ),
+		) ) );
+	}, array( 'vertical', 'horizontal' ) ), array( 'flex_direction' => 'column' ) ) ),
+	'kla-departures' => array( $box( array(
+		$w( 'kla-departure-dates', array( 'heading' => 'Test departures', 'cta_label' => 'Book', 'departures' => array(
+			array( '_id' => 'p1', 'start' => gmdate( 'Y-m-d', strtotime( '+60 days' ) ), 'price' => 'IDR 4.500.000', 'status' => 'Test open', 'link' => array( 'url' => '/sample-page/' ) ),
+			array( '_id' => 'p2', 'start' => gmdate( 'Y-m-d', strtotime( '+20 days' ) ), 'end' => gmdate( 'Y-m-d', strtotime( '+23 days' ) ), 'price' => 'IDR 4.200.000', 'status' => 'Test full', 'closed' => 'yes', 'link' => array( 'url' => '/sample-page/' ) ),
+			array( '_id' => 'p3', 'start' => gmdate( 'Y-m-d', strtotime( '-20 days' ) ), 'price' => 'PAST ROW', 'status' => 'past' ),
+			array( '_id' => 'p4', 'start' => 'not a date', 'price' => 'BAD ROW' ),
+			array( '_id' => 'p5', 'start' => gmdate( 'Y-m-d', strtotime( '+90 days' ) ), 'end' => gmdate( 'Y-m-d', strtotime( '+80 days' ) ), 'link' => array( 'url' => 'javascript:alert(1)' ) ),
+		) ) ),
+		$w( 'kla-departure-dates', array( 'departures' => array( array( '_id' => 'q1', 'start' => gmdate( 'Y-m-d', strtotime( '-5 days' ) ) ) ) ) ),
+	), array( 'flex_direction' => 'column' ) ) ),
+	'kla-packing' => array( $box( array(
+		$w( 'kla-packing-checklist', array( 'heading' => 'Test packing list', 'groups' => array(
+			array( '_id' => 'g1', 'group' => 'Test clothing', 'items' => "Rain jacket\nWalking shoes\nHat" ),
+			array( '_id' => 'g2', 'group' => '', 'items' => "Sunscreen\nTest item with a long name that should wrap on narrow phones" ),
+			array( '_id' => 'g3', 'group' => 'Empty group', 'items' => '' ),
+		) ) ),
+		$w( 'kla-packing-checklist', array() ),
+	), array( 'flex_direction' => 'column' ) ) ),
+	'kla-compare' => array( $box( array(
+		$w( 'kla-image-comparison', array( 'first_image' => $img( 7 ), 'second_image' => $img( 8 ), 'first_label' => 'Test before', 'second_label' => 'Test after', 'start' => array( 'unit' => '%', 'size' => 40 ) ) ),
+		$w( 'kla-image-comparison', array( 'first_image' => $img( 7 ) ) ),
+	), array( 'flex_direction' => 'column' ) ) ),
+	'kla-faq' => array( $box( array(
+		$w( 'kla-faq-accordion', array( 'open_first' => 'yes', 'exclusive' => 'yes', 'schema' => 'yes', 'items' => array(
+			array( '_id' => 'q1', 'question' => 'Test question one?', 'answer' => '<p>Test answer one with <a href="/sample-page/">a link</a>.</p>' ),
+			array( '_id' => 'q2', 'question' => 'Test question two with a long text that wraps on phones?', 'answer' => 'Plain answer two.<script>alert(1)</script>' ),
+			array( '_id' => 'q3', 'question' => 'Question without answer', 'answer' => '' ),
+			array( '_id' => 'q4', 'question' => 'Test question </script><b>three</b>?', 'answer' => '<p>Answer three.</p>' ),
+		) ) ),
+		$w( 'kla-faq-accordion', array() ),
+	), array( 'flex_direction' => 'column' ) ) ),
 );
 foreach ( $pages as $slug => $data ) {
 	$existing = get_page_by_path( $slug );

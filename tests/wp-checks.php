@@ -7,6 +7,7 @@
 
 use Karyalokart\Addons\Admin\Settings;
 use Karyalokart\Addons\Elementor\WidgetManager;
+use Karyalokart\Addons\Elementor\Widgets\Base;
 use Karyalokart\Addons\Elementor\Widgets\WhatsAppCTA;
 
 $failed = 0;
@@ -40,7 +41,30 @@ $check( 'build_url encodes message', 'https://wa.me/6281234567890?text=Halo%20%2
 $check( 'build_url without message', 'https://wa.me/6281234567890' === WhatsAppCTA::build_url( '6281234567890', '  ' ) );
 
 $all = array_keys( WidgetManager::all() );
-$check( 'six widgets declared', 6 === count( $all ) );
+$check( 'fourteen widgets declared', 14 === count( $all ) );
+foreach ( WidgetManager::all() as $slug => $widget ) {
+	$check( "$slug class exists", class_exists( $widget['class'] ) );
+	foreach ( $widget['styles'] as $file ) {
+		$check( "$slug style file $file exists", is_readable( KARYALOKART_ADDONS_PATH . 'assets/css/' . $file ) );
+	}
+	foreach ( $widget['scripts'] as $file ) {
+		$check( "$slug script file $file exists", is_readable( KARYALOKART_ADDONS_PATH . 'assets/js/' . $file ) );
+	}
+	$icon = ( new $widget['class']() )->get_icon();
+	$check( "$slug uses its own panel icon", 'kla-icon kla-icon-' . $slug === $icon, $icon );
+}
+$editor_css = (string) file_get_contents( KARYALOKART_ADDONS_PATH . 'assets/css/editor.css' );
+$missing    = array_filter(
+	$all,
+	static function ( $slug ) use ( $editor_css ) {
+		return false === strpos( $editor_css, '.kla-icon-' . $slug . ' {' );
+	}
+);
+$check( 'editor.css defines an icon for every widget', ! $missing, implode( ', ', $missing ) );
+
+$check( 'lines(): trims and drops blank lines', array( 'a', 'b c' ) === Base::lines( "  a \r\n\n b c\r  \n" ) );
+$check( 'lines(): non-string gives empty', array() === Base::lines( array( 'a' ) ) );
+$check( 'filled_rows(): keeps rows with any value', 1 === count( Base::filled_rows( array( array( 'name' => '' ), array( 'name' => ' x ' ), 'junk' ), array( 'name' ) ) ) );
 $check( 'sanitize: form with all checked disables none', array() === Settings::sanitize( array( 'submitted' => '1', 'enabled' => $all ) ) );
 $check( 'sanitize: form with none checked disables all', $all === Settings::sanitize( array( 'submitted' => '1' ) ) );
 $check( 'sanitize: unknown slugs dropped', array( 'tour-card' ) === Settings::sanitize( array( 'tour-card', 'evil<script>', 'nope' ) ) );

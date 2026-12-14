@@ -1,0 +1,111 @@
+.kla-departures {
+	--kla-rule-color: color-mix(in srgb, currentColor 25%, transparent);
+	--kla-cell-space: 0.875em;
+	box-sizing: border-box;
+}
+
+.kla-departures *,
+.kla-departures *::before,
+.kla-departures *::after {
+	box-sizing: border-box;
+}
+
+.kla-departures .kla-departures__heading {
+	margin: 0 0 0.75em;
+	font-size: 1.25em;
+	line-height: 1.25;
+	overflow-wrap: anywhere;
+}
+
+.kla-departures table.kla-departures__table {
+	width: 100%;
+	margin: 0;
+	border: 0;
+	border-collapse: collapse;
+	font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* Selectors are specific enough to beat theme table borders and zebra rows. */
+.kla-departures table.kla-departures__table tr > :is(th, td) {
+	padding: var(--kla-cell-space) 1em var(--kla-cell-space) 0;
+	border: 0;
+	border-bottom: 1px solid var(--kla-rule-color);
+	background: none;
+	line-height: 1.45;
+	text-align: start;
+	vertical-align: middle;
+}
+
+.kla-departures table.kla-departures__table tr > :is(th, td):last-child {
+	padding-right: 0;
+}
+
+.kla-departures table.kla-departures__table thead tr > :is(th, td) {
+	padding-top: 0;
+	font-size: 0.8125em;
+	font-weight: 600;
+}
+
+.kla-departures table.kla-departures__table tr > .kla-departures__date {
+	font-weight: 600;
+}
+
+.kla-departures table.kla-departures__table tr > .kla-departures__action {
+	text-align: end;
+	white-space: nowrap;
+}
+
+/* Phones: each departure becomes a block; the column name sits above each value. */
+@media (max-width: 600px) {
+	.kla-departures table.kla-departures__table,
+	.kla-departures table.kla-departures__table tbody,
+	.kla-departures table.kla-departures__table tr,
+	.kla-departures table.kla-departures__table tr > :is(th, td) {
+		display: block;
+		width: auto;
+	}
+
+	.kla-departures table.kla-departures__table thead {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip: rect(0, 0, 0, 0);
+		white-space: nowrap;
+	}
+
+	.kla-departures table.kla-departures__table tbody tr {
+		padding: var(--kla-cell-space) 0;
+		border-bottom: 1px solid var(--kla-rule-color);
+	}
+
+	.kla-departures table.kla-departures__table tbody tr:first-child {
+		border-top: 1px solid var(--kla-rule-color);
+	}
+
+	.kla-departures table.kla-departures__table tr > :is(th, td) {
+		padding: 0.25em 0;
+		border: 0;
+	}
+
+	.kla-departures table.kla-departures__table td[data-label]::before {
+		content: attr(data-label);
+		display: block;
+		font-size: 0.8125em;
+		font-weight: 600;
+	}
+
+	.kla-departures table.kla-departures__table tr > .kla-departures__action {
+		padding-top: 0.75em;
+		text-align: start;
+	}
+
+	.kla-departures table.kla-departures__table tr > td[data-label]:empty,
+	.kla-departures table.kla-departures__table tr > .kla-departures__action--none {
+		display: none;
+	}
+
+	.kla-departures__cta {
+		width: 100%;
+	}
+}

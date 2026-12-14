@@ -1,0 +1,168 @@
+.kla-compare {
+	--kla-pos: 50%;
+	--kla-divider: #fff;
+	--kla-divider-ink: #1a1a1a;
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+.kla-compare *,
+.kla-compare *::before,
+.kla-compare *::after {
+	box-sizing: border-box;
+}
+
+/* Without the script: both photos, one after the other. */
+.kla-compare__frame {
+	display: flex;
+	flex-direction: column;
+	gap: 1em;
+}
+
+.kla-compare__pane {
+	position: relative;
+	margin: 0;
+}
+
+.kla-compare .kla-compare__img {
+	display: block;
+	width: 100%;
+	max-width: 100%;
+	height: auto;
+	margin: 0;
+	border: 0;
+	border-radius: 0;
+	box-shadow: none;
+}
+
+.kla-compare__label {
+	position: absolute;
+	top: 0.75em;
+	max-width: calc(50% - 1.5em);
+	padding: 0.25em 0.625em;
+	background-color: rgba(0, 0, 0, 0.75);
+	color: #fff;
+	font-size: 0.8125em;
+	font-weight: 600;
+	line-height: 1.3;
+	overflow-wrap: anywhere;
+	pointer-events: none;
+}
+
+.kla-compare__label--first {
+	left: 0.75em;
+}
+
+.kla-compare__label--second {
+	right: 0.75em;
+}
+
+.kla-compare__handle {
+	display: none;
+}
+
+/* With the script: the second photo lies on top of the first and is cut at the divider. */
+.kla-compare--ready .kla-compare__frame {
+	display: block;
+	position: relative;
+	overflow: hidden;
+	-webkit-user-select: none;
+	user-select: none;
+}
+
+.kla-compare--ready .kla-compare__pane--second {
+	position: absolute;
+	inset: 0;
+	clip-path: inset(0 0 0 var(--kla-pos));
+}
+
+.kla-compare--ready .kla-compare__pane--second .kla-compare__img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+/* The range input covers the frame, invisible: pointer, touch and keyboard all move it.
+   A 1px thumb keeps the divider under the pointer all the way to both edges. */
+.kla-compare input.kla-compare__range {
+	position: absolute;
+	inset: 0;
+	z-index: 2;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	opacity: 0;
+	cursor: ew-resize;
+	touch-action: pan-y;
+	-webkit-appearance: none;
+	appearance: none;
+}
+
+.kla-compare input.kla-compare__range::-webkit-slider-thumb {
+	width: 1px;
+	height: 1px;
+	-webkit-appearance: none;
+	appearance: none;
+}
+
+.kla-compare input.kla-compare__range::-moz-range-thumb {
+	width: 1px;
+	height: 1px;
+	border: 0;
+}
+
+.kla-compare--ready .kla-compare__handle {
+	display: block;
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	left: var(--kla-pos);
+	z-index: 1;
+	width: 0;
+	border-left: 2px solid var(--kla-divider);
+	transform: translateX(-1px);
+	pointer-events: none;
+}
+
+.kla-compare__handle::before,
+.kla-compare__handle::after {
+	content: "";
+	position: absolute;
+	top: 50%;
+	left: -1px;
+	width: 44px;
+	height: 44px;
+	transform: translate(-50%, -50%);
+}
+
+.kla-compare__handle::after {
+	border-radius: 50%;
+	background-color: var(--kla-divider);
+	box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.3);
+}
+
+.kla-compare__handle::before {
+	z-index: 1;
+	background-color: var(--kla-divider-ink);
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cpath d='M17 15l-7 7 7 7M27 15l7 7-7 7' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='square'/%3E%3C/svg%3E") center / 100% no-repeat;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cpath d='M17 15l-7 7 7 7M27 15l7 7-7 7' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='square'/%3E%3C/svg%3E") center / 100% no-repeat;
+}
+
+/* Keyboard focus: a dark and a light ring, visible on any photo. */
+.kla-compare__range:focus-visible + .kla-compare__handle::after {
+	box-shadow: 0 0 0 3px var(--kla-divider-ink), 0 0 0 6px var(--kla-divider);
+}
+
+@media (forced-colors: active) {
+	.kla-compare--ready .kla-compare__handle {
+		border-left-color: CanvasText;
+	}
+
+	.kla-compare__handle::after {
+		border: 2px solid CanvasText;
+	}
+}

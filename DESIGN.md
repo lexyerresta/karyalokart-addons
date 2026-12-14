@@ -66,6 +66,21 @@ not from a palette.
 | Destination Gallery | Uniform grid or lead image (first image spans two columns and two rows); captions below images | Photography first, no overlays |
 | Pricing Table | One plan per widget; price block, ledger line, inclusion list with text + mark for included/not included | Comparison happens across columns; each plan reads top to bottom |
 | WhatsApp CTA | A single solid button with the WhatsApp mark and a specific label | A conversion action, placed by the editor, never floating |
+| Trip Facts | Description list in columns, each fact opened by a hairline; small bold label over the value | Facts scan like a ledger; empty facts never leave gaps |
+| Inclusions / Exclusions | Two lists side by side (wrap under 16rem), check and dash marks, hairline rows | Same marks as Pricing Table, so the meaning carries across widgets |
+| Best Time to Visit | Twelve cells; rating as pattern (solid, hatched, outlined) in one color, named in text for screen readers, plus a key | Color-blind safe and printable; one color keeps it inside any theme |
+| Route Stops | Numbered square markers joined by a hairline; leg text under each stop | Order and distance carried by numerals and text, not a map |
+| Departure Dates | Plain table with hairline rows; on phones each date becomes a block with column names above values | Dates are compared down a column; no countdowns or scarcity badges |
+| Packing Checklist | Square checkboxes on hairline rows, grouped by fieldset; clear button | Native form controls: keyboard and screen readers work without script |
+| Image Comparison | Second photo cut at a divider over the first; round handle with two chevrons | The photos are the content; the handle is the only chrome |
+| FAQ Accordion | Native details/summary, hairline rows, plus/minus | Same pattern as the itinerary accordion |
+
+## Panel icons
+
+Fourteen line icons on a 24px grid, 1.5 stroke, square caps and mitered joins, each standing on
+the same baseline rule (the ledger line). Drawn as CSS masks so they follow the Elementor panel's
+text color in light and dark mode. Editor only. Sources: `tools/icons/*.svg`, built into
+`assets/css/editor.css` by `tools/build-icons.py`.
 
 ## Spacing
 

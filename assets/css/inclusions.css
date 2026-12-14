@@ -1,0 +1,57 @@
+.kla-inclusions {
+	--kla-rule-color: color-mix(in srgb, currentColor 25%, transparent);
+	--kla-gap: 2.5em;
+	box-sizing: border-box;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1.75em var(--kla-gap);
+}
+
+.kla-inclusions *,
+.kla-inclusions *::before,
+.kla-inclusions *::after {
+	box-sizing: border-box;
+}
+
+/* Two columns while each keeps 16rem, then one above the other. */
+.kla-inclusions__column {
+	flex: 1 1 16rem;
+	min-width: 0;
+}
+
+.kla-inclusions .kla-inclusions__heading {
+	margin: 0 0 0.5em;
+	font-size: 1.125em;
+	line-height: 1.3;
+	overflow-wrap: anywhere;
+}
+
+.kla-inclusions .kla-inclusions__list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	border-top: 1px solid var(--kla-rule-color);
+}
+
+.kla-inclusions .kla-inclusions__item {
+	display: flex;
+	align-items: flex-start;
+	gap: 0.625em;
+	margin: 0;
+	padding: 0.5em 0;
+	border-bottom: 1px solid var(--kla-rule-color);
+	line-height: 1.45;
+	overflow-wrap: anywhere;
+}
+
+.kla-inclusions .kla-inclusions__item::before,
+.kla-inclusions .kla-inclusions__item::marker {
+	content: none;
+}
+
+.kla-inclusions__mark {
+	flex: none;
+	width: 1em;
+	height: 1em;
+	margin-top: 0.225em;
+}

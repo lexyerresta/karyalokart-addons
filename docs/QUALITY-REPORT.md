@@ -1,4 +1,46 @@
-# Quality report: Karyalokart Addons 1.0.0 (release candidate)
+# Quality report: Karyalokart Addons
+
+## 1.1.0: eight new widgets and custom panel icons
+
+Date: 2026-12-14. WordPress 7.2, Elementor 4.4.3, PHP 8.3, Hello Elementor; browser suite also
+run on Twenty Twenty-Five. Installed from the built ZIP.
+
+| Check | Result | Evidence / Notes |
+| --- | --- | --- |
+| PHP syntax | PASS | `php -l` on PHP 7.4.33 and 8.3: 0 errors |
+| Server checks | PASS 98/98 | 14 widgets registered with class, CSS/JS files and their own icon; helpers for line lists and empty repeater rows |
+| Browser checks | PASS 415/415 (Hello), 415/415 (Twenty Twenty-Five) | 14 pages x 5 widths: no overflow, no console errors, wrappers hug content, tap targets >= 44 px; per-widget behaviour below |
+| Admin and editor | PASS 26/26 | 14 settings checkboxes; panel shows 14 cards, each with a distinct SVG mask icon and the KL mark; empty-widget hints in the editor preview; comparison slider active in the preview |
+| debug.log | PASS | 0 lines after the full run |
+| Asset loading | PASS | Each page loads `kla-common` and its own widget CSS only; JS only on Image Comparison and Destination Gallery pages |
+
+Behaviour covered by the browser suite: Trip Facts hides rows without a value and escapes typed
+HTML; Inclusions drops blank lines; Best Time shows 12 months, ignores an invalid rating, names the
+rating in text and uses three visually different patterns; Route Stops drops empty stops and the
+leg after the last stop; Departure Dates hides past and invalid dates, sorts by date, drops a
+`javascript:` link, ignores a return date before the departure, hides the button on closed dates;
+Packing Checklist ticks by click and Space, strikes through, clears with the reset button, sends
+no request and leaves storage and cookies unchanged; Image Comparison starts at the editor's
+position, moves with arrow keys, End, mouse click and touch tap, announces its value, shows a focus
+ring, and without JavaScript shows both photos; FAQ drops questions without answers, opens the
+first, keeps one open at a time, strips `<script>` from answers and outputs valid FAQPage JSON
+that cannot close its own script tag.
+
+Defect found and fixed: Departure Dates crashed the Elementor editor (PHP fatal). Elementor calls
+`is_dynamic_content()` on the bare widget type while building the editor config, and reading a
+setting there throws. The method now returns false when the widget has no id. The admin suite
+opens the editor for the new widget pages to catch this class of error.
+
+Contrast of colors the plugin sets: comparison labels white on at least 75% black (worst case
+#404040 over a white photo) PASS; handle arrows #1A1A1A on #FFFFFF PASS. Em dash and buzzword
+greps: 0.
+
+Not tested in 1.1.0: Elementor 3.20.0 (1.0.0 was), real screen readers, real phones (emulated
+viewports and touch only), RTL.
+
+---
+
+## 1.0.0 (release candidate)
 
 Date: 2026-12-14. Environment: Docker, `wordpress:6-php8.3-apache` (PHP 8.3), MariaDB 11.
 Test harness: `tests/wp-checks.php` (server), `tests/e2e/` (Playwright, fixtures, compose file).

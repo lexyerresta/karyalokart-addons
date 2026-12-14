@@ -18,7 +18,7 @@ class DestinationGallery extends Base {
 	}
 
 	public function get_icon(): string {
-		return 'eicon-gallery-justified';
+		return 'kla-icon kla-icon-destination-gallery';
 	}
 
 	public function get_keywords(): array {

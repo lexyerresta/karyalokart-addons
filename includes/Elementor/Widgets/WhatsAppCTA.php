@@ -18,7 +18,7 @@ class WhatsAppCTA extends Base {
 	}
 
 	public function get_icon(): string {
-		return 'eicon-button';
+		return 'kla-icon kla-icon-whatsapp-cta';
 	}
 
 	public function get_keywords(): array {

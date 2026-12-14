@@ -1,6 +1,8 @@
 <?php
 namespace Karyalokart\Addons\Elementor\Widgets;
 
+use Elementor\Controls_Manager;
+use Elementor\Group_Control_Typography;
 use Elementor\Plugin as Elementor;
 use Elementor\Widget_Base;
 use Karyalokart\Addons\Elementor\Category;
@@ -119,5 +121,129 @@ abstract class Base extends Widget_Base {
 			return '';
 		}
 		return sprintf( '<img src="%s" alt="%s" loading="lazy" decoding="async">', $url, esc_attr( $alt ) );
+	}
+
+	/**
+	 * Adds a Style section with a color and typography control per text part.
+	 *
+	 * @param array<string, array{0:string, 1:string}> $parts key => [label, selector relative to the wrapper].
+	 */
+	protected function register_text_styles( string $section_id, array $parts, string $label = '' ): void {
+		$this->start_controls_section(
+			$section_id,
+			array(
+				'label' => '' !== $label ? $label : esc_html__( 'Text', 'karyalokart-addons' ),
+				'tab'   => Controls_Manager::TAB_STYLE,
+			)
+		);
+
+		$first = true;
+		foreach ( $parts as $key => $part ) {
+			$this->add_control(
+				'heading_' . $key,
+				array(
+					'label'     => $part[0],
+					'type'      => Controls_Manager::HEADING,
+					'separator' => $first ? 'none' : 'before',
+				)
+			);
+			$this->add_control(
+				$key . '_color',
+				array(
+					'label'     => esc_html__( 'Color', 'karyalokart-addons' ),
+					'type'      => Controls_Manager::COLOR,
+					'selectors' => array( '{{WRAPPER}} ' . $part[1] => 'color: {{VALUE}};' ),
+				)
+			);
+			$this->add_group_control(
+				Group_Control_Typography::get_type(),
+				array(
+					'name'     => $key . '_typography',
+					'selector' => '{{WRAPPER}} ' . $part[1],
+				)
+			);
+			$first = false;
+		}
+
+		$this->end_controls_section();
+	}
+
+	protected function add_title_tag_control( string $label, string $default = 'h3', array $extra = array() ): void {
+		$this->add_control(
+			'title_tag',
+			array_merge(
+				array(
+					'label'   => $label,
+					'type'    => Controls_Manager::SELECT,
+					'default' => $default,
+					'options' => array_combine( self::TITLE_TAGS, self::TITLE_TAGS ),
+				),
+				$extra
+			)
+		);
+	}
+
+	/**
+	 * Non-empty lines of a textarea value.
+	 *
+	 * @return string[]
+	 */
+	public static function lines( $value ): array {
+		if ( ! is_string( $value ) ) {
+			return array();
+		}
+		return array_values( array_filter( array_map( 'trim', preg_split( '/\r\n|\r|\n/', $value ) ), 'strlen' ) );
+	}
+
+	/**
+	 * Repeater rows that have at least one non-empty value among $keys.
+	 */
+	public static function filled_rows( $rows, array $keys ): array {
+		if ( ! is_array( $rows ) ) {
+			return array();
+		}
+		return array_values(
+			array_filter(
+				$rows,
+				static function ( $row ) use ( $keys ) {
+					if ( ! is_array( $row ) ) {
+						return false;
+					}
+					foreach ( $keys as $key ) {
+						$value = $row[ $key ] ?? '';
+						if ( is_array( $value ) ? ! empty( $value['url'] ) : '' !== trim( wp_strip_all_tags( (string) $value ) ) ) {
+							return true;
+						}
+					}
+					return false;
+				}
+			)
+		);
+	}
+
+	/**
+	 * Check (yes) or dash (no) mark. Shape carries the meaning, so it holds up without color.
+	 */
+	public static function mark( bool $yes, string $class ): string {
+		$path = $yes ? 'M2.5 8.5l3.5 3.5 7.5-8' : 'M3.5 8h9';
+		return sprintf(
+			'<svg class="%s" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="%s" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg>',
+			esc_attr( $class ),
+			$path
+		);
+	}
+
+	/**
+	 * Color of the hairlines a widget draws, exposed as --kla-rule-color on $selector.
+	 */
+	protected function add_rule_color_control( string $selector, string $label = '' ): void {
+		$this->add_control(
+			'rule_color',
+			array(
+				'label'     => '' !== $label ? $label : esc_html__( 'Line color', 'karyalokart-addons' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => array( $selector => '--kla-rule-color: {{VALUE}};' ),
+			)
+		);
 	}
 }

@@ -21,7 +21,7 @@ class TourItinerary extends Base {
 	}
 
 	public function get_icon(): string {
-		return 'eicon-time-line';
+		return 'kla-icon kla-icon-tour-itinerary';
 	}
 
 	public function get_keywords(): array {

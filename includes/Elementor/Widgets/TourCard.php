@@ -17,7 +17,7 @@ class TourCard extends Base {
 	}
 
 	public function get_icon(): string {
-		return 'eicon-image-box';
+		return 'kla-icon kla-icon-tour-card';
 	}
 
 	public function get_keywords(): array {

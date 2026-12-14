@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-14T12:28:28+00:00\n"
-"Project-Id-Version: Karyalokart Addons for Elementor 1.0.0\n"
+"POT-Creation-Date: 2026-12-14T13:33:32+00:00\n"
+"Project-Id-Version: Karyalokart Addons for Elementor 1.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/karyalokart-addons\n"
 "X-Domain: karyalokart-addons\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -82,45 +82,45 @@ msgstr ""
 msgid "Plugin not activated"
 msgstr ""
 
-#: includes/Elementor/Button.php:26
+#: includes/Elementor/Button.php:23
 msgid "Button"
 msgstr ""
 
-#: includes/Elementor/Button.php:44
+#: includes/Elementor/Button.php:41
 #: includes/Elementor/Widgets/PricingTable.php:285
 msgid "Padding"
 msgstr ""
 
-#: includes/Elementor/Button.php:54
+#: includes/Elementor/Button.php:51
 msgid "Border width"
 msgstr ""
 
-#: includes/Elementor/Button.php:70
+#: includes/Elementor/Button.php:67
 #: includes/Elementor/Tour.php:238
 #: includes/Elementor/Widgets/DestinationGallery.php:212
 #: includes/Elementor/Widgets/PricingTable.php:303
 msgid "Corner radius"
 msgstr ""
 
-#: includes/Elementor/Button.php:80
+#: includes/Elementor/Button.php:77
 msgid "Normal"
 msgstr ""
 
-#: includes/Elementor/Button.php:81
+#: includes/Elementor/Button.php:78
 msgid "Hover and focus"
 msgstr ""
 
-#: includes/Elementor/Button.php:86
+#: includes/Elementor/Button.php:83
 msgid "Text color"
 msgstr ""
 
-#: includes/Elementor/Button.php:87
+#: includes/Elementor/Button.php:84
 #: includes/Elementor/Tour.php:296
 #: includes/Elementor/Widgets/PricingTable.php:276
 msgid "Background color"
 msgstr ""
 
-#: includes/Elementor/Button.php:88
+#: includes/Elementor/Button.php:85
 msgid "Border color"
 msgstr ""
 
@@ -151,6 +151,7 @@ msgid "Destination or location"
 msgstr ""
 
 #: includes/Elementor/Tour.php:47
+#: includes/Elementor/Widgets/TripFacts.php:83
 msgid "Duration"
 msgstr ""
 
@@ -221,6 +222,7 @@ msgid "Shown struck through next to the price. Only use it for a real, previous 
 msgstr ""
 
 #: includes/Elementor/Tour.php:94
+#: includes/Elementor/Widgets/DepartureDates.php:182
 #: includes/Elementor/Widgets/PricingTable.php:175
 #: includes/Elementor/Widgets/WhatsAppCTA.php:101
 msgid "Button text"
@@ -346,17 +348,20 @@ msgid "Line above price"
 msgstr ""
 
 #: includes/Elementor/Tour.php:362
+#: includes/Elementor/Widgets/Base.php:243
 #: includes/Elementor/Widgets/TourItinerary.php:200
 msgid "Line color"
 msgstr ""
 
 #: includes/Elementor/Tour.php:374
+#: includes/Elementor/Widgets/Base.php:135
 #: includes/Elementor/Widgets/PricingTable.php:361
 #: includes/Elementor/Widgets/TourItinerary.php:255
 msgid "Text"
 msgstr ""
 
 #: includes/Elementor/Tour.php:380
+#: includes/Elementor/Widgets/TripFacts.php:60
 msgid "Label"
 msgstr ""
 
@@ -376,6 +381,8 @@ msgid "Description"
 msgstr ""
 
 #: includes/Elementor/Tour.php:384
+#: includes/Elementor/Widgets/DepartureDates.php:168
+#: includes/Elementor/Widgets/DepartureDates.php:310
 #: includes/Elementor/Widgets/PricingTable.php:81
 #: includes/Elementor/Widgets/PricingTable.php:369
 msgid "Price"
@@ -386,6 +393,7 @@ msgid "Price prefix and original price"
 msgstr ""
 
 #: includes/Elementor/Tour.php:401
+#: includes/Elementor/Widgets/Base.php:153
 #: includes/Elementor/Widgets/DestinationGallery.php:233
 #: includes/Elementor/Widgets/PricingTable.php:389
 #: includes/Elementor/Widgets/TourItinerary.php:280
@@ -437,31 +445,341 @@ msgid "Photo grid from your Media Library, with an optional keyboard-friendly li
 msgstr ""
 
 #: includes/Elementor/WidgetManager.php:75
+#: includes/Elementor/Widgets/TripFacts.php:20
+msgid "Trip Facts"
+msgstr ""
+
+#: includes/Elementor/WidgetManager.php:76
+msgid "Key trip details such as duration, group size and pickup, shown only when filled in."
+msgstr ""
+
+#: includes/Elementor/WidgetManager.php:83
+#: includes/Elementor/Widgets/Inclusions.php:18
+msgid "Inclusions / Exclusions"
+msgstr ""
+
+#: includes/Elementor/WidgetManager.php:84
+msgid "What the price covers and what it does not, as two marked lists."
+msgstr ""
+
+#: includes/Elementor/WidgetManager.php:91
+#: includes/Elementor/Widgets/BestTime.php:21
+msgid "Best Time to Visit"
+msgstr ""
+
+#: includes/Elementor/WidgetManager.php:92
+msgid "Twelve-month strip rated with patterns and text, plus notes per month."
+msgstr ""
+
+#: includes/Elementor/WidgetManager.php:99
+#: includes/Elementor/Widgets/RouteStops.php:19
+msgid "Route Stops"
+msgstr ""
+
+#: includes/Elementor/WidgetManager.php:100
+msgid "Stops in order with travel time between them. Text only, no map."
+msgstr ""
+
+#: includes/Elementor/WidgetManager.php:107
+#: includes/Elementor/Widgets/DepartureDates.php:21
+msgid "Departure Dates"
+msgstr ""
+
+#: includes/Elementor/WidgetManager.php:108
+msgid "Dates, price and a status you type, with optional booking links. Past dates can hide themselves."
+msgstr ""
+
+#: includes/Elementor/WidgetManager.php:115
+#: includes/Elementor/Widgets/PackingChecklist.php:20
+msgid "Packing Checklist"
+msgstr ""
+
+#: includes/Elementor/WidgetManager.php:116
+msgid "A list visitors can tick off in their open page. Nothing is saved or sent."
+msgstr ""
+
+#: includes/Elementor/WidgetManager.php:123
 #: includes/Elementor/Widgets/PricingTable.php:24
 msgid "Pricing Table"
 msgstr ""
 
-#: includes/Elementor/WidgetManager.php:76
+#: includes/Elementor/WidgetManager.php:124
 msgid "One package or plan with price and an included/not included list."
 msgstr ""
 
-#: includes/Elementor/WidgetManager.php:83
+#: includes/Elementor/WidgetManager.php:131
 #: includes/Elementor/Widgets/WhatsAppCTA.php:17
 msgid "WhatsApp CTA"
 msgstr ""
 
-#: includes/Elementor/WidgetManager.php:84
+#: includes/Elementor/WidgetManager.php:132
 msgid "A button that opens a WhatsApp chat with your number and a pre-filled message."
 msgstr ""
 
-#: includes/Elementor/Widgets/Base.php:85
+#: includes/Elementor/WidgetManager.php:139
+#: includes/Elementor/Widgets/ImageComparison.php:20
+msgid "Image Comparison"
+msgstr ""
+
+#: includes/Elementor/WidgetManager.php:140
+msgid "Two photos with a divider moved by mouse, touch or keyboard."
+msgstr ""
+
+#: includes/Elementor/WidgetManager.php:147
+#: includes/Elementor/Widgets/FAQAccordion.php:20
+msgid "FAQ Accordion"
+msgstr ""
+
+#: includes/Elementor/WidgetManager.php:148
+msgid "Questions and answers that open and close, with optional FAQ structured data."
+msgstr ""
+
+#: includes/Elementor/Widgets/Base.php:87
 #: includes/Elementor/Widgets/WhatsAppCTA.php:247
 msgid "(opens in a new tab)"
+msgstr ""
+
+#: includes/Elementor/Widgets/BestTime.php:41
+#: includes/Elementor/Widgets/BestTime.php:97
+msgid "Best"
+msgstr ""
+
+#: includes/Elementor/Widgets/BestTime.php:42
+#: includes/Elementor/Widgets/BestTime.php:98
+msgid "Good"
+msgstr ""
+
+#: includes/Elementor/Widgets/BestTime.php:43
+#: includes/Elementor/Widgets/BestTime.php:99
+msgid "Not recommended"
+msgstr ""
+
+#: includes/Elementor/Widgets/BestTime.php:59
+#: includes/Elementor/Widgets/BestTime.php:215
+#: includes/Elementor/Widgets/DepartureDates.php:216
+#: includes/Elementor/Widgets/PackingChecklist.php:168
+#: includes/Elementor/Widgets/TripFacts.php:144
+msgid "Heading"
+msgstr ""
+
+#: includes/Elementor/Widgets/BestTime.php:67
+#: includes/Elementor/Widgets/DepartureDates.php:59
+#: includes/Elementor/Widgets/PackingChecklist.php:47
+#: includes/Elementor/Widgets/TripFacts.php:47
+msgid "Heading (optional)"
+msgstr ""
+
+#: includes/Elementor/Widgets/BestTime.php:74
+#: includes/Elementor/Widgets/DepartureDates.php:66
+#: includes/Elementor/Widgets/Inclusions.php:86
+#: includes/Elementor/Widgets/PackingChecklist.php:54
+#: includes/Elementor/Widgets/TripFacts.php:54
+msgid "Heading HTML tag"
+msgstr ""
+
+#: includes/Elementor/Widgets/BestTime.php:81
+msgid "Months"
+msgstr ""
+
+#: includes/Elementor/Widgets/BestTime.php:90
+msgid "Rate the months you know about. Months left on \"Not set\" show an empty cell. A note appears in a list below the strip."
+msgstr ""
+
+#: includes/Elementor/Widgets/BestTime.php:96
+msgid "Not set"
+msgstr ""
+
+#: includes/Elementor/Widgets/BestTime.php:116
+msgid "Note (optional)"
+msgstr ""
+
+#: includes/Elementor/Widgets/BestTime.php:119
+msgid "e.g. Dry season, busy trails"
+msgstr ""
+
+#: includes/Elementor/Widgets/BestTime.php:129
+msgid "Rating names"
+msgstr ""
+
+#: includes/Elementor/Widgets/BestTime.php:144
+msgid "Shown in the key below the strip and read out by screen readers."
+msgstr ""
+
+#: includes/Elementor/Widgets/BestTime.php:154
+#: includes/Elementor/Widgets/DestinationGallery.php:85
+#: includes/Elementor/Widgets/PackingChecklist.php:113
+#: includes/Elementor/Widgets/TourCard.php:49
+#: includes/Elementor/Widgets/TourGrid.php:63
+#: includes/Elementor/Widgets/TourItinerary.php:122
+#: includes/Elementor/Widgets/TripFacts.php:98
+msgid "Layout"
+msgstr ""
+
+#: includes/Elementor/Widgets/BestTime.php:162
+msgid "Months per row"
+msgstr ""
+
+#: includes/Elementor/Widgets/BestTime.php:182
+msgid "Strip"
+msgstr ""
+
+#: includes/Elementor/Widgets/BestTime.php:190
+msgid "Pattern color"
+msgstr ""
+
+#: includes/Elementor/Widgets/BestTime.php:192
+msgid "One color for all ratings: the patterns tell them apart."
+msgstr ""
+
+#: includes/Elementor/Widgets/BestTime.php:200
+msgid "Bar height"
+msgstr ""
+
+#: includes/Elementor/Widgets/BestTime.php:216
+msgid "Month names"
+msgstr ""
+
+#: includes/Elementor/Widgets/BestTime.php:217
+msgid "Key"
+msgstr ""
+
+#: includes/Elementor/Widgets/BestTime.php:218
+#: includes/Elementor/Widgets/RouteStops.php:131
+msgid "Notes"
+msgstr ""
+
+#: includes/Elementor/Widgets/BestTime.php:248
+msgid "Best Time to Visit: rate at least one month in the Content tab. Nothing is shown on the live page until you do."
+msgstr ""
+
+#. translators: 1: month name, 2: rating such as Best
+#: includes/Elementor/Widgets/BestTime.php:269
+#, php-format
+msgid "%1$s: %2$s"
+msgstr ""
+
+#: includes/Elementor/Widgets/DepartureDates.php:51
+msgid "Departures"
+msgstr ""
+
+#: includes/Elementor/Widgets/DepartureDates.php:72
+msgid "Departure date"
+msgstr ""
+
+#: includes/Elementor/Widgets/DepartureDates.php:80
+msgid "Return date (optional)"
+msgstr ""
+
+#: includes/Elementor/Widgets/DepartureDates.php:88
+msgid "Price (optional)"
+msgstr ""
+
+#: includes/Elementor/Widgets/DepartureDates.php:90
+msgid "e.g. IDR 4,500,000"
+msgstr ""
+
+#: includes/Elementor/Widgets/DepartureDates.php:96
+msgid "Status (optional)"
+msgstr ""
+
+#: includes/Elementor/Widgets/DepartureDates.php:98
+msgid "e.g. Open for booking"
+msgstr ""
+
+#: includes/Elementor/Widgets/DepartureDates.php:99
+msgid "Write what is true today. Update it when it changes."
+msgstr ""
+
+#: includes/Elementor/Widgets/DepartureDates.php:105
+msgid "Booking closed for this date"
+msgstr ""
+
+#: includes/Elementor/Widgets/DepartureDates.php:108
+msgid "Hides the button on this row."
+msgstr ""
+
+#: includes/Elementor/Widgets/DepartureDates.php:114
+msgid "Booking link (optional)"
+msgstr ""
+
+#: includes/Elementor/Widgets/DepartureDates.php:125
+#: includes/Elementor/Widgets/DepartureDates.php:160
+#: includes/Elementor/Widgets/DepartureDates.php:218
+#: includes/Elementor/Widgets/DepartureDates.php:309
+msgid "Dates"
+msgstr ""
+
+#: includes/Elementor/Widgets/DepartureDates.php:129
+msgid "No date yet"
+msgstr ""
+
+#: includes/Elementor/Widgets/DepartureDates.php:136
+msgid "Hide dates that have passed"
+msgstr ""
+
+#: includes/Elementor/Widgets/DepartureDates.php:140
+msgid "Uses the return date when there is one, and the site time zone. A page cache plugin may keep showing a passed date until its cache expires."
+msgstr ""
+
+#: includes/Elementor/Widgets/DepartureDates.php:150
+msgid "Column names and button"
+msgstr ""
+
+#: includes/Elementor/Widgets/DepartureDates.php:158
+msgid "Date column"
+msgstr ""
+
+#: includes/Elementor/Widgets/DepartureDates.php:166
+msgid "Price column"
+msgstr ""
+
+#: includes/Elementor/Widgets/DepartureDates.php:174
+msgid "Status column"
+msgstr ""
+
+#: includes/Elementor/Widgets/DepartureDates.php:176
+#: includes/Elementor/Widgets/DepartureDates.php:311
+msgid "Status"
+msgstr ""
+
+#: includes/Elementor/Widgets/DepartureDates.php:184
+msgid "Book"
+msgstr ""
+
+#: includes/Elementor/Widgets/DepartureDates.php:193
+msgid "Table"
+msgstr ""
+
+#: includes/Elementor/Widgets/DepartureDates.php:203
+msgid "Row spacing"
+msgstr ""
+
+#: includes/Elementor/Widgets/DepartureDates.php:217
+msgid "Column names"
+msgstr ""
+
+#: includes/Elementor/Widgets/DepartureDates.php:219
+msgid "Price and status"
+msgstr ""
+
+#. translators: 1: departure date, 2: return date
+#: includes/Elementor/Widgets/DepartureDates.php:264
+#, php-format
+msgid "%1$s to %2$s"
+msgstr ""
+
+#: includes/Elementor/Widgets/DepartureDates.php:281
+msgid "Departure Dates: add a date in the Content tab. Dates that have passed are hidden, so nothing is shown on the live page now."
+msgstr ""
+
+#: includes/Elementor/Widgets/DepartureDates.php:282
+msgid "Departure Dates: add a date in the Content tab. Nothing is shown on the live page until you do."
 msgstr ""
 
 #: includes/Elementor/Widgets/DestinationGallery.php:40
 #: includes/Elementor/Widgets/DestinationGallery.php:48
 #: includes/Elementor/Widgets/DestinationGallery.php:137
+#: includes/Elementor/Widgets/ImageComparison.php:43
 msgid "Images"
 msgstr ""
 
@@ -493,13 +811,6 @@ msgstr ""
 msgid "Do nothing (images are not links)"
 msgstr ""
 
-#: includes/Elementor/Widgets/DestinationGallery.php:85
-#: includes/Elementor/Widgets/TourCard.php:49
-#: includes/Elementor/Widgets/TourGrid.php:63
-#: includes/Elementor/Widgets/TourItinerary.php:122
-msgid "Layout"
-msgstr ""
-
 #: includes/Elementor/Widgets/DestinationGallery.php:93
 msgid "Arrangement"
 msgstr ""
@@ -514,6 +825,7 @@ msgstr ""
 
 #: includes/Elementor/Widgets/DestinationGallery.php:106
 #: includes/Elementor/Widgets/TourGrid.php:71
+#: includes/Elementor/Widgets/TripFacts.php:106
 msgid "Columns"
 msgstr ""
 
@@ -587,6 +899,291 @@ msgstr ""
 msgid "View image %d larger"
 msgstr ""
 
+#: includes/Elementor/Widgets/FAQAccordion.php:39
+#: includes/Elementor/Widgets/FAQAccordion.php:125
+#: includes/Elementor/Widgets/FAQAccordion.php:157
+msgid "Questions"
+msgstr ""
+
+#: includes/Elementor/Widgets/FAQAccordion.php:48
+msgid "Question"
+msgstr ""
+
+#: includes/Elementor/Widgets/FAQAccordion.php:57
+msgid "Answer"
+msgstr ""
+
+#: includes/Elementor/Widgets/FAQAccordion.php:66
+msgid "Questions and answers"
+msgstr ""
+
+#: includes/Elementor/Widgets/FAQAccordion.php:70
+msgid "New question"
+msgstr ""
+
+#: includes/Elementor/Widgets/FAQAccordion.php:71
+msgid "A question is shown only when both the question and the answer are filled in."
+msgstr ""
+
+#: includes/Elementor/Widgets/FAQAccordion.php:78
+msgid "Question HTML tag"
+msgstr ""
+
+#: includes/Elementor/Widgets/FAQAccordion.php:83
+msgid "None (plain text)"
+msgstr ""
+
+#: includes/Elementor/Widgets/FAQAccordion.php:85
+msgid "A heading tag lets screen reader users jump between questions."
+msgstr ""
+
+#: includes/Elementor/Widgets/FAQAccordion.php:93
+msgid "First answer open on load"
+msgstr ""
+
+#: includes/Elementor/Widgets/FAQAccordion.php:102
+msgid "Only one answer open at a time"
+msgstr ""
+
+#: includes/Elementor/Widgets/FAQAccordion.php:105
+msgid "Opening a question closes the others. Older browsers ignore this and let several stay open."
+msgstr ""
+
+#: includes/Elementor/Widgets/FAQAccordion.php:112
+msgid "Add FAQ structured data"
+msgstr ""
+
+#: includes/Elementor/Widgets/FAQAccordion.php:115
+msgid "Adds schema.org FAQPage markup for search engines. Turn it on for one FAQ widget per page only."
+msgstr ""
+
+#: includes/Elementor/Widgets/FAQAccordion.php:135
+msgid "Plus and minus color"
+msgstr ""
+
+#: includes/Elementor/Widgets/FAQAccordion.php:144
+msgid "Question row height"
+msgstr ""
+
+#: includes/Elementor/Widgets/FAQAccordion.php:158
+msgid "Answers"
+msgstr ""
+
+#: includes/Elementor/Widgets/FAQAccordion.php:175
+msgid "FAQ Accordion: add a question with its answer in the Content tab. Nothing is shown on the live page until you do."
+msgstr ""
+
+#: includes/Elementor/Widgets/ImageComparison.php:49
+msgid "First image (left)"
+msgstr ""
+
+#: includes/Elementor/Widgets/ImageComparison.php:49
+msgid "Before"
+msgstr ""
+
+#: includes/Elementor/Widgets/ImageComparison.php:50
+msgid "Second image (right)"
+msgstr ""
+
+#: includes/Elementor/Widgets/ImageComparison.php:50
+msgid "After"
+msgstr ""
+
+#: includes/Elementor/Widgets/ImageComparison.php:64
+msgid "Alt text"
+msgstr ""
+
+#: includes/Elementor/Widgets/ImageComparison.php:67
+#: includes/Elementor/Widgets/TourItinerary.php:101
+msgid "Leave empty to use the alt text from the Media Library."
+msgstr ""
+
+#: includes/Elementor/Widgets/ImageComparison.php:73
+msgid "Label on the image (optional)"
+msgstr ""
+
+#: includes/Elementor/Widgets/ImageComparison.php:76
+msgid "Also used as the name of the slider for screen readers."
+msgstr ""
+
+#: includes/Elementor/Widgets/ImageComparison.php:94
+msgid "Divider start position (%)"
+msgstr ""
+
+#: includes/Elementor/Widgets/ImageComparison.php:113
+msgid "Use two photos with the same width and height, taken from the same spot. The frame takes the shape of the first image."
+msgstr ""
+
+#: includes/Elementor/Widgets/ImageComparison.php:123
+msgid "Divider"
+msgstr ""
+
+#: includes/Elementor/Widgets/ImageComparison.php:131
+msgid "Divider and handle color"
+msgstr ""
+
+#: includes/Elementor/Widgets/ImageComparison.php:140
+msgid "Arrow color in the handle"
+msgstr ""
+
+#: includes/Elementor/Widgets/ImageComparison.php:151
+#: includes/Elementor/Widgets/ImageComparison.php:153
+#: includes/Elementor/Widgets/TripFacts.php:145
+msgid "Labels"
+msgstr ""
+
+#: includes/Elementor/Widgets/ImageComparison.php:164
+msgid "Image Comparison: choose both images in the Content tab. Nothing is shown on the live page until you do."
+msgstr ""
+
+#: includes/Elementor/Widgets/ImageComparison.php:172
+msgid "Divider between the two images"
+msgstr ""
+
+#. translators: 1: label of the first image, 2: label of the second image
+#: includes/Elementor/Widgets/ImageComparison.php:175
+#, php-format
+msgid "Divider between %1$s and %2$s"
+msgstr ""
+
+#. translators: %s: share of the frame showing the first image, such as 40%
+#: includes/Elementor/Widgets/ImageComparison.php:178
+#, php-format
+msgid "%s of the first image shown"
+msgstr ""
+
+#: includes/Elementor/Widgets/Inclusions.php:37
+#: includes/Elementor/Widgets/Inclusions.php:96
+msgid "Lists"
+msgstr ""
+
+#: includes/Elementor/Widgets/Inclusions.php:45
+msgid "Included: heading"
+msgstr ""
+
+#: includes/Elementor/Widgets/Inclusions.php:48
+msgid "Included"
+msgstr ""
+
+#: includes/Elementor/Widgets/Inclusions.php:55
+msgid "Included: items"
+msgstr ""
+
+#: includes/Elementor/Widgets/Inclusions.php:58
+#: includes/Elementor/Widgets/PackingChecklist.php:72
+msgid "One item per line."
+msgstr ""
+
+#: includes/Elementor/Widgets/Inclusions.php:66
+msgid "Not included: heading"
+msgstr ""
+
+#: includes/Elementor/Widgets/Inclusions.php:69
+msgid "Not included"
+msgstr ""
+
+#: includes/Elementor/Widgets/Inclusions.php:77
+msgid "Not included: items"
+msgstr ""
+
+#: includes/Elementor/Widgets/Inclusions.php:80
+msgid "One item per line. A list with no items is not shown."
+msgstr ""
+
+#: includes/Elementor/Widgets/Inclusions.php:104
+msgid "Space between lists"
+msgstr ""
+
+#: includes/Elementor/Widgets/Inclusions.php:117
+#: includes/Elementor/Widgets/PricingTable.php:341
+msgid "Included mark color"
+msgstr ""
+
+#: includes/Elementor/Widgets/Inclusions.php:126
+#: includes/Elementor/Widgets/PricingTable.php:350
+msgid "Not included mark color"
+msgstr ""
+
+#: includes/Elementor/Widgets/Inclusions.php:137
+msgid "Headings"
+msgstr ""
+
+#: includes/Elementor/Widgets/Inclusions.php:138
+#: includes/Elementor/Widgets/PackingChecklist.php:69
+#: includes/Elementor/Widgets/PackingChecklist.php:83
+#: includes/Elementor/Widgets/PackingChecklist.php:170
+#: includes/Elementor/Widgets/PricingTable.php:154
+#: includes/Elementor/Widgets/PricingTable.php:372
+msgid "Items"
+msgstr ""
+
+#: includes/Elementor/Widgets/Inclusions.php:154
+msgid "Inclusions / Exclusions: type items in the Content tab, one per line. Nothing is shown on the live page until you do."
+msgstr ""
+
+#: includes/Elementor/Widgets/Inclusions.php:171
+#: includes/Elementor/Widgets/PricingTable.php:464
+msgid "Included:"
+msgstr ""
+
+#: includes/Elementor/Widgets/Inclusions.php:171
+#: includes/Elementor/Widgets/PricingTable.php:464
+msgid "Not included:"
+msgstr ""
+
+#: includes/Elementor/Widgets/PackingChecklist.php:39
+#: includes/Elementor/Widgets/PackingChecklist.php:136
+msgid "Checklist"
+msgstr ""
+
+#: includes/Elementor/Widgets/PackingChecklist.php:60
+msgid "Group name (optional)"
+msgstr ""
+
+#: includes/Elementor/Widgets/PackingChecklist.php:63
+msgid "e.g. Clothing"
+msgstr ""
+
+#: includes/Elementor/Widgets/PackingChecklist.php:79
+msgid "Groups"
+msgstr ""
+
+#: includes/Elementor/Widgets/PackingChecklist.php:91
+msgid "Clear button text"
+msgstr ""
+
+#: includes/Elementor/Widgets/PackingChecklist.php:93
+msgid "Clear all ticks"
+msgstr ""
+
+#: includes/Elementor/Widgets/PackingChecklist.php:94
+msgid "Leave empty to hide the button."
+msgstr ""
+
+#: includes/Elementor/Widgets/PackingChecklist.php:103
+msgid "Ticks stay only in the visitor's open page. Nothing is saved or sent, and reloading the page clears them."
+msgstr ""
+
+#: includes/Elementor/Widgets/PackingChecklist.php:121
+msgid "Groups per row"
+msgstr ""
+
+#: includes/Elementor/Widgets/PackingChecklist.php:144
+msgid "Checkbox color"
+msgstr ""
+
+#: includes/Elementor/Widgets/PackingChecklist.php:153
+msgid "Strike through ticked items"
+msgstr ""
+
+#: includes/Elementor/Widgets/PackingChecklist.php:169
+msgid "Group names"
+msgstr ""
+
+#: includes/Elementor/Widgets/PackingChecklist.php:186
+msgid "Packing Checklist: type items in the Content tab, one per line. Nothing is shown on the live page until you do."
+msgstr ""
+
 #: includes/Elementor/Widgets/PricingTable.php:43
 #: includes/Elementor/Widgets/PricingTable.php:249
 msgid "Plan"
@@ -627,11 +1224,6 @@ msgstr ""
 
 #: includes/Elementor/Widgets/PricingTable.php:147
 msgid "Turn off to list it as not included, which helps when comparing plans."
-msgstr ""
-
-#: includes/Elementor/Widgets/PricingTable.php:154
-#: includes/Elementor/Widgets/PricingTable.php:372
-msgid "Items"
 msgstr ""
 
 #: includes/Elementor/Widgets/PricingTable.php:158
@@ -686,14 +1278,6 @@ msgstr ""
 msgid "Line color between items"
 msgstr ""
 
-#: includes/Elementor/Widgets/PricingTable.php:341
-msgid "Included mark color"
-msgstr ""
-
-#: includes/Elementor/Widgets/PricingTable.php:350
-msgid "Not included mark color"
-msgstr ""
-
 #: includes/Elementor/Widgets/PricingTable.php:367
 msgid "Highlight label"
 msgstr ""
@@ -710,12 +1294,84 @@ msgstr ""
 msgid "Pricing Table: add a plan name, price or included items in the Content tab. Nothing is shown on the live page until you do."
 msgstr ""
 
-#: includes/Elementor/Widgets/PricingTable.php:464
-msgid "Included:"
+#: includes/Elementor/Widgets/RouteStops.php:38
+msgid "Stops"
 msgstr ""
 
-#: includes/Elementor/Widgets/PricingTable.php:464
-msgid "Not included:"
+#: includes/Elementor/Widgets/RouteStops.php:47
+msgid "Stop name"
+msgstr ""
+
+#: includes/Elementor/Widgets/RouteStops.php:56
+msgid "Short note (optional)"
+msgstr ""
+
+#: includes/Elementor/Widgets/RouteStops.php:65
+msgid "Travel to the next stop (optional)"
+msgstr ""
+
+#: includes/Elementor/Widgets/RouteStops.php:68
+msgid "e.g. 2 h by car, 85 km"
+msgstr ""
+
+#: includes/Elementor/Widgets/RouteStops.php:69
+msgid "Not shown for the last stop."
+msgstr ""
+
+#: includes/Elementor/Widgets/RouteStops.php:76
+msgid "Stops in order"
+msgstr ""
+
+#: includes/Elementor/Widgets/RouteStops.php:80
+msgid "Unnamed stop"
+msgstr ""
+
+#: includes/Elementor/Widgets/RouteStops.php:85
+msgid "Stop name HTML tag"
+msgstr ""
+
+#: includes/Elementor/Widgets/RouteStops.php:93
+msgid "Direction"
+msgstr ""
+
+#: includes/Elementor/Widgets/RouteStops.php:97
+msgid "Top to bottom"
+msgstr ""
+
+#: includes/Elementor/Widgets/RouteStops.php:98
+msgid "Left to right"
+msgstr ""
+
+#: includes/Elementor/Widgets/RouteStops.php:100
+msgid "Left to right switches to top to bottom on phones, and wraps when stops do not fit."
+msgstr ""
+
+#: includes/Elementor/Widgets/RouteStops.php:109
+msgid "Route"
+msgstr ""
+
+#: includes/Elementor/Widgets/RouteStops.php:117
+msgid "Stop number color"
+msgstr ""
+
+#: includes/Elementor/Widgets/RouteStops.php:123
+msgid "Route line color"
+msgstr ""
+
+#: includes/Elementor/Widgets/RouteStops.php:130
+msgid "Stop names"
+msgstr ""
+
+#: includes/Elementor/Widgets/RouteStops.php:132
+msgid "Travel between stops"
+msgstr ""
+
+#: includes/Elementor/Widgets/RouteStops.php:149
+msgid "Route Stops: add stop names in the Content tab. Nothing is shown on the live page until you do."
+msgstr ""
+
+#: includes/Elementor/Widgets/RouteStops.php:169
+msgid "To the next stop:"
 msgstr ""
 
 #: includes/Elementor/Widgets/TourCard.php:35
@@ -815,10 +1471,6 @@ msgstr ""
 msgid "Image (optional)"
 msgstr ""
 
-#: includes/Elementor/Widgets/TourItinerary.php:101
-msgid "Leave empty to use the alt text from the Media Library."
-msgstr ""
-
 #: includes/Elementor/Widgets/TourItinerary.php:112
 msgid "Untitled day"
 msgstr ""
@@ -887,6 +1539,51 @@ msgstr ""
 
 #: includes/Elementor/Widgets/TourItinerary.php:353
 msgid "Day"
+msgstr ""
+
+#: includes/Elementor/Widgets/TripFacts.php:39
+msgid "Facts"
+msgstr ""
+
+#: includes/Elementor/Widgets/TripFacts.php:68
+msgid "Value"
+msgstr ""
+
+#: includes/Elementor/Widgets/TripFacts.php:78
+#: includes/Elementor/Widgets/TripFacts.php:121
+msgid "Rows"
+msgstr ""
+
+#: includes/Elementor/Widgets/TripFacts.php:81
+msgid "A row appears on the page only when its value is filled in. Rename, reorder or add rows as you need."
+msgstr ""
+
+#: includes/Elementor/Widgets/TripFacts.php:84
+msgid "Group size"
+msgstr ""
+
+#: includes/Elementor/Widgets/TripFacts.php:85
+msgid "Difficulty"
+msgstr ""
+
+#: includes/Elementor/Widgets/TripFacts.php:86
+msgid "Pickup"
+msgstr ""
+
+#: includes/Elementor/Widgets/TripFacts.php:87
+msgid "Guide languages"
+msgstr ""
+
+#: includes/Elementor/Widgets/TripFacts.php:129
+msgid "Space between columns"
+msgstr ""
+
+#: includes/Elementor/Widgets/TripFacts.php:146
+msgid "Values"
+msgstr ""
+
+#: includes/Elementor/Widgets/TripFacts.php:162
+msgid "Trip Facts: fill in at least one value in the Content tab. Rows without a value are not shown on the live page."
 msgstr ""
 
 #: includes/Elementor/Widgets/WhatsAppCTA.php:72
