@@ -4,15 +4,15 @@ Tags: elementor, travel, tour, itinerary, faq
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.1
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Fourteen Elementor widgets for travel and small-business sites: tours, itineraries, trip facts, routes, pricing, FAQs and more.
+Twenty Elementor widgets and 60 icons for travel and small-business sites: tours, pricing, testimonials, countdowns, opening hours and more.
 
 == Description ==
 
-Karyalokart Addons adds a **Karyalokart** category to the Elementor panel with fourteen widgets. Each has its own line icon and a small "KL" mark in the panel so you can tell them apart from other widgets. Icons and mark appear only in the editor, never on your site. The widgets work with the free version of Elementor.
+Karyalokart Addons adds a **Karyalokart** category to the Elementor panel with twenty widgets, plus a Karyalokart tab in Elementor's icon picker. Each has its own line icon and a small "KL" mark in the panel so you can tell them apart from other widgets. Icons and mark appear only in the editor, never on your site. The widgets work with the free version of Elementor.
 
 **Travel and tourism**
 
@@ -33,6 +33,16 @@ Karyalokart Addons adds a **Karyalokart** category to the Elementor panel with f
 * **WhatsApp CTA**: a button that opens a WhatsApp chat with your number and an optional pre-filled message.
 * **Image Comparison**: two photos of the same view with a divider you move by mouse, touch or keyboard.
 * **FAQ Accordion**: questions and answers that open and close, with an option to keep one open at a time and optional FAQ structured data.
+* **Testimonials**: customer quotes with name, a detail line such as the trip, an optional photo and an optional 1 to 5 star rating shown in shape and in text.
+* **Countdown**: days, hours, minutes and seconds to a promo end or departure in the site time zone. When time is up it shows your message or hides itself.
+* **Team Cards**: guides or staff with photo, role, a short bio and one contact link.
+* **Process Steps**: how to book or order as numbered steps, in a row or a column, each with an optional icon.
+* **Opening Hours**: hours per weekday in the site language, with today's row marked and an "Open now" or "Closed now" status. Handles hours past midnight.
+* **Feature Grid**: reasons to choose you, as icon, title and text in a grid.
+
+**Icon library**
+
+Elementor's icon picker gets a **Karyalokart** tab with 60 line icons: travel (plane, suitcase, ticket, passport, map pin, temple, rice field, scooter and more), business (chat, phone, calendar, wallet, discount, receipt, truck, store and more) and ten playful ones such as a smiling sun, a cat in a suitcase and a turtle with a snorkel. Use them in any widget with an icon setting, including Elementor's Icon, Icon Box, Icon List and Button. On your site they are inline SVG in the current text color, so no icon font is loaded.
 
 **How the widgets look**
 
@@ -49,7 +59,7 @@ Go to **Dashboard > Karyalokart Addons** to turn off widgets you do not use. A t
 == Installation ==
 
 1. Install and activate the free **Elementor** plugin.
-2. In WordPress go to **Plugins > Add New Plugin > Upload Plugin**, choose `karyalokart-addons-1.1.1.zip` and click **Install Now**.
+2. In WordPress go to **Plugins > Add New Plugin > Upload Plugin**, choose `karyalokart-addons-1.2.0.zip` and click **Install Now**.
 3. Click **Activate**.
 4. Open a page with Elementor and search the panel for "Karyalokart", or scroll to the **Karyalokart** category.
 
@@ -57,7 +67,7 @@ Go to **Dashboard > Karyalokart Addons** to turn off widgets you do not use. A t
 
 = Do I need Elementor Pro? =
 
-No. All fourteen widgets work with the free Elementor plugin.
+No. Every widget and the icon library work with the free Elementor plugin.
 
 = My WhatsApp button does not appear on the page. =
 
@@ -81,9 +91,14 @@ Not in this version. Tours are entered in the widget. See Known limitations.
 * Packing Checklist ticks are not remembered: reloading the page clears them. This is on purpose, so no visitor data is stored.
 * Image Comparison works best with two photos of the same width and height. Without JavaScript the two photos are shown one after the other.
 * FAQ Accordion's "one answer open at a time" needs a recent browser (2024 or later). Older browsers let several answers stay open.
+* Countdown and Opening Hours use the site time zone from Settings > General. Opening Hours uses the time zone offset of the day the page was built, so a page cached across a daylight-saving change can be an hour off until it is rebuilt.
 * Tested only with the versions listed in the Changelog; older WordPress, PHP and Elementor versions are untested.
 
 == Changelog ==
+
+= 1.2.0 =
+* New widgets: Testimonials, Countdown, Team Cards, Process Steps, Opening Hours, Feature Grid.
+* New Karyalokart icon library: 60 icons in Elementor's icon picker, rendered as inline SVG on the site.
 
 = 1.1.1 =
 * Adds the full GPLv2 license text as LICENSE.

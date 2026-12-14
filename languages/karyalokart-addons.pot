@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-14T13:33:32+00:00\n"
-"Project-Id-Version: Karyalokart Addons for Elementor 1.1.0\n"
+"POT-Creation-Date: 2026-12-14T16:11:17+00:00\n"
+"Project-Id-Version: Karyalokart Addons for Elementor 1.2.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/karyalokart-addons\n"
 "X-Domain: karyalokart-addons\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -21,12 +21,13 @@ msgstr ""
 
 #. Description of the plugin
 #: karyalokart-addons.php:4
-msgid "Travel and business widgets for Elementor: Tour Card, Tour Grid, Tour Itinerary, Destination Gallery, Pricing Table and WhatsApp CTA."
+msgid "Twenty Elementor widgets and an icon library for travel and small-business sites: tours, itineraries, departure dates, pricing, testimonials, countdowns, opening hours and more."
 msgstr ""
 
 #. Author of the plugin
 #: karyalokart-addons.php:9
 #: includes/Elementor/Category.php:21
+#: includes/Elementor/IconLibrary.php:44
 msgid "Karyalokart"
 msgstr ""
 
@@ -78,7 +79,7 @@ msgstr ""
 msgid "Karyalokart Addons needs Elementor %s or newer. Update Elementor to use the widgets."
 msgstr ""
 
-#: includes/Core/Plugin.php:20
+#: includes/Core/Plugin.php:21
 msgid "Plugin not activated"
 msgstr ""
 
@@ -121,6 +122,9 @@ msgid "Background color"
 msgstr ""
 
 #: includes/Elementor/Button.php:85
+#: includes/Elementor/Widgets/Countdown.php:160
+#: includes/Elementor/Widgets/TeamCards.php:141
+#: includes/Elementor/Widgets/Testimonials.php:127
 msgid "Border color"
 msgstr ""
 
@@ -263,6 +267,8 @@ msgid "The image moves above the text when the card is too narrow to keep the te
 msgstr ""
 
 #: includes/Elementor/Tour.php:153
+#: includes/Elementor/Widgets/FeatureGrid.php:128
+#: includes/Elementor/Widgets/ProcessSteps.php:100
 msgid "Title HTML tag"
 msgstr ""
 
@@ -306,6 +312,8 @@ msgid "Space between image and text"
 msgstr ""
 
 #: includes/Elementor/Tour.php:260
+#: includes/Elementor/Widgets/TeamCards.php:129
+#: includes/Elementor/Widgets/Testimonials.php:115
 msgid "Card"
 msgstr ""
 
@@ -321,6 +329,8 @@ msgid "Start"
 msgstr ""
 
 #: includes/Elementor/Tour.php:276
+#: includes/Elementor/Widgets/Countdown.php:172
+#: includes/Elementor/Widgets/FeatureGrid.php:121
 #: includes/Elementor/Widgets/PricingTable.php:265
 #: includes/Elementor/Widgets/WhatsAppCTA.php:156
 msgid "Center"
@@ -348,14 +358,18 @@ msgid "Line above price"
 msgstr ""
 
 #: includes/Elementor/Tour.php:362
-#: includes/Elementor/Widgets/Base.php:243
+#: includes/Elementor/Widgets/Base.php:280
 #: includes/Elementor/Widgets/TourItinerary.php:200
 msgid "Line color"
 msgstr ""
 
 #: includes/Elementor/Tour.php:374
-#: includes/Elementor/Widgets/Base.php:135
+#: includes/Elementor/Widgets/Base.php:136
+#: includes/Elementor/Widgets/FeatureGrid.php:68
+#: includes/Elementor/Widgets/FeatureGrid.php:177
 #: includes/Elementor/Widgets/PricingTable.php:361
+#: includes/Elementor/Widgets/ProcessSteps.php:57
+#: includes/Elementor/Widgets/ProcessSteps.php:149
 #: includes/Elementor/Widgets/TourItinerary.php:255
 msgid "Text"
 msgstr ""
@@ -370,6 +384,8 @@ msgid "Location and duration"
 msgstr ""
 
 #: includes/Elementor/Tour.php:382
+#: includes/Elementor/Widgets/FeatureGrid.php:59
+#: includes/Elementor/Widgets/ProcessSteps.php:48
 msgid "Title"
 msgstr ""
 
@@ -393,9 +409,11 @@ msgid "Price prefix and original price"
 msgstr ""
 
 #: includes/Elementor/Tour.php:401
-#: includes/Elementor/Widgets/Base.php:153
+#: includes/Elementor/Widgets/Base.php:154
 #: includes/Elementor/Widgets/DestinationGallery.php:233
+#: includes/Elementor/Widgets/FeatureGrid.php:142
 #: includes/Elementor/Widgets/PricingTable.php:389
+#: includes/Elementor/Widgets/ProcessSteps.php:114
 #: includes/Elementor/Widgets/TourItinerary.php:280
 msgid "Color"
 msgstr ""
@@ -534,9 +552,73 @@ msgstr ""
 msgid "Questions and answers that open and close, with optional FAQ structured data."
 msgstr ""
 
-#: includes/Elementor/Widgets/Base.php:87
+#: includes/Elementor/WidgetManager.php:155
+#: includes/Elementor/Widgets/Testimonials.php:20
+#: includes/Elementor/Widgets/Testimonials.php:39
+#: includes/Elementor/Widgets/Testimonials.php:99
+msgid "Testimonials"
+msgstr ""
+
+#: includes/Elementor/WidgetManager.php:156
+msgid "Customer quotes with name, trip or product, photo and an optional star rating."
+msgstr ""
+
+#: includes/Elementor/WidgetManager.php:163
+#: includes/Elementor/Widgets/Countdown.php:20
+#: includes/Elementor/Widgets/Countdown.php:48
+msgid "Countdown"
+msgstr ""
+
+#: includes/Elementor/WidgetManager.php:164
+msgid "Days, hours, minutes and seconds to a promo end or departure, in the site time zone."
+msgstr ""
+
+#: includes/Elementor/WidgetManager.php:171
+#: includes/Elementor/Widgets/TeamCards.php:19
+msgid "Team Cards"
+msgstr ""
+
+#: includes/Elementor/WidgetManager.php:172
+msgid "Guides or staff with photo, role, a short bio and one contact link."
+msgstr ""
+
+#: includes/Elementor/WidgetManager.php:179
+#: includes/Elementor/Widgets/ProcessSteps.php:20
+msgid "Process Steps"
+msgstr ""
+
+#: includes/Elementor/WidgetManager.php:180
+msgid "How to book or order, as numbered steps in a row or a column, with optional icons."
+msgstr ""
+
+#: includes/Elementor/WidgetManager.php:187
+#: includes/Elementor/Widgets/OpeningHours.php:22
+msgid "Opening Hours"
+msgstr ""
+
+#: includes/Elementor/WidgetManager.php:188
+msgid "Hours per weekday with an \"Open now\" status worked out in the site time zone."
+msgstr ""
+
+#: includes/Elementor/WidgetManager.php:195
+#: includes/Elementor/Widgets/FeatureGrid.php:20
+msgid "Feature Grid"
+msgstr ""
+
+#: includes/Elementor/WidgetManager.php:196
+msgid "Reasons to choose you: icon, title and text in a grid. Works with the Karyalokart icons."
+msgstr ""
+
+#: includes/Elementor/Widgets/Base.php:88
 #: includes/Elementor/Widgets/WhatsAppCTA.php:247
 msgid "(opens in a new tab)"
+msgstr ""
+
+#: includes/Elementor/Widgets/Base.php:248
+#: includes/Elementor/Widgets/DestinationGallery.php:106
+#: includes/Elementor/Widgets/TourGrid.php:71
+#: includes/Elementor/Widgets/TripFacts.php:106
+msgid "Columns"
 msgstr ""
 
 #: includes/Elementor/Widgets/BestTime.php:41
@@ -608,6 +690,7 @@ msgstr ""
 #: includes/Elementor/Widgets/BestTime.php:154
 #: includes/Elementor/Widgets/DestinationGallery.php:85
 #: includes/Elementor/Widgets/PackingChecklist.php:113
+#: includes/Elementor/Widgets/ProcessSteps.php:89
 #: includes/Elementor/Widgets/TourCard.php:49
 #: includes/Elementor/Widgets/TourGrid.php:63
 #: includes/Elementor/Widgets/TourItinerary.php:122
@@ -656,6 +739,132 @@ msgstr ""
 #: includes/Elementor/Widgets/BestTime.php:269
 #, php-format
 msgid "%1$s: %2$s"
+msgstr ""
+
+#: includes/Elementor/Widgets/Countdown.php:56
+msgid "Ends at"
+msgstr ""
+
+#. translators: %s: time zone name such as Asia/Jakarta
+#: includes/Elementor/Widgets/Countdown.php:60
+#, php-format
+msgid "In the site time zone (%s), set under Settings > General."
+msgstr ""
+
+#: includes/Elementor/Widgets/Countdown.php:68
+#: includes/Elementor/Widgets/Countdown.php:184
+msgid "Text above"
+msgstr ""
+
+#: includes/Elementor/Widgets/Countdown.php:70
+msgid "Early-bird price ends in"
+msgstr ""
+
+#: includes/Elementor/Widgets/Countdown.php:77
+msgid "Show seconds"
+msgstr ""
+
+#: includes/Elementor/Widgets/Countdown.php:86
+msgid "Show the end date in text"
+msgstr ""
+
+#: includes/Elementor/Widgets/Countdown.php:90
+msgid "Screen readers always get the end date."
+msgstr ""
+
+#: includes/Elementor/Widgets/Countdown.php:96
+msgid "Word before the end date"
+msgstr ""
+
+#: includes/Elementor/Widgets/Countdown.php:98
+msgid "Ends"
+msgstr ""
+
+#: includes/Elementor/Widgets/Countdown.php:104
+msgid "When time is up"
+msgstr ""
+
+#: includes/Elementor/Widgets/Countdown.php:108
+msgid "Show a message"
+msgstr ""
+
+#: includes/Elementor/Widgets/Countdown.php:109
+msgid "Hide the widget"
+msgstr ""
+
+#: includes/Elementor/Widgets/Countdown.php:117
+msgid "Message"
+msgstr ""
+
+#: includes/Elementor/Widgets/Countdown.php:119
+#: includes/Elementor/Widgets/Countdown.php:216
+msgid "This offer has ended."
+msgstr ""
+
+#: includes/Elementor/Widgets/Countdown.php:128
+#: includes/Elementor/Widgets/Countdown.php:186
+msgid "Unit names"
+msgstr ""
+
+#: includes/Elementor/Widgets/Countdown.php:148
+msgid "Number boxes"
+msgstr ""
+
+#: includes/Elementor/Widgets/Countdown.php:155
+#: includes/Elementor/Widgets/ProcessSteps.php:122
+#: includes/Elementor/Widgets/TeamCards.php:136
+#: includes/Elementor/Widgets/Testimonials.php:122
+msgid "Background"
+msgstr ""
+
+#: includes/Elementor/Widgets/Countdown.php:164
+#: includes/Elementor/Widgets/FeatureGrid.php:113
+#: includes/Elementor/Widgets/WhatsAppCTA.php:148
+msgid "Alignment"
+msgstr ""
+
+#: includes/Elementor/Widgets/Countdown.php:168
+#: includes/Elementor/Widgets/FeatureGrid.php:117
+msgid "Left"
+msgstr ""
+
+#: includes/Elementor/Widgets/Countdown.php:185
+msgid "Numbers"
+msgstr ""
+
+#: includes/Elementor/Widgets/Countdown.php:196
+#: includes/Elementor/Widgets/OpeningHours.php:175
+#: includes/Elementor/Widgets/TourItinerary.php:39
+#: includes/Elementor/Widgets/TourItinerary.php:108
+#: includes/Elementor/Widgets/TourItinerary.php:182
+msgid "Days"
+msgstr ""
+
+#: includes/Elementor/Widgets/Countdown.php:197
+#: includes/Elementor/Widgets/OpeningHours.php:47
+msgid "Hours"
+msgstr ""
+
+#: includes/Elementor/Widgets/Countdown.php:198
+msgid "Minutes"
+msgstr ""
+
+#: includes/Elementor/Widgets/Countdown.php:199
+msgid "Seconds"
+msgstr ""
+
+#: includes/Elementor/Widgets/Countdown.php:209
+msgid "Countdown: pick the end date and time in the Content tab. Nothing is shown on the live page until you do."
+msgstr ""
+
+#: includes/Elementor/Widgets/Countdown.php:219
+msgid "Countdown: the end time has passed, so the widget is hidden on the live page."
+msgstr ""
+
+#. translators: %s: date and time
+#: includes/Elementor/Widgets/Countdown.php:234
+#, php-format
+msgid "Ends %s"
 msgstr ""
 
 #: includes/Elementor/Widgets/DepartureDates.php:51
@@ -823,12 +1032,6 @@ msgstr ""
 msgid "First image across the full width"
 msgstr ""
 
-#: includes/Elementor/Widgets/DestinationGallery.php:106
-#: includes/Elementor/Widgets/TourGrid.php:71
-#: includes/Elementor/Widgets/TripFacts.php:106
-msgid "Columns"
-msgstr ""
-
 #: includes/Elementor/Widgets/DestinationGallery.php:125
 msgid "Image resolution in the grid"
 msgstr ""
@@ -971,6 +1174,68 @@ msgstr ""
 
 #: includes/Elementor/Widgets/FAQAccordion.php:175
 msgid "FAQ Accordion: add a question with its answer in the Content tab. Nothing is shown on the live page until you do."
+msgstr ""
+
+#: includes/Elementor/Widgets/FeatureGrid.php:39
+#: includes/Elementor/Widgets/FeatureGrid.php:87
+msgid "Features"
+msgstr ""
+
+#: includes/Elementor/Widgets/FeatureGrid.php:48
+#: includes/Elementor/Widgets/FeatureGrid.php:135
+#: includes/Elementor/Widgets/ProcessSteps.php:66
+#: includes/Elementor/Widgets/WhatsAppCTA.php:111
+#: includes/Elementor/Widgets/WhatsAppCTA.php:183
+msgid "Icon"
+msgstr ""
+
+#: includes/Elementor/Widgets/FeatureGrid.php:77
+#: includes/Elementor/Widgets/TeamCards.php:81
+#: includes/Elementor/Widgets/TeamCards.php:150
+msgid "Link"
+msgstr ""
+
+#: includes/Elementor/Widgets/FeatureGrid.php:79
+msgid "Optional. The title becomes the link."
+msgstr ""
+
+#: includes/Elementor/Widgets/FeatureGrid.php:91
+msgid "New feature"
+msgstr ""
+
+#: includes/Elementor/Widgets/FeatureGrid.php:92
+msgid "A feature is shown only when the title is filled in."
+msgstr ""
+
+#: includes/Elementor/Widgets/FeatureGrid.php:101
+msgid "Icon style"
+msgstr ""
+
+#: includes/Elementor/Widgets/FeatureGrid.php:105
+msgid "On a tile"
+msgstr ""
+
+#: includes/Elementor/Widgets/FeatureGrid.php:106
+msgid "Plain"
+msgstr ""
+
+#: includes/Elementor/Widgets/FeatureGrid.php:150
+msgid "Tile color"
+msgstr ""
+
+#: includes/Elementor/Widgets/FeatureGrid.php:159
+#: includes/Elementor/Widgets/ProcessSteps.php:130
+#: includes/Elementor/Widgets/WhatsAppCTA.php:191
+msgid "Size"
+msgstr ""
+
+#: includes/Elementor/Widgets/FeatureGrid.php:176
+#: includes/Elementor/Widgets/ProcessSteps.php:148
+msgid "Titles"
+msgstr ""
+
+#: includes/Elementor/Widgets/FeatureGrid.php:192
+msgid "Feature Grid: add a feature with a title in the Content tab. Nothing is shown on the live page until you do."
 msgstr ""
 
 #: includes/Elementor/Widgets/ImageComparison.php:49
@@ -1129,6 +1394,81 @@ msgstr ""
 #: includes/Elementor/Widgets/Inclusions.php:171
 #: includes/Elementor/Widgets/PricingTable.php:464
 msgid "Not included:"
+msgstr ""
+
+#: includes/Elementor/Widgets/OpeningHours.php:56
+msgid "Type times as 08:00 and 17:00 (24-hour). Leave a day empty to leave it out; switch on Closed to list it as closed. A closing time earlier than the opening time means past midnight."
+msgstr ""
+
+#: includes/Elementor/Widgets/OpeningHours.php:74
+#: includes/Elementor/Widgets/OpeningHours.php:139
+#: includes/Elementor/Widgets/OpeningHours.php:215
+msgid "Closed"
+msgstr ""
+
+#: includes/Elementor/Widgets/OpeningHours.php:82
+msgid "Opens"
+msgstr ""
+
+#: includes/Elementor/Widgets/OpeningHours.php:91
+msgid "Closes"
+msgstr ""
+
+#: includes/Elementor/Widgets/OpeningHours.php:103
+msgid "Options"
+msgstr ""
+
+#: includes/Elementor/Widgets/OpeningHours.php:110
+msgid "Show \"Open now\" or \"Closed now\""
+msgstr ""
+
+#: includes/Elementor/Widgets/OpeningHours.php:119
+msgid "Open now text"
+msgstr ""
+
+#: includes/Elementor/Widgets/OpeningHours.php:121
+#: includes/Elementor/Widgets/OpeningHours.php:177
+#: includes/Elementor/Widgets/OpeningHours.php:226
+msgid "Open now"
+msgstr ""
+
+#: includes/Elementor/Widgets/OpeningHours.php:128
+msgid "Closed now text"
+msgstr ""
+
+#: includes/Elementor/Widgets/OpeningHours.php:130
+#: includes/Elementor/Widgets/OpeningHours.php:226
+msgid "Closed now"
+msgstr ""
+
+#: includes/Elementor/Widgets/OpeningHours.php:137
+msgid "Closed day text"
+msgstr ""
+
+#: includes/Elementor/Widgets/OpeningHours.php:145
+msgid "Note below"
+msgstr ""
+
+#: includes/Elementor/Widgets/OpeningHours.php:147
+msgid "Public holidays may differ."
+msgstr ""
+
+#: includes/Elementor/Widgets/OpeningHours.php:157
+#: includes/Elementor/Widgets/TripFacts.php:78
+#: includes/Elementor/Widgets/TripFacts.php:121
+msgid "Rows"
+msgstr ""
+
+#: includes/Elementor/Widgets/OpeningHours.php:165
+msgid "Today background"
+msgstr ""
+
+#: includes/Elementor/Widgets/OpeningHours.php:176
+msgid "Times"
+msgstr ""
+
+#: includes/Elementor/Widgets/OpeningHours.php:210
+msgid "Opening Hours: fill in the opening and closing time for at least one day, or mark it Closed. Nothing is shown on the live page until you do."
 msgstr ""
 
 #: includes/Elementor/Widgets/PackingChecklist.php:39
@@ -1294,6 +1634,47 @@ msgstr ""
 msgid "Pricing Table: add a plan name, price or included items in the Content tab. Nothing is shown on the live page until you do."
 msgstr ""
 
+#: includes/Elementor/Widgets/ProcessSteps.php:39
+#: includes/Elementor/Widgets/ProcessSteps.php:77
+msgid "Steps"
+msgstr ""
+
+#: includes/Elementor/Widgets/ProcessSteps.php:70
+msgid "Optional. Without an icon the step shows its number."
+msgstr ""
+
+#: includes/Elementor/Widgets/ProcessSteps.php:81
+msgid "New step"
+msgstr ""
+
+#: includes/Elementor/Widgets/ProcessSteps.php:82
+msgid "A step is shown only when the title is filled in."
+msgstr ""
+
+#: includes/Elementor/Widgets/ProcessSteps.php:93
+msgid "In a row"
+msgstr ""
+
+#: includes/Elementor/Widgets/ProcessSteps.php:94
+msgid "In a column"
+msgstr ""
+
+#: includes/Elementor/Widgets/ProcessSteps.php:96
+msgid "A row turns into a column on phones."
+msgstr ""
+
+#: includes/Elementor/Widgets/ProcessSteps.php:107
+msgid "Number or icon"
+msgstr ""
+
+#: includes/Elementor/Widgets/ProcessSteps.php:142
+msgid "Connecting line color"
+msgstr ""
+
+#: includes/Elementor/Widgets/ProcessSteps.php:166
+msgid "Process Steps: add a step with a title in the Content tab. Nothing is shown on the live page until you do."
+msgstr ""
+
 #: includes/Elementor/Widgets/RouteStops.php:38
 msgid "Stops"
 msgstr ""
@@ -1374,6 +1755,125 @@ msgstr ""
 msgid "To the next stop:"
 msgstr ""
 
+#: includes/Elementor/Widgets/TeamCards.php:38
+#: includes/Elementor/Widgets/TeamCards.php:98
+msgid "People"
+msgstr ""
+
+#: includes/Elementor/Widgets/TeamCards.php:47
+#: includes/Elementor/Widgets/Testimonials.php:90
+msgid "Photo"
+msgstr ""
+
+#: includes/Elementor/Widgets/TeamCards.php:55
+#: includes/Elementor/Widgets/TeamCards.php:147
+#: includes/Elementor/Widgets/Testimonials.php:57
+#: includes/Elementor/Widgets/Testimonials.php:142
+msgid "Name"
+msgstr ""
+
+#: includes/Elementor/Widgets/TeamCards.php:63
+#: includes/Elementor/Widgets/TeamCards.php:148
+msgid "Role"
+msgstr ""
+
+#: includes/Elementor/Widgets/TeamCards.php:65
+msgid "Mountain guide"
+msgstr ""
+
+#: includes/Elementor/Widgets/TeamCards.php:72
+msgid "Short bio"
+msgstr ""
+
+#: includes/Elementor/Widgets/TeamCards.php:89
+msgid "Link text"
+msgstr ""
+
+#: includes/Elementor/Widgets/TeamCards.php:91
+#: includes/Elementor/Widgets/TeamCards.php:194
+msgid "Contact"
+msgstr ""
+
+#: includes/Elementor/Widgets/TeamCards.php:102
+msgid "New person"
+msgstr ""
+
+#: includes/Elementor/Widgets/TeamCards.php:103
+msgid "A card is shown only when the name is filled in."
+msgstr ""
+
+#: includes/Elementor/Widgets/TeamCards.php:112
+msgid "Photo shape"
+msgstr ""
+
+#: includes/Elementor/Widgets/TeamCards.php:116
+msgid "Portrait (4:5)"
+msgstr ""
+
+#: includes/Elementor/Widgets/TeamCards.php:117
+msgid "Square"
+msgstr ""
+
+#: includes/Elementor/Widgets/TeamCards.php:118
+msgid "Circle"
+msgstr ""
+
+#: includes/Elementor/Widgets/TeamCards.php:122
+msgid "Name HTML tag"
+msgstr ""
+
+#: includes/Elementor/Widgets/TeamCards.php:149
+msgid "Bio"
+msgstr ""
+
+#: includes/Elementor/Widgets/TeamCards.php:165
+msgid "Team Cards: add a person with a name in the Content tab. Nothing is shown on the live page until you do."
+msgstr ""
+
+#: includes/Elementor/Widgets/Testimonials.php:48
+#: includes/Elementor/Widgets/Testimonials.php:141
+msgid "Quote"
+msgstr ""
+
+#: includes/Elementor/Widgets/Testimonials.php:65
+#: includes/Elementor/Widgets/Testimonials.php:143
+msgid "Detail"
+msgstr ""
+
+#: includes/Elementor/Widgets/Testimonials.php:67
+msgid "Bromo sunrise trip, May 2026"
+msgstr ""
+
+#: includes/Elementor/Widgets/Testimonials.php:74
+msgid "Rating"
+msgstr ""
+
+#: includes/Elementor/Widgets/Testimonials.php:78
+msgid "No rating"
+msgstr ""
+
+#: includes/Elementor/Widgets/Testimonials.php:103
+msgid "New testimonial"
+msgstr ""
+
+#: includes/Elementor/Widgets/Testimonials.php:104
+msgid "A testimonial is shown only when it has both a quote and a name. Use real customer words, with their permission."
+msgstr ""
+
+#: includes/Elementor/Widgets/Testimonials.php:131
+msgid "Star color"
+msgstr ""
+
+#: includes/Elementor/Widgets/Testimonials.php:158
+msgid "Testimonials: add a quote and a name in the Content tab. Nothing is shown on the live page until you do."
+msgstr ""
+
+#. translators: %d: rating from 1 to 5
+#: includes/Elementor/Widgets/Testimonials.php:176
+#, php-format
+msgid "Rated %d out of 5"
+msgstr ""
+
 #: includes/Elementor/Widgets/TourCard.php:35
 msgid "Tour"
 msgstr ""
@@ -1433,12 +1933,6 @@ msgstr ""
 
 #: includes/Elementor/Widgets/TourGrid.php:172
 msgid "Tour Grid: open a tour in the Tours list and add a title, image or price. Nothing is shown on the live page until you do."
-msgstr ""
-
-#: includes/Elementor/Widgets/TourItinerary.php:39
-#: includes/Elementor/Widgets/TourItinerary.php:108
-#: includes/Elementor/Widgets/TourItinerary.php:182
-msgid "Days"
 msgstr ""
 
 #: includes/Elementor/Widgets/TourItinerary.php:49
@@ -1549,11 +2043,6 @@ msgstr ""
 msgid "Value"
 msgstr ""
 
-#: includes/Elementor/Widgets/TripFacts.php:78
-#: includes/Elementor/Widgets/TripFacts.php:121
-msgid "Rows"
-msgstr ""
-
 #: includes/Elementor/Widgets/TripFacts.php:81
 msgid "A row appears on the page only when its value is filled in. Rename, reorder or add rows as you need."
 msgstr ""
@@ -1610,11 +2099,6 @@ msgstr ""
 msgid "Chat with us on WhatsApp"
 msgstr ""
 
-#: includes/Elementor/Widgets/WhatsAppCTA.php:111
-#: includes/Elementor/Widgets/WhatsAppCTA.php:183
-msgid "Icon"
-msgstr ""
-
 #: includes/Elementor/Widgets/WhatsAppCTA.php:124
 msgid "Icon position"
 msgstr ""
@@ -1635,16 +2119,8 @@ msgstr ""
 msgid "On computers WhatsApp opens in the browser or desktop app; a new tab keeps your page open."
 msgstr ""
 
-#: includes/Elementor/Widgets/WhatsAppCTA.php:148
-msgid "Alignment"
-msgstr ""
-
 #: includes/Elementor/Widgets/WhatsAppCTA.php:164
 msgid "Full width"
-msgstr ""
-
-#: includes/Elementor/Widgets/WhatsAppCTA.php:191
-msgid "Size"
 msgstr ""
 
 #: includes/Elementor/Widgets/WhatsAppCTA.php:207

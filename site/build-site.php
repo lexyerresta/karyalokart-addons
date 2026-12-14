@@ -129,6 +129,10 @@ $home_ids = array();
 foreach ( array( 'id', 'en' ) as $lang ) {
 	$GLOBALS['kls_lang'] = $lang;
 	$t     = static fn( $id, $en ) => 'en' === $lang ? $en : $id;
+	// Counts come from kls_widgets(), so a new widget updates every number on the pages.
+	$all   = kls_count();
+	$kli   = static fn( $name ) => array( 'value' => 'kli kli-' . $name, 'library' => 'karyalokart' );
+	$icons = class_exists( '\Karyalokart\Addons\Elementor\IconLibrary' ) ? count( \Karyalokart\Addons\Elementor\IconLibrary::svgs() ) : 0;
 	$price = static fn( $idr ) => 'en' === $lang ? str_replace( '.', ',', $idr ) : $idr;
 
 	// ------------------------------------------------------------ shared demo content
@@ -243,11 +247,54 @@ foreach ( array( 'id', 'en' ) as $lang ) {
 		),
 		'image-comparison'    => array( $w( 'kla-image-comparison', array( 'first_image' => $img( 'compare_bw' ), 'second_image' => $img( 'compare' ), 'first_label' => $t( 'Hitam putih', 'Black and white' ), 'second_label' => $t( 'Warna', 'Colour' ), 'start' => array( 'unit' => '%', 'size' => 50 ) ) ) ),
 		'faq-accordion'       => array( $w( 'kla-faq-accordion', array( 'open_first' => 'yes', 'exclusive' => 'yes', 'schema' => 'yes', 'items' => array(
-			array( '_id' => 'q1', 'question' => $t( 'Apakah butuh Elementor Pro?', 'Do I need Elementor Pro?' ), 'answer' => $t( '<p>Tidak. Keempat belas widget berjalan dengan Elementor versi gratis.</p>', '<p>No. All fourteen widgets run on the free version of Elementor.</p>' ) ),
+			array( '_id' => 'q1', 'question' => $t( 'Apakah butuh Elementor Pro?', 'Do I need Elementor Pro?' ), 'answer' => $t( '<p>Tidak. Semua widget berjalan dengan Elementor versi gratis.</p>', '<p>No. Every widget runs on the free version of Elementor.</p>' ) ),
 			array( '_id' => 'q2', 'question' => $t( 'Tombol WhatsApp tidak muncul di halaman. Kenapa?', 'The WhatsApp button does not show on the page. Why?' ), 'answer' => $t( '<p>Tombol baru tampil setelah nomornya valid. Awali dengan kode negara dan buang angka 0 di depan nomor, misalnya 62 812 untuk nomor ponsel Indonesia. Di editor Elementor, widget menampilkan pesan tentang apa yang perlu diperbaiki.</p>', '<p>The button only shows once the number is valid. Start with the country code and drop the leading 0, for example 62 812 for an Indonesian mobile number. In the Elementor editor, the widget shows a message about what to fix.</p>' ) ),
 			array( '_id' => 'q3', 'question' => $t( 'Dari mana teks alternatif dan keterangan foto galeri?', 'Where do the gallery alt text and captions come from?' ), 'answer' => $t( '<p>Dari tiap foto di Media Library. Ubah fotonya di sana, galeri ikut berubah di semua halaman yang memakainya.</p>', '<p>From each photo in the Media Library. Change them there and the gallery updates on every page that uses it.</p>' ) ),
 			array( '_id' => 'q4', 'question' => $t( 'Bisakah Tour Grid mengambil tur dari post?', 'Can Tour Grid pull tours from posts?' ), 'answer' => $t( '<p>Belum di versi ini. Tur diketik langsung di widget.</p>', '<p>Not in this version. Tours are typed straight into the widget.</p>' ) ),
 		) ) ) ),
+		'testimonials'        => array(
+			$w( 'kla-testimonials', array( 'columns' => '3', 'columns_tablet' => '1', 'items' => array(
+				array( '_id' => 'r1', 'quote' => $t( 'Jemputannya tepat waktu dan pemandunya sabar menjawab pertanyaan anak-anak.', 'Pickup was on time and the guide patiently answered every question from the kids.' ), 'name' => 'Rina', 'detail' => $t( 'Contoh ulasan, trip Bromo', 'Sample review, Bromo trip' ), 'rating' => '5' ),
+				array( '_id' => 'r2', 'quote' => $t( 'Itinerary-nya jelas dari awal, jadi kami tahu harus bawa apa saja.', 'The itinerary was clear from the start, so we knew what to pack.' ), 'name' => 'Budi', 'detail' => $t( 'Contoh ulasan, tur Ubud', 'Sample review, Ubud tour' ), 'rating' => '4' ),
+				array( '_id' => 'r3', 'quote' => $t( 'Harga di halaman sama dengan yang ditagih. Tidak ada biaya tambahan.', 'The price on the page was the price we paid. No extra fees.' ), 'name' => 'Sari', 'detail' => $t( 'Contoh ulasan tanpa rating', 'Sample review without a rating' ) ),
+			) ) ),
+			$text( '<p class="kls-demo-caption">' . $t( 'Isi di atas hanya contoh. Di situsmu, pakai ulasan asli dari pelanggan dengan izin mereka.', 'The content above is sample text. On your site, use real customer reviews with their permission.' ) . '</p>' ),
+		),
+		'countdown'           => array(
+			$w( 'kla-countdown', array( 'end' => '2027-01-01 00:00', 'label' => $t( 'Menuju tahun baru 2027', 'Until New Year 2027' ), 'end_message' => $t( 'Selamat tahun baru 2027!', 'Happy New Year 2027!' ), 'date_label' => $t( 'Berakhir', 'Ends' ), 'unit_d' => $t( 'Hari', 'Days' ), 'unit_h' => $t( 'Jam', 'Hours' ), 'unit_m' => $t( 'Menit', 'Minutes' ), 'unit_s' => $t( 'Detik', 'Seconds' ) ) ),
+		),
+		'team-cards'          => array(
+			$w( 'kla-team-cards', array( 'photo_shape' => 'circle', 'columns' => '3', 'columns_tablet' => '2', 'items' => array(
+				array( '_id' => 'm1', 'photo' => $img( 'volcano' ), 'name' => 'Wayan', 'role' => $t( 'Pemandu gunung (contoh)', 'Mountain guide (sample)' ), 'bio' => $t( 'Memandu pendakian sunrise sejak 2015. Bahasa Indonesia dan Inggris.', 'Has led sunrise hikes since 2015. Indonesian and English.' ) ),
+				array( '_id' => 'm2', 'photo' => $img( 'boat' ), 'name' => 'Sari', 'role' => $t( 'Pemandu snorkeling (contoh)', 'Snorkelling guide (sample)' ), 'bio' => $t( 'Hafal titik karang yang aman untuk pemula.', 'Knows the reef spots that are safe for beginners.' ) ),
+				array( '_id' => 'm3', 'photo' => $img( 'rice' ), 'name' => 'Budi', 'role' => $t( 'Sopir dan penjemput (contoh)', 'Driver and pickup (sample)' ), 'bio' => $t( 'Menjemput dari bandara dan hotel di sekitar Ubud.', 'Picks up from the airport and hotels around Ubud.' ) ),
+			) ) ),
+			$text( '<p class="kls-demo-caption">' . $t( 'Nama dan peran di atas hanya contoh; fotonya pemandangan, ganti dengan foto timmu.', 'The names and roles above are samples; the photos are landscapes, swap in your own team photos.' ) . '</p>' ),
+		),
+		'process-steps'       => array(
+			$w( 'kla-process-steps', array( 'marker_bg' => '#fff7bf', 'items' => array(
+				array( '_id' => 'p1', 'title' => $t( 'Unduh ZIP-nya', 'Download the ZIP' ), 'text' => $t( 'Gratis, tanpa akun dan tanpa license key.', 'Free, no account and no licence key.' ), 'icon' => $kli( 'gift' ) ),
+				array( '_id' => 'p2', 'title' => $t( 'Unggah di WordPress', 'Upload it to WordPress' ), 'text' => $t( 'Plugin > Tambahkan Plugin > Unggah Plugin, lalu aktifkan.', 'Plugins > Add Plugin > Upload Plugin, then activate.' ), 'icon' => $kli( 'check-circle' ) ),
+				array( '_id' => 'p3', 'title' => $t( 'Seret widgetnya', 'Drag a widget in' ), 'text' => $t( 'Cari Karyalokart di panel Elementor.', 'Search for Karyalokart in the Elementor panel.' ), 'icon' => $kli( 'sparkle' ) ),
+			) ) ),
+		),
+		'opening-hours'       => array(
+			$w( 'kla-opening-hours', array_merge(
+				array( 'day_1_open' => '08:00', 'day_1_close' => '17:00', 'day_2_open' => '08:00', 'day_2_close' => '17:00', 'day_3_open' => '08:00', 'day_3_close' => '17:00', 'day_4_open' => '08:00', 'day_4_close' => '17:00', 'day_5_open' => '08:00', 'day_5_close' => '16:00', 'day_6_open' => '09:00', 'day_6_close' => '14:00', 'day_0_closed' => 'yes' ),
+				array( 'open_text' => $t( 'Buka sekarang', 'Open now' ), 'closed_now_text' => $t( 'Sedang tutup', 'Closed now' ), 'closed_text' => $t( 'Tutup', 'Closed' ), 'note' => $t( 'Hari libur nasional bisa berbeda.', 'Public holidays may differ.' ) )
+			) ),
+			$text( '<p class="kls-demo-caption">' . $t( 'Contoh jam buka, bukan jam operasional Karyalokart. Status buka dihitung di zona waktu situs ini.', 'Sample hours, not Karyalokart\'s own. The open status uses this site\'s time zone.' ) . '</p>' ),
+		),
+		'feature-grid'        => array(
+			$w( 'kla-feature-grid', array( 'icon_bg' => '#fff7bf', 'items' => array(
+				array( '_id' => 'g1', 'icon' => $kli( 'bolt' ), 'title' => $t( 'Cukup Elementor gratis', 'Free Elementor is enough' ), 'text' => $t( 'Semua widget dan ikon jalan tanpa Elementor Pro.', 'Every widget and icon works without Elementor Pro.' ) ),
+				array( '_id' => 'g2', 'icon' => $kli( 'leaf' ), 'title' => $t( 'Dimuat seperlunya', 'Loads only what is used' ), 'text' => $t( 'CSS dan JavaScript tiap widget hanya dimuat di halaman yang memakainya.', 'Each widget\'s CSS and JavaScript load only on pages that use it.' ) ),
+				array( '_id' => 'g3', 'icon' => $kli( 'shield-check' ), 'title' => $t( 'Tanpa layanan luar', 'No outside services' ), 'text' => $t( 'Tidak memanggil server lain dan tidak menambah tracking.', 'Calls no other servers and adds no tracking.' ) ),
+				array( '_id' => 'g4', 'icon' => $kli( 'sparkle' ), 'title' => $t( 'Ikut gaya temamu', 'Follows your theme' ), 'text' => $t( 'Font dan warna diambil dari tema dan Global Elementor.', 'Fonts and colours come from your theme and Elementor Globals.' ) ),
+				array( '_id' => 'g5', 'icon' => $kli( 'heart' ), 'title' => $t( 'Gratis dan open source', 'Free and open source' ), 'text' => $t( 'Lisensi GPL-2.0-or-later, kodenya ada di GitHub.', 'GPL-2.0-or-later, with the code on GitHub.' ) ),
+				array( '_id' => 'g6', 'icon' => $kli( 'cat-suitcase' ), 'title' => $t( '60 ikon siap pakai', '60 ready-made icons' ), 'text' => $t( 'Termasuk sepuluh ikon lucu, seperti kucing dalam koper ini.', 'Including ten playful ones, like this cat in a suitcase.' ) ),
+			) ) ),
+		),
 	);
 
 	// ------------------------------------------------------------ home
@@ -260,18 +307,18 @@ foreach ( array( 'id', 'en' ) as $lang ) {
 	$home = $save(
 		$t( 'beranda', 'en' ),
 		'Karyalokart Addons for Elementor',
-		$t( '14 widget Elementor gratis dan open source untuk situs travel dan usaha kecil: kartu tur, itinerary, tanggal keberangkatan, tabel harga, FAQ dan lainnya.', '14 free, open-source Elementor widgets for travel and small-business sites: tour cards, itineraries, departure dates, pricing tables, FAQs and more.' ),
+		sprintf( $t( '%d widget Elementor gratis dan open source untuk situs travel dan usaha kecil: kartu tur, itinerary, tanggal keberangkatan, tabel harga, FAQ dan lainnya.', '%d free, open-source Elementor widgets for travel and small-business sites: tour cards, itineraries, departure dates, pricing tables, FAQs and more.' ), $all ),
 		array(
 			$box( 'kls-section kls-section--first', array( $sc( '[kls_hero]' ) ) ),
 			$box( 'kls-section kls-highlight', array(
 				$inner( 'kls-frame', array(
 					$compare_hero,
-					$text( '<p class="kls-frame-caption"><span>' . $t( '<strong>Image Comparison</strong>, salah satu dari 14 widget. Geser garisnya dari gelap ke cerah.', '<strong>Image Comparison</strong>, one of the 14 widgets. Drag the line from dark to bright.' ) . '</span><span>' . $t( 'Bisa pakai mouse, sentuhan, atau tombol panah.', 'Works with a mouse, touch, or the arrow keys.' ) . '</span></p>' ),
+					$text( '<p class="kls-frame-caption"><span>' . sprintf( $t( '<strong>Image Comparison</strong>, salah satu dari %d widget. Geser garisnya dari gelap ke cerah.', '<strong>Image Comparison</strong>, one of the %d widgets. Drag the line from dark to bright.' ), $all ) . '</span><span>' . $t( 'Bisa pakai mouse, sentuhan, atau tombol panah.', 'Works with a mouse, touch, or the arrow keys.' ) . '</span></p>' ),
 				) ),
 			) ),
 			$box( 'kls-section', array(
-				$sc( $head( $t( 'ikon', 'icons' ), $t( '14 ikon, satu untuk tiap widget', '14 icons, one for each widget' ), $t( 'Setelah plugin aktif, kategori Karyalokart muncul di panel widget Elementor dengan ikon-ikon ini. Klik ikonnya untuk melihat demo widgetnya.', 'Once the plugin is active, a Karyalokart category with these icons appears in the Elementor widget panel. Click an icon to see that widget\'s demo.' ) ) ),
-				$sc( '[kls_panel]' ),
+				$sc( $head( $t( 'ikon', 'icons' ), sprintf( $t( '%d ikon untuk dipakai di Elementor', '%d icons to use in Elementor' ), $icons ), $t( 'Setelah plugin aktif, ikon-ikon ini ada di tab Karyalokart pada pemilih ikon Elementor. Pakai di widget Icon, Icon Box, Icon List, Button, atau widget mana pun yang punya pilihan ikon. Warna dan ukurannya ikut pengaturan widget.', 'Once the plugin is active, these icons are in the Karyalokart tab of the Elementor icon picker. Use them in Icon, Icon Box, Icon List, Button or any widget with an icon setting. Colour and size follow the widget settings.' ) ) ),
+				$sc( '[kls_icon_library]' ),
 			) ),
 			$box( 'kls-section kls-examples', array(
 				$inner( 'kls-plain kls-section-head-wrap', array( $sc( $head( $t( 'contoh', 'examples' ), $t( 'Coba langsung di sini', 'Try them right here' ), $t( 'Kartu di bawah ini berisi widget aslinya, bukan gambar. Centang, buka tutup, klik tombolnya.', 'These cards hold the real widgets, not pictures. Tick the boxes, open the answers, press the buttons.' ) ) ) ) ),
@@ -287,18 +334,20 @@ foreach ( array( 'id', 'en' ) as $lang ) {
 					array( '_id' => 'b3', 'label' => $t( 'Tingkat kesulitan', 'Difficulty' ), 'value' => $t( 'Ringan', 'Easy' ) ),
 					array( '_id' => 'b4', 'label' => $t( 'Bahasa pemandu', 'Guide language' ), 'value' => $t( 'Indonesia, Inggris', 'Indonesian, English' ) ),
 				) ) ) ) ),
+				$example( 'feature-grid', array( $demos['feature-grid'][0] ), 'wide' ),
+				$example( 'countdown', array( $demos['countdown'][0] ) ),
 				$example( 'route-stops', array( $demos['route-stops'][3] ), 'wide' ),
 				$example( 'whatsapp-cta', array( $demos['whatsapp-cta'][0], $demos['whatsapp-cta'][1] ) ),
 			) ),
 			$box( 'kls-section', array(
-				$sc( $head( $t( 'widget', 'widgets' ), $t( 'Semua widget', 'All widgets' ), $t( 'Sepuluh untuk travel, empat untuk usaha apa pun. Tiap widget punya halaman sendiri berisi widget aslinya.', 'Ten for travel, four for any business. Each widget has its own page with the real widget on it.' ) ) ),
+				$sc( $head( $t( 'widget', 'widgets' ), $t( 'Semua widget', 'All widgets' ), sprintf( $t( '%1$d untuk travel, %2$d untuk usaha apa pun. Tiap widget punya halaman sendiri berisi widget aslinya.', '%1$d for travel, %2$d for any business. Each widget has its own page with the real widget on it.' ), kls_count( 'travel' ), kls_count( 'business' ) ) ) ),
 				$sc( '[kls_catalog]' ),
 			) ),
 			$box( 'kls-section kls-split', array(
 				$sc( '[kls_scope]' ),
 				$inner( 'kls-card kls-card--pad', array( $w( 'kla-inclusions', array(
 					'included_heading' => $t( 'Yang dikerjakan', 'What it does' ),
-					'included_items'   => $t( "Menambah kategori Karyalokart berisi 14 widget di panel Elementor\nMemberi tiap widget ikon sendiri di panel\nMengikuti font dan warna tema\nMematikan widget yang tidak dipakai beserta CSS dan JavaScript-nya\nBerjalan dengan Elementor versi gratis", "Adds a Karyalokart category with 14 widgets to the Elementor panel\nGives every widget its own icon in the panel\nFollows your theme's fonts and colours\nTurns off unused widgets along with their CSS and JavaScript\nRuns on the free version of Elementor" ),
+					'included_items'   => $t( "Menambah kategori Karyalokart berisi " . $all . " widget di panel Elementor\nMemberi tiap widget ikon sendiri di panel\nMengikuti font dan warna tema\nMematikan widget yang tidak dipakai beserta CSS dan JavaScript-nya\nBerjalan dengan Elementor versi gratis", "Adds a Karyalokart category with " . $all . " widgets to the Elementor panel\nGives every widget its own icon in the panel\nFollows your theme's fonts and colours\nTurns off unused widgets along with their CSS and JavaScript\nRuns on the free version of Elementor" ),
 					'excluded_heading' => $t( 'Yang tidak dikerjakan', 'What it does not do' ),
 					'excluded_items'   => $t( "Menerima pemesanan atau pembayaran\nMenyimpan data pengunjung\nMemanggil layanan luar atau menambah tracking\nMemuat font web atau memaksakan warna brand\nMengisi contoh tur, harga, rating atau ulasan sendiri", "Take bookings or payments\nStore visitor data\nCall outside services or add tracking\nLoad web fonts or force brand colours\nInvent sample tours, prices, ratings or reviews" ),
 				) ) ) ),
@@ -315,11 +364,20 @@ foreach ( array( 'id', 'en' ) as $lang ) {
 	);
 	$home_ids[ $lang ] = $home;
 
+	// ------------------------------------------------------------ install guide
+	$save(
+		$t( 'panduan-pasang', 'install-guide' ),
+		$t( 'Cara pasang', 'How to install' ),
+		$t( 'Cara memasang Karyalokart Addons di WordPress, langkah demi langkah dengan gambar dari dashboard.', 'How to install Karyalokart Addons in WordPress, step by step with pictures from the dashboard.' ),
+		array( $box( 'kls-section kls-section--first kls-section--last', array( $sc( '[kls_guide]' ) ) ) ),
+		'en' === $lang ? $home : 0
+	);
+
 	// ------------------------------------------------------------ widget index and demo pages
 	$index = $save(
 		$t( 'widget', 'widgets' ),
 		$t( 'Semua widget', 'All widgets' ),
-		$t( 'Daftar 14 widget Karyalokart Addons, masing-masing dengan halaman demo berisi widget aslinya.', 'The 14 Karyalokart Addons widgets, each with a demo page that holds the real widget.' ),
+		sprintf( $t( 'Daftar %d widget Karyalokart Addons, masing-masing dengan halaman demo berisi widget aslinya.', 'The %d Karyalokart Addons widgets, each with a demo page that holds the real widget.' ), $all ),
 		array( $box( 'kls-section kls-section--first kls-section--last', array( $sc( '[kls_widget_index]' ) ) ) ),
 		'en' === $lang ? $home : 0
 	);

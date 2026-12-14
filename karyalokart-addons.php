@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name:       Karyalokart Addons for Elementor
- * Description:       Fourteen Elementor widgets for travel and small-business sites: tours, itineraries, trip facts, routes, departure dates, pricing, FAQs and more.
- * Version:           1.1.1
+ * Description:       Twenty Elementor widgets and an icon library for travel and small-business sites: tours, itineraries, departure dates, pricing, testimonials, countdowns, opening hours and more.
+ * Version:           1.2.0
  * Requires at least: 6.5
  * Requires PHP:      7.4
  * Requires Plugins:  elementor
@@ -19,7 +19,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'KARYALOKART_ADDONS_VERSION', '1.1.1' );
+define( 'KARYALOKART_ADDONS_VERSION', '1.2.0' );
 define( 'KARYALOKART_ADDONS_FILE', __FILE__ );
 define( 'KARYALOKART_ADDONS_PATH', plugin_dir_path( __FILE__ ) );
 define( 'KARYALOKART_ADDONS_URL', plugin_dir_url( __FILE__ ) );

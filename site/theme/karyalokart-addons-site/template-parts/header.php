@@ -11,7 +11,7 @@ $kls_release    = kls_release();
 $kls_on_widgets = is_page( array( 'widget', 'widgets' ) ) || '' !== kls_current_widget();
 $kls_links      = array(
 	array( kls_t( 'Widget', 'Widgets' ), kls_url( '/widget/' ), $kls_on_widgets ),
-	array( kls_t( 'Cara pasang', 'Install' ), kls_url( '/' ) . '#' . kls_t( 'cara-pasang', 'install' ), false ),
+	array( kls_t( 'Cara pasang', 'Install' ), kls_url( '/panduan-pasang/' ), is_page( array( 'panduan-pasang', 'install-guide' ) ) ),
 	array( 'Changelog', kls_url( '/' ) . '#changelog', false ),
 );
 $kls_lang       = kls_lang();

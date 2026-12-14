@@ -26,6 +26,11 @@ Text Domain: karyalokart-addons-site
  * - Motion: hover colour changes only (MOTION 1). No entrance animations.
  * - Hero icon strip keeps 7 per row on phones; at 320px the tiles shrink to about 38px (above the 24px WCAG 2.5.8
  *   minimum) because 44px tiles would overflow, and each icon is also reachable from the full-size panel below.
+ * - Install guide: text beside the screenshot on wide screens and stacked on phones, so each step reads as "do this,
+ *   it looks like this". The control to click is outlined in yellow in the screenshot itself; each image opens full
+ *   size because dashboard text is small once scaled down. The favicon is the wordmark on white, as on karyalokart.com.
+ * - Icon library: every icon with its name, because people pick by name in Elementor's search box. The playful
+ *   group sits on brand-soft tiles so it reads as its own set without a second accent colour.
  */
 
 @font-face { font-family: "Geist"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("fonts/geist.woff2") format("woff2"); }
@@ -46,7 +51,7 @@ Text Domain: karyalokart-addons-site
 	--ring: #18181b;
 	--radius: 0.75rem;
 	--radius-sm: 0.5rem;
-	--width: 76rem;
+	--kls-width: 76rem;
 	--gutter: clamp(1rem, 4vw, 2rem);
 	--section: clamp(4rem, 9vw, 7rem);
 	--brand-soft: #fff7bf;
@@ -132,7 +137,7 @@ img { max-width: 100%; height: auto; }
 }
 .admin-bar .kls-header { top: 32px; }
 .kls-header__inner {
-	max-width: var(--width);
+	max-width: var(--kls-width);
 	margin: 0 auto;
 	padding: 0.5rem var(--gutter);
 	display: flex;
@@ -177,7 +182,10 @@ img { max-width: 100%; height: auto; }
 }
 
 /* Sections built by site/build-site.php. Elementor containers read these custom properties. */
-.e-con.kls-section { --padding-top: var(--section); --padding-bottom: 0; --padding-left: var(--gutter); --padding-right: var(--gutter); --content-width: var(--width); --gap: 2rem; --row-gap: 2rem; --column-gap: 2rem; }
+.e-con.kls-section { --padding-top: var(--section); --padding-bottom: 0; --padding-left: var(--gutter); --padding-right: var(--gutter); --content-width: var(--kls-width); --gap: 2rem; --row-gap: 2rem; --column-gap: 2rem; }
+/* Elementor sets --content-width to 100% on boxed containers, so cap the inner box directly: every section lines up
+   with the header (same max width and gutter). */
+.e-con.e-con-boxed.kls-section > .e-con-inner { max-width: calc(var(--kls-width) - 2 * var(--gutter)); width: 100%; margin-inline: auto; }
 .e-con.kls-section--first { --padding-top: clamp(3rem, 7vw, 5.5rem); }
 .e-con.kls-section--last { --padding-bottom: var(--section); }
 .e-con.kls-plain { --padding-top: 0; --padding-bottom: 0; --padding-left: 0; --padding-right: 0; --gap: 1rem; --row-gap: 1rem; }
@@ -399,7 +407,7 @@ img { max-width: 100%; height: auto; }
 /* Footer */
 .kls-footer { border-top: 1px solid var(--border); margin-top: var(--section); background: var(--muted); }
 .kls-footer__inner {
-	max-width: var(--width);
+	max-width: var(--kls-width);
 	margin: 0 auto;
 	padding: 2.5rem var(--gutter) 3rem;
 	display: grid;
@@ -433,7 +441,7 @@ button.kls-button--outline:hover, button.kls-button--outline:focus, button.kls-b
 
 /* Hero icon strip: all 14 widget icons, each a link to its demo. Shows what is in the box before any text. */
 .kls-icon-strip { list-style: none; margin: 0 auto 1.5rem; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 44px)); justify-content: center; gap: 0.25rem; }
-@media (min-width: 48rem) { .kls-icon-strip { grid-template-columns: repeat(14, 48px); gap: 0.5rem; } }
+@media (min-width: 48rem) { .kls-icon-strip { grid-template-columns: repeat(10, 48px); gap: 0.5rem; } }
 .kls-icon-strip a { display: grid; place-items: center; width: 100%; aspect-ratio: 1; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg); color: var(--fg); transition: background-color 0.15s ease, border-color 0.15s ease; }
 .kls-icon-strip a:hover { background: var(--brand); border-color: var(--brand); }
 .kls-icon-strip .kls-icon { width: 26px; height: 26px; }
@@ -456,7 +464,7 @@ button.kls-button--outline:hover, button.kls-button--outline:focus, button.kls-b
 }
 
 /* Icon panel: the 14 widget icons as tiles, the way they sit in the Elementor widget panel. */
-.kls-panel { max-width: 60rem; margin-inline: auto; border: 1px solid var(--border); border-radius: calc(var(--radius) + 0.25rem); background: var(--muted); padding: 0.75rem; }
+.kls-panel { border: 1px solid var(--border); border-radius: calc(var(--radius) + 0.25rem); background: var(--muted); padding: 0.75rem; }
 .kls-panel__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; padding: 0.25rem 0.25rem 0.75rem; }
 .kls-panel__search { flex: 1 1 12rem; max-width: 20rem; padding: 0.5rem 0.75rem; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg); color: var(--muted-fg); font-size: 0.875rem; }
 .kls-panel__cat { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; font-weight: 600; }
@@ -506,3 +514,48 @@ button.kls-button--outline:hover, button.kls-button--outline:focus, button.kls-b
 	.kls-brand__sep { display: none; }
 	.kls-brand__product { font-size: 0.9375rem; }
 }
+
+/* Install guide */
+.kls-guide { display: grid; gap: 2rem; }
+.kls-guide h2 { font-size: 1.125rem; margin: 0 0 0.5rem; letter-spacing: -0.01em; }
+.kls-guide__before { padding: 1.25rem 1.5rem 1.5rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--muted); }
+.kls-guide__before ul { margin: 0 0 1.25rem; padding-left: 1.1rem; color: var(--muted-fg); max-width: 48rem; }
+.kls-guide__before li + li { margin-top: 0.4rem; }
+.kls-guide b, .kls-guide dt { color: var(--fg); font-weight: 600; }
+.kls-guide__steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+.kls-guide__step { display: grid; gap: 1rem; padding: 1.25rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); }
+.kls-guide__text p { margin: 0; color: var(--muted-fg); }
+.kls-guide__num {
+	display: inline-grid;
+	place-items: center;
+	width: 2rem;
+	height: 2rem;
+	margin-bottom: 0.75rem;
+	border-radius: 999px;
+	background: var(--brand);
+	color: var(--brand-fg);
+	font-family: "Geist Mono", ui-monospace, monospace;
+	font-size: 0.875rem;
+	font-weight: 600;
+}
+.kls-guide__shot { display: block; border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; background: var(--muted); }
+.kls-guide__shot picture, .kls-guide__shot img { display: block; width: 100%; height: auto; }
+.kls-guide__shot:hover { border-color: var(--fg); }
+.kls-guide__shot:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+.kls-guide__help dl { margin: 0; display: grid; gap: 0.25rem 2rem; max-width: 48rem; }
+.kls-guide__help dd { margin: 0 0 0.75rem; color: var(--muted-fg); }
+@media (min-width: 56rem) {
+	.kls-guide__step { grid-template-columns: minmax(15rem, 2fr) 5fr; gap: 2rem; padding: 1.5rem; align-items: start; }
+}
+
+/* Icon library */
+.kls-iconlib { display: grid; gap: 1.75rem; }
+.kls-iconlib__title { display: flex; align-items: center; gap: 0.5rem; margin: 0 0 0.75rem; font-size: 1rem; }
+.kls-iconlib__title .kls-mono { padding: 0.05rem 0.5rem; border-radius: 999px; background: var(--muted); border: 1px solid var(--border); font-size: 0.75rem; font-weight: 500; }
+.kls-iconlib__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(5.75rem, 1fr)); gap: 0.5rem; }
+.kls-iconlib__item { display: grid; justify-items: center; gap: 0.5rem; padding: 0.9rem 0.25rem 0.7rem; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--card); color: var(--fg); text-align: center; }
+.kls-iconlib__item svg { display: block; }
+.kls-iconlib__name { max-width: 100%; color: var(--muted-fg); font-family: "Geist Mono", ui-monospace, monospace; font-size: 0.6875rem; line-height: 1.3; overflow-wrap: anywhere; }
+.kls-iconlib__group--cute .kls-iconlib__item { background: var(--brand-soft); border-color: color-mix(in srgb, var(--brand) 60%, var(--border)); }
+.kls-iconlib__group--cute .kls-iconlib__name { color: var(--brand-fg); }
+@media (max-width: 30rem) { .kls-iconlib__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }

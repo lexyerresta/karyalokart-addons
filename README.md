@@ -1,18 +1,44 @@
 # Karyalokart Addons for Elementor
 
-Plugin WordPress berisi 14 widget Elementor (cukup Elementor gratis):
+Plugin WordPress berisi 20 widget Elementor dan 60 ikon (cukup Elementor gratis):
 
 - Travel: Tour Card, Tour Grid, Tour Itinerary, Destination Gallery, Trip Facts, Inclusions / Exclusions,
   Best Time to Visit, Route Stops, Departure Dates, Packing Checklist.
-- Bisnis: Pricing Table, WhatsApp CTA, Image Comparison, FAQ Accordion.
+- Bisnis: Pricing Table, WhatsApp CTA, Image Comparison, FAQ Accordion, Testimonials, Countdown, Team Cards,
+  Process Steps, Opening Hours, Feature Grid.
+- Ikon: tab **Karyalokart** di pemilih ikon Elementor, bisa dipakai di widget apa pun yang punya pilihan ikon.
+  Sumbernya `tools/icon-library/*.svg`; setelah menambah atau mengubah ikon jalankan
+  `python tools/build-icon-library.py`.
 
 Tiap widget punya ikon garis sendiri di panel Elementor (hanya di editor). Sumber ikon ada di
 `tools/icons/*.svg`; setelah mengubahnya jalankan `python tools/build-icons.py`.
 
-- Cara pasang di WordPress: [docs/CARA-PASANG.md](docs/CARA-PASANG.md)
+- Cara pasang di WordPress: [docs/CARA-PASANG.md](docs/CARA-PASANG.md), atau versi bergambar di
+  [addons.karyalokart.com/panduan-pasang](https://addons.karyalokart.com/panduan-pasang/)
 - Deskripsi plugin dan keterbatasan: [readme.txt](readme.txt)
 - Arah desain: [DESIGN.md](DESIGN.md), kebutuhan produk: [KARYALOKART_ADDONS_PRD.md](KARYALOKART_ADDONS_PRD.md)
 - Hasil uji dan Antislop Delivery Gate: [docs/QUALITY-REPORT.md](docs/QUALITY-REPORT.md)
+
+## Cara pasang singkat
+
+Butuh Elementor versi gratis yang sudah aktif. Unduh ZIP dari
+[addons.karyalokart.com](https://addons.karyalokart.com/) atau buat sendiri (lihat di bawah), jangan diekstrak.
+
+1. **Plugin > Tambahkan Plugin**, klik **Unggah Plugin**.
+
+   ![Tombol Unggah Plugin](<site/theme/karyalokart-addons-site/assets/guide/id-1-upload.webp>)
+2. Pilih file ZIP, klik **Instal Sekarang**.
+
+   ![Tombol Instal Sekarang](<site/theme/karyalokart-addons-site/assets/guide/id-2-install.webp>)
+3. Klik **Aktifkan Plugin**.
+
+   ![Tombol Aktifkan Plugin](<site/theme/karyalokart-addons-site/assets/guide/id-3-activate.webp>)
+4. Buka halaman dengan Elementor, ketik **Karyalokart** di kolom cari widget.
+
+   ![Widget Karyalokart di panel Elementor](<site/theme/karyalokart-addons-site/assets/guide/id-5-panel.webp>)
+
+Gambar diambil dari pemasangan sungguhan dengan `python tools/install-shots.py dist/karyalokart-addons-<versi>.zip`
+(butuh WordPress uji dari `tests/e2e`). Jalankan lagi setelah tampilan dashboard atau plugin berubah.
 
 ## Membuat file ZIP
 

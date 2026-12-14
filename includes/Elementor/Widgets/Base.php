@@ -3,6 +3,7 @@ namespace Karyalokart\Addons\Elementor\Widgets;
 
 use Elementor\Controls_Manager;
 use Elementor\Group_Control_Typography;
+use Elementor\Icons_Manager;
 use Elementor\Plugin as Elementor;
 use Elementor\Widget_Base;
 use Karyalokart\Addons\Elementor\Category;
@@ -231,6 +232,42 @@ abstract class Base extends Widget_Base {
 			esc_attr( $class ),
 			$path
 		);
+	}
+
+	/**
+	 * Responsive column count, exposed as --kla-columns on $selector.
+	 */
+	protected function add_columns_control( string $selector, string $default = '3', string $tablet = '2', string $mobile = '1', int $max = 4 ): void {
+		$options = array();
+		for ( $i = 1; $i <= $max; $i++ ) {
+			$options[ (string) $i ] = (string) $i;
+		}
+		$this->add_responsive_control(
+			'columns',
+			array(
+				'label'          => esc_html__( 'Columns', 'karyalokart-addons' ),
+				'type'           => Controls_Manager::SELECT,
+				'options'        => $options,
+				'default'        => $default,
+				'tablet_default' => $tablet,
+				'mobile_default' => $mobile,
+				'selectors'      => array( $selector => '--kla-columns: {{VALUE}};' ),
+			)
+		);
+	}
+
+	/**
+	 * Markup for an Elementor ICONS value, or '' when no icon is chosen.
+	 *
+	 * @param mixed $icon
+	 */
+	public static function icon_html( $icon, array $attributes = array( 'aria-hidden' => 'true' ) ): string {
+		if ( ! is_array( $icon ) || empty( $icon['value'] ) || ! class_exists( Icons_Manager::class ) ) {
+			return '';
+		}
+		ob_start();
+		Icons_Manager::render_icon( $icon, $attributes );
+		return (string) ob_get_clean();
 	}
 
 	/**

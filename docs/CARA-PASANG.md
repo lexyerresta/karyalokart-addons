@@ -21,7 +21,7 @@ Hello Elementor dan Twenty Twenty-Five. Versi lain kemungkinan besar jalan, tapi
 
 ## 2. Siapkan file ZIP
 
-File yang dipasang: `karyalokart-addons-1.1.1.zip` (ada di folder `dist/` proyek ini).
+File yang dipasang: `karyalokart-addons-1.2.0.zip` (ada di folder `dist/` proyek ini).
 
 **Jangan ekstrak ZIP-nya.** WordPress membutuhkan file ZIP utuh.
 
@@ -46,15 +46,21 @@ Addons selama Elementor belum aktif.
 
 1. Buka **Plugins > Add New Plugin** (Plugin > Tambah Plugin Baru).
 2. Klik tombol **Upload Plugin** (Unggah Plugin) di bagian atas.
-3. Klik **Choose File** (Pilih Berkas), pilih `karyalokart-addons-1.1.1.zip`.
+3. Klik **Choose File** (Pilih Berkas), pilih `karyalokart-addons-1.2.0.zip`.
 4. Klik **Install Now** (Pasang Sekarang).
 5. Setelah muncul "Plugin installed successfully", klik **Activate Plugin** (Aktifkan Plugin).
+
+![Tombol Unggah Plugin](<../site/theme/karyalokart-addons-site/assets/guide/id-1-upload.webp>)
+![Pilih ZIP lalu Instal Sekarang](<../site/theme/karyalokart-addons-site/assets/guide/id-2-install.webp>)
+![Tombol Aktifkan Plugin](<../site/theme/karyalokart-addons-site/assets/guide/id-3-activate.webp>)
+
+Versi bergambar yang sama ada di https://addons.karyalokart.com/panduan-pasang/.
 
 ## 5. Cek hasilnya
 
 - Di menu kiri dashboard muncul **Karyalokart Addons**.
 - Buka halaman mana saja dengan **Edit with Elementor**. Di panel kiri, ketik "Karyalokart" di
-  kolom pencarian widget. 14 widget akan muncul di kategori **Karyalokart**, masing-masing dengan
+  kolom pencarian widget. Semua widget akan muncul di kategori **Karyalokart**, masing-masing dengan
   ikon garisnya sendiri: Tour Card, Tour Grid, Tour Itinerary, Destination Gallery, Trip Facts,
   Inclusions / Exclusions, Best Time to Visit, Route Stops, Departure Dates, Packing Checklist,
   Pricing Table, WhatsApp CTA, Image Comparison, FAQ Accordion.

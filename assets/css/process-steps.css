@@ -1,0 +1,142 @@
+.kla-process {
+	--kla-marker-size: 48px;
+	--kla-marker-color: currentColor;
+	--kla-marker-bg: transparent;
+	--kla-rule-color: color-mix(in srgb, currentColor 25%, transparent);
+	box-sizing: border-box;
+	display: grid;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	counter-reset: none;
+}
+
+.kla-process *,
+.kla-process *::before,
+.kla-process *::after {
+	box-sizing: border-box;
+}
+
+.kla-process > .kla-process__step {
+	position: relative;
+	display: flex;
+	gap: 1em;
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+}
+
+.kla-process > .kla-process__step::marker {
+	content: none;
+}
+
+/* The connecting line runs from each marker to the next one. */
+.kla-process > .kla-process__step::before {
+	content: "";
+	position: absolute;
+	background-color: var(--kla-rule-color);
+}
+
+.kla-process > .kla-process__step:last-child::before {
+	content: none;
+}
+
+.kla-process__marker {
+	position: relative;
+	z-index: 1;
+	display: grid;
+	flex: none;
+	place-items: center;
+	width: var(--kla-marker-size);
+	height: var(--kla-marker-size);
+	border: 1.5px solid var(--kla-marker-color);
+	border-radius: 50%;
+	background-color: var(--kla-marker-bg);
+	color: var(--kla-marker-color);
+	font-size: calc(var(--kla-marker-size) * 0.42);
+	font-weight: 700;
+	line-height: 1;
+	font-variant-numeric: tabular-nums lining-nums;
+}
+
+.kla-process__marker svg,
+.kla-process__marker i {
+	width: 1.1em;
+	height: 1.1em;
+	font-size: 1.1em;
+}
+
+.kla-process__body {
+	min-width: 0;
+}
+
+.kla-process .kla-process__title {
+	margin: 0 0 0.35em;
+	font-size: 1.125em;
+	line-height: 1.3;
+	overflow-wrap: anywhere;
+}
+
+.kla-process .kla-process__text {
+	margin: 0;
+	line-height: 1.55;
+}
+
+/* Column: markers on the left, line down between them. */
+.kla-process--column {
+	gap: 1.75em;
+}
+
+.kla-process--column > .kla-process__step::before {
+	top: var(--kla-marker-size);
+	bottom: -1.75em;
+	left: calc(var(--kla-marker-size) / 2 - 0.75px);
+	width: 1.5px;
+}
+
+.kla-process--column .kla-process__body {
+	padding-top: calc(var(--kla-marker-size) / 2 - 0.7em);
+}
+
+/* Row: markers on top, line across. */
+@media (min-width: 768px) {
+	.kla-process--row {
+		grid-auto-columns: minmax(0, 1fr);
+		grid-auto-flow: column;
+		gap: 1.5em;
+	}
+
+	.kla-process--row > .kla-process__step {
+		flex-direction: column;
+	}
+
+	.kla-process--row > .kla-process__step::before {
+		top: calc(var(--kla-marker-size) / 2 - 0.75px);
+		left: var(--kla-marker-size);
+		right: -1.5em;
+		height: 1.5px;
+	}
+}
+
+@media (max-width: 767px) {
+	.kla-process--row {
+		gap: 1.75em;
+	}
+
+	.kla-process--row > .kla-process__step::before {
+		top: var(--kla-marker-size);
+		bottom: -1.75em;
+		left: calc(var(--kla-marker-size) / 2 - 0.75px);
+		width: 1.5px;
+	}
+
+	.kla-process--row .kla-process__body {
+		padding-top: calc(var(--kla-marker-size) / 2 - 0.7em);
+	}
+}
+
+@media (forced-colors: active) {
+	.kla-process > .kla-process__step::before {
+		background-color: CanvasText;
+	}
+}

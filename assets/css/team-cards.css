@@ -1,0 +1,119 @@
+.kla-team {
+	--kla-columns: 3;
+	--kla-rule-color: color-mix(in srgb, currentColor 20%, transparent);
+	--kla-card-bg: transparent;
+	box-sizing: border-box;
+	display: grid;
+	grid-template-columns: repeat(var(--kla-columns), minmax(0, 1fr));
+	gap: 1.5em;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.kla-team *,
+.kla-team *::before,
+.kla-team *::after {
+	box-sizing: border-box;
+}
+
+.kla-team > .kla-team__item {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	border: 1px solid var(--kla-rule-color);
+	background-color: var(--kla-card-bg);
+}
+
+.kla-team > .kla-team__item::before,
+.kla-team > .kla-team__item::marker {
+	content: none;
+}
+
+.kla-team__media {
+	overflow: hidden;
+	aspect-ratio: 4 / 5;
+}
+
+.kla-team--square .kla-team__media {
+	aspect-ratio: 1;
+}
+
+.kla-team--circle .kla-team__media {
+	width: 7.5em;
+	margin: 1.5em 1.5em 0;
+	aspect-ratio: 1;
+	border-radius: 50%;
+}
+
+.kla-team .kla-team__photo {
+	display: block;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	object-fit: cover;
+	border-radius: 0;
+}
+
+.kla-team__body {
+	display: flex;
+	flex: 1 1 auto;
+	flex-direction: column;
+	gap: 0.35em;
+	padding: 1.25em 1.5em 1.5em;
+}
+
+.kla-team .kla-team__body > * {
+	margin: 0;
+}
+
+.kla-team .kla-team__name {
+	font-size: 1.125em;
+	line-height: 1.3;
+	overflow-wrap: anywhere;
+}
+
+.kla-team__role {
+	font-size: 0.875em;
+	font-weight: 600;
+}
+
+.kla-team__bio {
+	line-height: 1.55;
+}
+
+.kla-team .kla-team__link {
+	display: inline-flex;
+	align-items: center;
+	align-self: flex-start;
+	min-height: 44px;
+	margin-top: auto;
+	padding-top: 0.5em;
+	color: inherit;
+	font-weight: 600;
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}
+
+.kla-team .kla-team__link:hover {
+	text-decoration-thickness: 2px;
+}
+
+.kla-team__link:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+}
+
+@media (max-width: 1024px) {
+	.kla-team {
+		--kla-columns: 2;
+	}
+}
+
+@media (max-width: 767px) {
+	.kla-team {
+		--kla-columns: 1;
+	}
+}

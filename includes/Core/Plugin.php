@@ -3,6 +3,7 @@ namespace Karyalokart\Addons\Core;
 
 use Karyalokart\Addons\Admin\Settings;
 use Karyalokart\Addons\Elementor\Category;
+use Karyalokart\Addons\Elementor\IconLibrary;
 use Karyalokart\Addons\Elementor\WidgetManager;
 
 defined( 'ABSPATH' ) || exit;
@@ -66,6 +67,7 @@ final class Plugin {
 		Assets::init();
 		Category::init();
 		WidgetManager::init();
+		IconLibrary::init();
 	}
 
 	/**

@@ -31,9 +31,9 @@ add_action(
 		$dir = get_stylesheet_directory_uri() . '/fonts/';
 		printf( '<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n", esc_url( $dir . 'geist.woff2' ) );
 		$icons = get_stylesheet_directory_uri() . '/assets/';
-		printf( '<link rel="icon" href="%s" sizes="32x32">' . "\n", esc_url( $icons . 'icon-32.png' ) );
-		printf( '<link rel="icon" href="%s" sizes="512x512">' . "\n", esc_url( $icons . 'icon-512.png' ) );
-		printf( '<link rel="apple-touch-icon" href="%s">' . "\n", esc_url( $icons . 'icon-180.png' ) );
+		printf( '<link rel="icon" href="%s" sizes="32x32">' . "\n", esc_url( $icons . 'icon-32.png?v=' . filemtime( get_theme_file_path( 'assets/icon-32.png' ) ) ) );
+		printf( '<link rel="icon" href="%s" sizes="512x512">' . "\n", esc_url( $icons . 'icon-512.png?v=' . filemtime( get_theme_file_path( 'assets/icon-512.png' ) ) ) );
+		printf( '<link rel="apple-touch-icon" href="%s">' . "\n", esc_url( $icons . 'icon-180.png?v=' . filemtime( get_theme_file_path( 'assets/icon-180.png' ) ) ) );
 		if ( is_singular() && has_excerpt() ) {
 			printf( '<meta name="description" content="%s">' . "\n", esc_attr( wp_strip_all_tags( get_the_excerpt() ) ) );
 		}
@@ -96,13 +96,13 @@ add_shortcode(
 			?>
 			<div class="kls-hero">
 				<p class="kls-byline"><?php echo esc_html( kls_t( 'Add-on Elementor dari', 'Elementor add-on by' ) ); ?> <a href="https://karyalokart.com/"><?php echo kls_logo( 'kls-logo--inline' ); // phpcs:ignore WordPress.Security.EscapeOutput -- built from escaped parts. ?></a></p>
-				<h1 class="kls-hero__title"><?php echo esc_html( kls_t( '14 widget Elementor, siap pakai untuk situs travel dan usaha kecil.', '14 Elementor widgets, ready for travel and small-business sites.' ) ); ?></h1>
+				<h1 class="kls-hero__title"><?php echo esc_html( sprintf( kls_t( '%d widget Elementor, siap pakai untuk situs travel dan usaha kecil.', '%d Elementor widgets, ready for travel and small-business sites.' ), kls_count() ) ); ?></h1>
 				<p class="kls-lead"><?php echo esc_html( kls_t( 'Kartu tur, itinerary per hari, tanggal keberangkatan, tabel harga, FAQ dan lainnya. Gratis, open source, dan cukup dengan Elementor versi gratis.', 'Tour cards, day-by-day itineraries, departure dates, pricing tables, FAQs and more. Free, open source, and the free version of Elementor is all you need.' ) ); ?></p>
 				<div class="kls-actions">
 					<a class="kls-button kls-button--brand" href="<?php echo esc_url( $r['zip'] ); ?>" download><?php echo esc_html( kls_t( 'Unduh plugin', 'Download plugin' ) ); ?> <?php echo esc_html( $r['version'] ); ?></a>
 					<a class="kls-button kls-button--outline" href="#<?php echo esc_attr( kls_t( 'contoh', 'examples' ) ); ?>"><?php echo esc_html( kls_t( 'Coba widgetnya', 'Try the widgets' ) ); ?></a>
 				</div>
-				<ul class="kls-icon-strip" role="list" aria-label="<?php echo esc_attr( kls_t( '14 widget', '14 widgets' ) ); ?>">
+				<ul class="kls-icon-strip" role="list" aria-label="<?php echo esc_attr( kls_count() . ' ' . kls_t( 'widget', 'widgets' ) ); ?>">
 					<?php foreach ( kls_widgets() as $slug => $w ) : ?>
 						<li><a href="<?php echo esc_url( kls_widget_url( $slug ) ); ?>" title="<?php echo esc_attr( $w['name'] ); ?>"><?php echo kls_icon( $slug ); // phpcs:ignore WordPress.Security.EscapeOutput -- SVG from the theme folder. ?><span class="screen-reader-text"><?php echo esc_html( $w['name'] ); ?></span></a></li>
 					<?php endforeach; ?>
@@ -152,7 +152,7 @@ add_shortcode(
 );
 
 /**
- * [kls_panel] The 14 widget icons as they sit in the Elementor panel: icon above, name below.
+ * [kls_panel] The widget icons as they sit in the Elementor panel: icon above, name below.
  */
 add_shortcode(
 	'kls_panel',
@@ -162,7 +162,7 @@ add_shortcode(
 			<div class="kls-panel">
 				<div class="kls-panel__bar">
 					<span class="kls-panel__search" aria-hidden="true"><?php echo esc_html( kls_t( 'Cari widget...', 'Search widget...' ) ); ?></span>
-					<span class="kls-panel__cat">Karyalokart <span class="kls-mono">14</span></span>
+					<span class="kls-panel__cat">Karyalokart <span class="kls-mono"><?php echo esc_html( (string) kls_count() ); ?></span></span>
 				</div>
 				<ul class="kls-panel__grid" role="list">
 					<?php foreach ( kls_widgets() as $slug => $w ) : ?>
@@ -174,6 +174,52 @@ add_shortcode(
 						</li>
 					<?php endforeach; ?>
 				</ul>
+			</div>
+			<?php
+		}
+	)
+);
+
+/**
+ * [kls_icon_library] The plugin's icon library, grouped. The SVG comes from the active plugin, so the page always
+ * shows the icons that ship in the installed version.
+ */
+add_shortcode(
+	'kls_icon_library',
+	static fn() => kls_buffer(
+		static function () {
+			if ( ! class_exists( '\Karyalokart\Addons\Elementor\IconLibrary' ) ) {
+				return;
+			}
+			$svgs   = \Karyalokart\Addons\Elementor\IconLibrary::svgs();
+			$groups = array(
+				'travel'   => array( 'Travel', array( 'plane', 'suitcase', 'ticket', 'passport', 'map-pin', 'map', 'compass', 'globe', 'mountain', 'volcano', 'beach', 'palm-tree', 'wave', 'sun', 'boat', 'train', 'bus', 'car', 'scooter', 'hotel', 'camera', 'backpack', 'tent', 'temple', 'rice-field', 'binoculars' ) ),
+				'business' => array( kls_t( 'Bisnis', 'Business' ), array( 'chat-call', 'phone', 'mail', 'calendar', 'clock', 'wallet', 'card', 'discount', 'tag', 'receipt', 'chart-up', 'truck', 'store', 'shield-check', 'check-circle', 'star', 'heart', 'users', 'headset', 'gift', 'megaphone', 'bolt', 'leaf', 'sparkle' ) ),
+				'cute'     => array( kls_t( 'Lucu', 'Playful' ), array( 'sun-smile', 'cloud-smile', 'cat-suitcase', 'turtle-snorkel', 'coffee-smile', 'pin-smile', 'star-smile', 'heart-smile', 'coconut', 'fish-smile' ) ),
+			);
+			// Icons added to the plugin later still show, under the last group.
+			$listed = array_merge( ...array_map( static fn( $g ) => $g[1], array_values( $groups ) ) );
+			$groups['cute'][1] = array_merge( $groups['cute'][1], array_diff( array_keys( $svgs ), $listed ) );
+			?>
+			<div class="kls-iconlib">
+				<?php foreach ( $groups as $key => $group ) : ?>
+					<section class="kls-iconlib__group kls-iconlib__group--<?php echo esc_attr( $key ); ?>" aria-label="<?php echo esc_attr( $group[0] ); ?>">
+						<h3 class="kls-iconlib__title"><?php echo esc_html( $group[0] ); ?> <span class="kls-mono"><?php echo esc_html( (string) count( array_intersect( $group[1], array_keys( $svgs ) ) ) ); ?></span></h3>
+						<ul class="kls-iconlib__grid" role="list">
+							<?php
+							foreach ( $group[1] as $name ) :
+								if ( ! isset( $svgs[ $name ] ) ) {
+									continue;
+								}
+								?>
+								<li class="kls-iconlib__item">
+									<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><?php echo $svgs[ $name ]; // phpcs:ignore WordPress.Security.EscapeOutput -- plugin's generated icon file. ?></svg>
+									<span class="kls-iconlib__name"><?php echo esc_html( $name ); ?></span>
+								</li>
+							<?php endforeach; ?>
+						</ul>
+					</section>
+				<?php endforeach; ?>
 			</div>
 			<?php
 		}
@@ -249,8 +295,113 @@ add_shortcode(
 				</ol>
 				<div class="kls-install__foot">
 					<a class="kls-button kls-button--brand" href="<?php echo esc_url( $r['zip'] ); ?>" download><?php echo esc_html( kls_t( 'Unduh plugin', 'Download plugin' ) ); ?> <?php echo esc_html( $r['version'] ); ?></a>
+					<a class="kls-button kls-button--outline" href="<?php echo esc_url( kls_url( '/panduan-pasang/' ) ); ?>"><?php echo esc_html( kls_t( 'Panduan bergambar', 'Guide with pictures' ) ); ?></a>
 					<p class="kls-note"><?php echo esc_html( kls_t( 'Belum ada di direktori WordPress.org. Versi direktori, dengan update otomatis dari dashboard, menyusul setelah lolos review. Widget yang tidak dipakai bisa dimatikan di Dashboard > Karyalokart Addons.', 'Not in the WordPress.org directory yet. The directory version, with automatic updates from the dashboard, follows once it passes review. Widgets you do not use can be turned off under Dashboard > Karyalokart Addons.' ) ); ?></p>
 				</div>
+			</div>
+			<?php
+		}
+	)
+);
+
+/**
+ * [kls_guide] Install guide with one screenshot per step. The images come from tools/install-shots.py, taken from
+ * a real install in WordPress set to Indonesian or English, so each language shows its own dashboard labels.
+ */
+add_shortcode(
+	'kls_guide',
+	static fn() => kls_buffer(
+		static function () {
+			$r    = kls_release();
+			$lang = 'en' === kls_lang() ? 'en' : 'id';
+			$en   = 'en' === $lang;
+			$zip  = '<code>karyalokart-addons-' . esc_html( $r['version'] ) . '.zip</code>';
+			// Step text: [image, title, body html, alt text]. Dashboard labels match the screenshot language.
+			$steps = $en ? array(
+				array( '1-upload', 'Open Add Plugins, then Upload Plugin', 'In the dashboard menu go to <b>Plugins &gt; Add Plugin</b>. Click <b>Upload Plugin</b> at the top of the page.', 'Add Plugins page with the Upload Plugin button marked' ),
+				array( '2-install', 'Choose the ZIP and click Install Now', 'Click <b>Choose File</b>, pick ' . $zip . ' from your downloads, then click <b>Install Now</b>.', 'Upload form with the ZIP chosen and the Install Now button marked' ),
+				array( '3-activate', 'Click Activate Plugin', 'WordPress unpacks the ZIP and says the plugin was installed. Click <b>Activate Plugin</b>.', 'Install result page with the Activate Plugin button marked' ),
+				array( '4-active', 'Check the plugin list', '<b>Karyalokart Addons for Elementor</b> now shows in <b>Installed Plugins</b> with a <b>Deactivate</b> link, which means it is on.', 'Plugin list row for Karyalokart Addons for Elementor, active' ),
+				array( '5-panel', 'Find the widgets in Elementor', 'Open a page with <b>Edit with Elementor</b>. Type <b>Karyalokart</b> in the widget search, then drag a widget onto the page. Every Karyalokart widget has a small KL mark in the panel.', 'Elementor editor with Karyalokart typed in the widget search and the widgets listed' ),
+				array( '6-manager', 'Optional: turn off widgets you do not use', 'The <b>Karyalokart Addons</b> menu lists every widget. Untick one to remove it from the panel; its CSS and JavaScript stop loading too.', 'Karyalokart Addons settings page with a checkbox per widget' ),
+			) : array(
+				array( '1-upload', 'Buka Tambahkan Plugin, lalu Unggah Plugin', 'Di menu dashboard buka <b>Plugin &gt; Tambahkan Plugin</b>. Klik tombol <b>Unggah Plugin</b> di bagian atas.', 'Halaman Tambahkan Plugin dengan tombol Unggah Plugin ditandai' ),
+				array( '2-install', 'Pilih file ZIP, klik Instal Sekarang', 'Klik <b>Choose File</b>, pilih ' . $zip . ' dari folder unduhan, lalu klik <b>Instal Sekarang</b>.', 'Form unggah dengan file ZIP terpilih dan tombol Instal Sekarang ditandai' ),
+				array( '3-activate', 'Klik Aktifkan Plugin', 'WordPress membongkar ZIP-nya dan menulis "Plugin berhasil dipasang". Klik <b>Aktifkan Plugin</b>.', 'Halaman hasil instal dengan tombol Aktifkan Plugin ditandai' ),
+				array( '4-active', 'Cek daftar plugin', '<b>Karyalokart Addons for Elementor</b> muncul di <b>Plugin Terpasang</b> dengan tautan <b>Non-aktifkan</b>. Artinya plugin sudah aktif.', 'Baris Karyalokart Addons for Elementor di daftar plugin, sudah aktif' ),
+				array( '5-panel', 'Cari widgetnya di Elementor', 'Buka halaman dengan <b>Edit dengan Elementor</b>. Ketik <b>Karyalokart</b> di kolom cari widget, lalu seret widget ke halaman. Tiap widget Karyalokart punya tanda kecil KL di panel.', 'Editor Elementor dengan kata Karyalokart di kolom cari dan daftar widgetnya' ),
+				array( '6-manager', 'Opsional: matikan widget yang tidak dipakai', 'Menu <b>Karyalokart Addons</b> berisi semua widget. Hilangkan centang untuk menyembunyikannya dari panel; CSS dan JavaScript-nya juga berhenti dimuat.', 'Halaman pengaturan Karyalokart Addons dengan kotak centang per widget' ),
+			);
+			$dir = get_theme_file_path( 'assets/guide/' );
+			$url = get_theme_file_uri( 'assets/guide/' );
+			?>
+			<div class="kls-index-head">
+				<h1><?php echo esc_html( kls_t( 'Cara pasang', 'How to install' ) ); ?></h1>
+				<p class="kls-lead"><?php echo esc_html( kls_t( 'Langkah demi langkah dengan gambar dari dashboard WordPress. Tidak perlu akses kode, cukup login sebagai Administrator.', 'Step by step, with pictures from the WordPress dashboard. No code access needed, only an Administrator login.' ) ); ?></p>
+			</div>
+			<div class="kls-guide">
+				<section class="kls-guide__before" aria-labelledby="kls-guide-before">
+					<h2 id="kls-guide-before"><?php echo esc_html( kls_t( 'Sebelum mulai', 'Before you start' ) ); ?></h2>
+					<ul>
+						<?php if ( $en ) : ?>
+							<li>WordPress 6.5 or newer and PHP 7.4 or newer.</li>
+							<li>The free <b>Elementor</b> plugin, installed and active. Elementor Pro is not needed. If you do not have it yet: <b>Plugins &gt; Add Plugin</b>, search for Elementor, Install Now, then Activate.</li>
+							<li>The plugin ZIP. <b>Do not unzip it</b>; WordPress needs the ZIP file as it is.</li>
+						<?php else : ?>
+							<li>WordPress 6.5 ke atas dan PHP 7.4 ke atas.</li>
+							<li>Plugin <b>Elementor</b> versi gratis sudah terpasang dan aktif. Elementor Pro tidak perlu. Kalau belum ada: <b>Plugin &gt; Tambahkan Plugin</b>, cari Elementor, Instal Sekarang, lalu Aktifkan.</li>
+							<li>File ZIP plugin. <b>Jangan diekstrak</b>; WordPress butuh file ZIP-nya utuh.</li>
+						<?php endif; ?>
+					</ul>
+					<a class="kls-button kls-button--brand" href="<?php echo esc_url( $r['zip'] ); ?>" download><?php echo esc_html( kls_t( 'Unduh plugin', 'Download plugin' ) . ' ' . $r['version'] ); ?></a>
+				</section>
+				<ol class="kls-guide__steps">
+					<?php
+					foreach ( $steps as $i => $step ) :
+						$file = $lang . '-' . $step[0] . '.webp';
+						$size = file_exists( $dir . $file ) ? getimagesize( $dir . $file ) : array( 1280, 420 );
+						$src  = $url . $file . '?v=' . ( file_exists( $dir . $file ) ? filemtime( $dir . $file ) : 0 );
+						?>
+						<li class="kls-guide__step">
+							<div class="kls-guide__text">
+								<span class="kls-guide__num" aria-hidden="true"><?php echo (int) ( $i + 1 ); ?></span>
+								<h2><?php echo esc_html( $step[1] ); ?></h2>
+								<p><?php echo wp_kses( $step[2], array( 'b' => array(), 'code' => array() ) ); ?></p>
+							</div>
+							<a class="kls-guide__shot" href="<?php echo esc_url( $src ); ?>" aria-label="<?php echo esc_attr( kls_t( 'Buka gambar ukuran penuh: ', 'Open full-size image: ' ) . $step[3] ); ?>">
+								<picture>
+								<?php
+								$crop = $lang . '-' . $step[0] . '-m.webp';
+								if ( file_exists( $dir . $crop ) ) :
+									?>
+									<source media="(max-width: 40rem)" srcset="<?php echo esc_url( $url . $crop . '?v=' . filemtime( $dir . $crop ) ); ?>" width="800" height="600">
+								<?php endif; ?>
+								<img src="<?php echo esc_url( $src ); ?>" width="<?php echo (int) $size[0]; ?>" height="<?php echo (int) $size[1]; ?>" alt="<?php echo esc_attr( $step[3] ); ?>" loading="<?php echo $i < 1 ? 'eager' : 'lazy'; ?>" decoding="async">
+								</picture>
+							</a>
+						</li>
+					<?php endforeach; ?>
+				</ol>
+				<section class="kls-guide__help" aria-labelledby="kls-guide-help">
+					<h2 id="kls-guide-help"><?php echo esc_html( kls_t( 'Kalau ada kendala', 'If something goes wrong' ) ); ?></h2>
+					<dl>
+						<?php if ( $en ) : ?>
+							<dt>WordPress will not activate the plugin</dt>
+							<dd>Elementor is not active yet. Activate Elementor first, then activate Karyalokart Addons again.</dd>
+							<dt>A widget is missing from the panel</dt>
+							<dd>It may be turned off. Open <b>Karyalokart Addons</b> in the dashboard menu and tick it again.</dd>
+							<dt>A widget shows on the editor but not on the live page</dt>
+							<dd>Widgets with empty content stay hidden on the live site. Fill in the fields in the Content tab.</dd>
+						<?php else : ?>
+							<dt>WordPress menolak mengaktifkan plugin</dt>
+							<dd>Elementor belum aktif. Aktifkan Elementor dulu, lalu aktifkan Karyalokart Addons lagi.</dd>
+							<dt>Ada widget yang tidak muncul di panel</dt>
+							<dd>Mungkin widget itu dimatikan. Buka menu <b>Karyalokart Addons</b> di dashboard dan centang lagi.</dd>
+							<dt>Widget tampil di editor tapi tidak di halaman publik</dt>
+							<dd>Widget yang isinya masih kosong tidak tampil di situs. Isi kolom di tab Content.</dd>
+						<?php endif; ?>
+					</dl>
+				</section>
 			</div>
 			<?php
 		}
@@ -422,6 +573,6 @@ add_shortcode(
  */
 add_shortcode(
 	'kls_widget_index',
-	static fn() => '<div class="kls-index-head"><h1>' . esc_html( kls_t( 'Semua widget', 'All widgets' ) ) . '</h1><p class="kls-lead">' . esc_html( kls_t( 'Empat belas widget dalam dua kelompok. Tiap widget punya halaman sendiri berisi widget aslinya.', 'Fourteen widgets in two groups. Each widget has its own page with the real widget on it.' ) ) . '</p></div>'
+	static fn() => '<div class="kls-index-head"><h1>' . esc_html( kls_t( 'Semua widget', 'All widgets' ) ) . '</h1><p class="kls-lead">' . esc_html( sprintf( kls_t( '%d widget dalam dua kelompok. Tiap widget punya halaman sendiri berisi widget aslinya.', '%d widgets in two groups. Each widget has its own page with the real widget on it.' ), kls_count() ) ) . '</p></div>'
 		. do_shortcode( '[kls_catalog]' )
 );

@@ -41,7 +41,7 @@ $check( 'build_url encodes message', 'https://wa.me/6281234567890?text=Halo%20%2
 $check( 'build_url without message', 'https://wa.me/6281234567890' === WhatsAppCTA::build_url( '6281234567890', '  ' ) );
 
 $all = array_keys( WidgetManager::all() );
-$check( 'fourteen widgets declared', 14 === count( $all ) );
+$check( 'twenty widgets declared', 20 === count( $all ) );
 foreach ( WidgetManager::all() as $slug => $widget ) {
 	$check( "$slug class exists", class_exists( $widget['class'] ) );
 	foreach ( $widget['styles'] as $file ) {

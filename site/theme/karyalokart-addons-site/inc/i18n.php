@@ -44,7 +44,7 @@ function kls_t( string $id, string $en ): string {
 function kls_url( string $path = '/', string $lang = '' ): string {
 	$lang = $lang ? $lang : kls_lang();
 	if ( 'en' === $lang ) {
-		$path = '/en' . preg_replace( '#^/widget/#', '/widgets/', $path );
+		$path = '/en' . preg_replace( array( '#^/widget/#', '#^/panduan-pasang/#' ), array( '/widgets/', '/install-guide/' ), $path );
 	}
 	return home_url( $path );
 }
@@ -56,7 +56,7 @@ function kls_alt_url(): string {
 	$path = kls_request_path();
 	if ( 'en' === kls_lang() ) {
 		$path = preg_replace( '#^/en(/|$)#', '/', $path );
-		$path = preg_replace( '#^/widgets/#', '/widget/', $path );
+		$path = preg_replace( array( '#^/widgets/#', '#^/install-guide/#' ), array( '/widget/', '/panduan-pasang/' ), $path );
 		return kls_url( $path, 'id' );
 	}
 	return kls_url( $path, 'en' );

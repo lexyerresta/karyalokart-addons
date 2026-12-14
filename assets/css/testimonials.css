@@ -1,0 +1,122 @@
+.kla-testimonials {
+	--kla-columns: 3;
+	--kla-rule-color: color-mix(in srgb, currentColor 20%, transparent);
+	--kla-card-bg: transparent;
+	box-sizing: border-box;
+	display: grid;
+	grid-template-columns: repeat(var(--kla-columns), minmax(0, 1fr));
+	gap: 1.5em;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.kla-testimonials *,
+.kla-testimonials *::before,
+.kla-testimonials *::after {
+	box-sizing: border-box;
+}
+
+.kla-testimonials > .kla-testimonials__item {
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+}
+
+.kla-testimonials > .kla-testimonials__item::before,
+.kla-testimonials > .kla-testimonials__item::marker {
+	content: none;
+}
+
+.kla-testimonial {
+	display: flex;
+	flex-direction: column;
+	gap: 1em;
+	height: 100%;
+	margin: 0;
+	padding: 1.5em;
+	border: 1px solid var(--kla-rule-color);
+	background-color: var(--kla-card-bg);
+}
+
+.kla-testimonial .kla-testimonial__stars {
+	display: flex;
+	gap: 0.15em;
+	margin: 0;
+	font-size: 1.125em;
+	line-height: 1;
+}
+
+.kla-testimonial__star {
+	display: block;
+	flex: none;
+}
+
+.kla-testimonial .kla-testimonial__quote {
+	flex: 1 1 auto;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	font-size: 1.0625em;
+	font-style: normal;
+	line-height: 1.6;
+	quotes: none;
+}
+
+.kla-testimonial__quote::before,
+.kla-testimonial__quote::after {
+	content: none;
+}
+
+.kla-testimonial__quote > p {
+	margin: 0 0 0.75em;
+}
+
+.kla-testimonial__quote > p:last-child {
+	margin-bottom: 0;
+}
+
+.kla-testimonial__author {
+	display: flex;
+	align-items: center;
+	gap: 0.75em;
+	margin: 0;
+}
+
+.kla-testimonial .kla-testimonial__photo {
+	flex: none;
+	width: 3em;
+	height: 3em;
+	max-width: none;
+	border-radius: 50%;
+	object-fit: cover;
+}
+
+.kla-testimonial__who {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	line-height: 1.35;
+}
+
+.kla-testimonial__name {
+	font-weight: 600;
+	overflow-wrap: anywhere;
+}
+
+.kla-testimonial__detail {
+	font-size: 0.875em;
+	opacity: 0.8;
+}
+
+@media (max-width: 1024px) {
+	.kla-testimonials {
+		--kla-columns: 2;
+	}
+}
+
+@media (max-width: 767px) {
+	.kla-testimonials {
+		--kla-columns: 1;
+	}
+}

@@ -12,8 +12,8 @@ defined( 'ABSPATH' ) || exit;
  */
 function kls_release(): array {
 	return array(
-		'version'  => '1.1.1',
-		'zip'      => home_url( '/unduh/karyalokart-addons-1.1.1.zip' ),
+		'version'  => '1.2.0',
+		'zip'      => home_url( '/unduh/karyalokart-addons-1.2.0.zip' ),
 		'repo'     => 'https://github.com/lexyerresta/karyalokart-addons',
 		'wp'       => '6.5',
 		'php'      => '7.4',
@@ -23,7 +23,7 @@ function kls_release(): array {
 }
 
 /**
- * The fourteen widgets, in catalogue order. `icon` names a file in /icons.
+ * The widgets, in catalogue order. `icon` names a file in /icons.
  */
 function kls_widgets(): array {
 	$travel = array(
@@ -127,6 +127,48 @@ function kls_widgets(): array {
 			'settings' => array( 'Pertanyaan dan jawaban', 'Jawaban pertama terbuka saat dimuat', 'Hanya satu jawaban terbuka', 'Data terstruktur FAQ untuk mesin pencari' ),
 			'limits'   => array( 'Pengaturan satu jawaban terbuka butuh browser rilis 2024 atau lebih baru. Di browser lama, beberapa jawaban bisa terbuka bersamaan.' ),
 		),
+		'testimonials'     => array(
+			'name'     => 'Testimonials',
+			'short'    => 'Ulasan pelanggan dengan nama, keterangan, foto dan rating bintang opsional.',
+			'lead'     => 'Kutipan pelanggan dengan nama, keterangan seperti nama trip, foto opsional dan rating 1 sampai 5 bintang. Rating ditunjukkan lewat bentuk bintang dan teks, bukan warna saja.',
+			'settings' => array( 'Kutipan, nama dan keterangan', 'Rating 1 sampai 5 atau tanpa rating', 'Foto opsional', 'Jumlah kolom per layar' ),
+			'limits'   => array( 'Tidak menambah data terstruktur ulasan, karena Google mengabaikan ulasan yang dipasang usaha tentang dirinya sendiri.' ),
+		),
+		'countdown'        => array(
+			'name'     => 'Countdown',
+			'short'    => 'Hitung mundur hari, jam, menit dan detik ke akhir promo atau tanggal berangkat.',
+			'lead'     => 'Hitung mundur ke tanggal dan jam di zona waktu situs. Saat waktunya habis, widget menampilkan pesanmu atau menyembunyikan diri. Tanggal akhirnya juga tertulis sebagai teks.',
+			'settings' => array( 'Tanggal dan jam berakhir', 'Teks di atas angka', 'Detik ditampilkan atau tidak', 'Pesan atau sembunyikan saat selesai', 'Nama satuan bisa diganti' ),
+			'limits'   => array( 'Angka berjalan dengan JavaScript. Tanpa JavaScript, angkanya diam di nilai saat halaman dibuat, dan tanggal akhirnya tetap tertulis.' ),
+		),
+		'team-cards'       => array(
+			'name'     => 'Team Cards',
+			'short'    => 'Pemandu atau tim dengan foto, peran, bio singkat dan satu link kontak.',
+			'lead'     => 'Kartu orang untuk pemandu, sopir atau staf: foto, nama, peran, bio singkat dan satu link seperti chat WhatsApp.',
+			'settings' => array( 'Foto, nama, peran dan bio', 'Satu link dengan teks sendiri', 'Bentuk foto: potret, persegi atau lingkaran', 'Jumlah kolom per layar' ),
+			'limits'   => array( 'Satu link per orang.' ),
+		),
+		'process-steps'    => array(
+			'name'     => 'Process Steps',
+			'short'    => 'Langkah pesan atau order bernomor, berjajar atau bersusun, dengan ikon opsional.',
+			'lead'     => 'Alur cara memesan atau membeli sebagai langkah bernomor yang tersambung garis. Tiap langkah bisa memakai ikon, termasuk ikon Karyalokart.',
+			'settings' => array( 'Judul, teks dan ikon per langkah', 'Berjajar atau bersusun', 'Warna dan ukuran penanda', 'Warna garis penghubung' ),
+			'limits'   => array( 'Tampilan berjajar otomatis jadi bersusun di HP.' ),
+		),
+		'opening-hours'    => array(
+			'name'     => 'Opening Hours',
+			'short'    => 'Jam buka per hari dengan tanda hari ini dan status "Buka sekarang".',
+			'lead'     => 'Jam buka per hari, dengan nama hari mengikuti bahasa situs. Baris hari ini ditandai dan status buka atau tutup dihitung di zona waktu situs, termasuk jam yang lewat tengah malam.',
+			'settings' => array( 'Jam buka dan tutup per hari', 'Hari tutup', 'Status buka sekarang', 'Teks status dan catatan bisa diganti' ),
+			'limits'   => array( 'Status buka sekarang butuh JavaScript. Hari libur nasional tidak dihitung, tulis di catatan.' ),
+		),
+		'feature-grid'     => array(
+			'name'     => 'Feature Grid',
+			'short'    => 'Alasan memilih kamu: ikon, judul dan teks dalam grid.',
+			'lead'     => 'Keunggulan atau layanan sebagai grid ikon, judul dan teks. Ikonnya bisa dari pustaka mana pun di Elementor, termasuk 60 ikon Karyalokart.',
+			'settings' => array( 'Ikon, judul, teks dan link per item', 'Ikon polos atau di atas kotak', 'Warna dan ukuran ikon', 'Rata kiri atau tengah' ),
+			'limits'   => array( 'Satu link per item, dipasang di judulnya.' ),
+		),
 	);
 	$en  = 'en' === kls_lang() ? kls_widgets_en() : array();
 	$out = array();
@@ -227,7 +269,52 @@ function kls_widgets_en(): array {
 			'settings' => array( 'Questions and answers', 'First answer open on load', 'Only one answer open at a time', 'FAQ structured data for search engines' ),
 			'limits'   => array( 'Keeping one answer open needs a browser released in 2024 or later. In older browsers, several answers can be open at once.' ),
 		),
+		'testimonials'        => array(
+			'short'    => 'Customer quotes with name, detail, photo and an optional star rating.',
+			'lead'     => 'Customer quotes with name, a detail such as the trip, an optional photo and a 1 to 5 star rating. The rating shows in star shapes and in text, not color alone.',
+			'settings' => array( 'Quote, name and detail', 'Rating 1 to 5 or none', 'Optional photo', 'Columns per screen size' ),
+			'limits'   => array( 'Adds no review structured data, because Google ignores reviews a business publishes about itself.' ),
+		),
+		'countdown'           => array(
+			'short'    => 'Days, hours, minutes and seconds to a promo end or departure.',
+			'lead'     => 'Counts down to a date and time in the site time zone. When time is up it shows your message or hides itself. The end date is written out in text too.',
+			'settings' => array( 'End date and time', 'Text above the numbers', 'Seconds on or off', 'Message or hide when finished', 'Unit names can be changed' ),
+			'limits'   => array( 'The numbers run with JavaScript. Without it they stay at the value from when the page was built, and the end date is still written out.' ),
+		),
+		'team-cards'          => array(
+			'short'    => 'Guides or staff with photo, role, short bio and one contact link.',
+			'lead'     => 'People cards for guides, drivers or staff: photo, name, role, a short bio and one link such as a WhatsApp chat.',
+			'settings' => array( 'Photo, name, role and bio', 'One link with its own text', 'Photo shape: portrait, square or circle', 'Columns per screen size' ),
+			'limits'   => array( 'One link per person.' ),
+		),
+		'process-steps'       => array(
+			'short'    => 'Numbered booking or order steps in a row or column, with optional icons.',
+			'lead'     => 'How to book or buy, as numbered steps joined by a line. Each step can use an icon, including the Karyalokart icons.',
+			'settings' => array( 'Title, text and icon per step', 'In a row or a column', 'Marker color and size', 'Connecting line color' ),
+			'limits'   => array( 'A row turns into a column on phones.' ),
+		),
+		'opening-hours'       => array(
+			'short'    => 'Hours per day with today marked and an "Open now" status.',
+			'lead'     => 'Opening hours per day, with day names in the site language. Today is marked and the open or closed status is worked out in the site time zone, including hours past midnight.',
+			'settings' => array( 'Opening and closing time per day', 'Closed days', 'Open now status', 'Status text and note can be changed' ),
+			'limits'   => array( 'The open now status needs JavaScript. Public holidays are not known; mention them in the note.' ),
+		),
+		'feature-grid'        => array(
+			'short'    => 'Reasons to choose you: icon, title and text in a grid.',
+			'lead'     => 'Benefits or services as a grid of icon, title and text. Icons can come from any Elementor library, including the 60 Karyalokart icons.',
+			'settings' => array( 'Icon, title, text and link per item', 'Plain icon or on a tile', 'Icon color and size', 'Left or centered' ),
+			'limits'   => array( 'One link per item, on its title.' ),
+		),
 	);
+}
+
+/**
+ * How many widgets there are, in total or in one group. Pages show this number, so adding a widget to
+ * kls_widgets() updates every count on the site.
+ */
+function kls_count( string $group = '' ): int {
+	$all = kls_widgets();
+	return $group ? count( array_filter( $all, static fn( $w ) => $w['group'] === $group ) ) : count( $all );
 }
 
 function kls_groups(): array {
@@ -240,6 +327,10 @@ function kls_groups(): array {
 function kls_changelog(): array {
 	if ( 'en' === kls_lang() ) {
 		return array(
+			'1.2.0' => array(
+				'Six new widgets: Testimonials, Countdown, Team Cards, Process Steps, Opening Hours and Feature Grid.',
+				'A Karyalokart tab in Elementor\'s icon picker with 60 icons, usable in any widget that has an icon setting. On the site they are inline SVG, so no icon font loads.',
+			),
 			'1.1.1' => array(
 				'Ships the full GPLv2 licence text as a LICENSE file.',
 				'Translations load the standard WordPress way, with no extra code in the plugin.',
@@ -256,6 +347,10 @@ function kls_changelog(): array {
 		);
 	}
 	return array(
+		'1.2.0' => array(
+			'Enam widget baru: Testimonials, Countdown, Team Cards, Process Steps, Opening Hours dan Feature Grid.',
+			'Tab Karyalokart di pemilih ikon Elementor berisi 60 ikon, bisa dipakai di widget apa pun yang punya pilihan ikon. Di situs ikonnya berupa SVG inline, tanpa memuat font ikon.',
+		),
 		'1.1.1' => array(
 			'Menyertakan teks lengkap lisensi GPLv2 sebagai file LICENSE.',
 			'Terjemahan dimuat dengan cara standar WordPress, tanpa kode tambahan di plugin.',
