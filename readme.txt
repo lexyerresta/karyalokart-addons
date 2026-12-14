@@ -4,11 +4,11 @@ Tags: elementor, travel, tour, itinerary, faq
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Fourteen Elementor widgets for travel and small-business sites: tours, itineraries, trip facts, seasons, routes, departure dates, packing lists, pricing, FAQs and more.
+Fourteen Elementor widgets for travel and small-business sites: tours, itineraries, trip facts, routes, pricing, FAQs and more.
 
 == Description ==
 
@@ -49,7 +49,7 @@ Go to **Dashboard > Karyalokart Addons** to turn off widgets you do not use. A t
 == Installation ==
 
 1. Install and activate the free **Elementor** plugin.
-2. In WordPress go to **Plugins > Add New Plugin > Upload Plugin**, choose `karyalokart-addons-1.1.0.zip` and click **Install Now**.
+2. In WordPress go to **Plugins > Add New Plugin > Upload Plugin**, choose `karyalokart-addons-1.1.1.zip` and click **Install Now**.
 3. Click **Activate**.
 4. Open a page with Elementor and search the panel for "Karyalokart", or scroll to the **Karyalokart** category.
 
@@ -84,6 +84,11 @@ Not in this version. Tours are entered in the widget. See Known limitations.
 * Tested only with the versions listed in the Changelog; older WordPress, PHP and Elementor versions are untested.
 
 == Changelog ==
+
+= 1.1.1 =
+* Adds the full GPLv2 license text as LICENSE.
+* Translations now load the standard WordPress way, with no extra code in the plugin.
+* Shorter plugin description so it fits the WordPress.org plugin directory.
 
 = 1.1.0 =
 * New widgets: Trip Facts, Inclusions / Exclusions, Best Time to Visit, Route Stops, Departure Dates, Packing Checklist, Image Comparison, FAQ Accordion.

@@ -21,7 +21,7 @@ Hello Elementor dan Twenty Twenty-Five. Versi lain kemungkinan besar jalan, tapi
 
 ## 2. Siapkan file ZIP
 
-File yang dipasang: `karyalokart-addons-1.1.0.zip` (ada di folder `dist/` proyek ini).
+File yang dipasang: `karyalokart-addons-1.1.1.zip` (ada di folder `dist/` proyek ini).
 
 **Jangan ekstrak ZIP-nya.** WordPress membutuhkan file ZIP utuh.
 
@@ -46,7 +46,7 @@ Addons selama Elementor belum aktif.
 
 1. Buka **Plugins > Add New Plugin** (Plugin > Tambah Plugin Baru).
 2. Klik tombol **Upload Plugin** (Unggah Plugin) di bagian atas.
-3. Klik **Choose File** (Pilih Berkas), pilih `karyalokart-addons-1.1.0.zip`.
+3. Klik **Choose File** (Pilih Berkas), pilih `karyalokart-addons-1.1.1.zip`.
 4. Klik **Install Now** (Pasang Sekarang).
 5. Setelah muncul "Plugin installed successfully", klik **Activate Plugin** (Aktifkan Plugin).
 

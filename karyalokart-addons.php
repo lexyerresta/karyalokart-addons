@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name:       Karyalokart Addons for Elementor
- * Description:       Travel and business widgets for Elementor: Tour Card, Tour Grid, Tour Itinerary, Destination Gallery, Pricing Table and WhatsApp CTA.
- * Version:           1.1.0
+ * Description:       Fourteen Elementor widgets for travel and small-business sites: tours, itineraries, trip facts, routes, departure dates, pricing, FAQs and more.
+ * Version:           1.1.1
  * Requires at least: 6.5
  * Requires PHP:      7.4
  * Requires Plugins:  elementor
@@ -19,7 +19,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'KARYALOKART_ADDONS_VERSION', '1.1.0' );
+define( 'KARYALOKART_ADDONS_VERSION', '1.1.1' );
 define( 'KARYALOKART_ADDONS_FILE', __FILE__ );
 define( 'KARYALOKART_ADDONS_PATH', plugin_dir_path( __FILE__ ) );
 define( 'KARYALOKART_ADDONS_URL', plugin_dir_url( __FILE__ ) );

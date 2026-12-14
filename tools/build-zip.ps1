@@ -9,7 +9,7 @@ $main = Get-Content -Raw (Join-Path $root 'karyalokart-addons.php')
 if ($main -notmatch "define\(\s*'KARYALOKART_ADDONS_VERSION',\s*'([^']+)'") { throw 'Version constant not found.' }
 $version = $Matches[1]
 
-$include = @('karyalokart-addons.php', 'uninstall.php', 'readme.txt', 'includes', 'assets', 'languages')
+$include = @('karyalokart-addons.php', 'uninstall.php', 'readme.txt', 'LICENSE', 'includes', 'assets', 'languages')
 
 $dist = Join-Path $root 'dist'
 New-Item -ItemType Directory -Force $dist | Out-Null
