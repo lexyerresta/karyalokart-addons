@@ -8,7 +8,7 @@ Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Twenty Elementor widgets and 1,011 icons for travel and small-business sites: tours, pricing, testimonials, countdowns, opening hours and more.
+Twenty Elementor widgets and 2,508 icons for travel and small-business sites: tours, pricing, testimonials, countdowns, opening hours and more.
 
 == Description ==
 
@@ -42,7 +42,7 @@ Karyalokart Addons adds a **Karyalokart** category to the Elementor panel with t
 
 **Icon library**
 
-Elementor's icon picker gets a **Karyalokart** tab with 1,011 line icons drawn for this plugin on a 24px grid with a 2px rounded stroke, in 21 groups: travel, business, shopping and money, food, nature, weather, animals, property, health, education, people, communication, devices, media, files, charts, text, layout, arrows, shapes and numbers, and interface. Common icons come with variants such as user-plus, file-check, calendar-clock, cloud-up and bell-off. Browse and search them at https://addons.karyalokart.com/en/icons/. Use them in any widget with an icon setting, including Elementor's Icon, Icon Box, Icon List and Button. On your site they are inline SVG in the current text color, so no icon font is loaded.
+Elementor's icon picker gets a **Karyalokart** tab with 2,508 line icons drawn for this plugin on a 24px grid with a 2px rounded stroke, in 24 groups: travel, business, shopping and money, food, nature, weather, animals, property, health, education, people, communication, devices, media, files, charts, text, layout, arrows, shapes and numbers, interface, sports, tools and services, and code. Many are made for Indonesian sites, such as satay, meatball soup, rice cone, pedicab, motorbike taxi, keris, gamelan and angklung. Common icons come with variants such as user-plus, file-check, calendar-clock, cloud-up and bell-off. Browse and search them at https://addons.karyalokart.com/en/icons/. Use them in any widget with an icon setting, including Elementor's Icon, Icon Box, Icon List and Button. On your site they are inline SVG in the current text color, so no icon font is loaded.
 
 **How the widgets look**
 
@@ -98,7 +98,7 @@ Not in this version. Tours are entered in the widget. See Known limitations.
 
 = 1.2.0 =
 * New widgets: Testimonials, Countdown, Team Cards, Process Steps, Opening Hours, Feature Grid.
-* New Karyalokart icon library: 1,011 icons in Elementor's icon picker, rendered as inline SVG on the site.
+* New Karyalokart icon library: 2,508 icons in Elementor's icon picker, rendered as inline SVG on the site.
 
 = 1.1.1 =
 * Adds the full GPLv2 license text as LICENSE.

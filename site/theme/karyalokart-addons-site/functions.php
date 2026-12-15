@@ -214,6 +214,9 @@ function kls_icon_groups(): array {
 		'arrows'        => array( 'Panah', 'Arrows' ),
 		'shapes'        => array( 'Bentuk dan angka', 'Shapes and numbers' ),
 		'interface'     => array( 'Antarmuka', 'Interface' ),
+		'sports'        => array( 'Olahraga', 'Sports' ),
+		'tools'         => array( 'Perkakas dan jasa', 'Tools and services' ),
+		'code'          => array( 'Kode', 'Code' ),
 	);
 	$svgs   = \Karyalokart\Addons\Elementor\IconLibrary::svgs();
 	$groups = array();
