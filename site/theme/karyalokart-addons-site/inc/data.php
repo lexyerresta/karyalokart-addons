@@ -301,7 +301,7 @@ function kls_widgets_en(): array {
 		),
 		'feature-grid'        => array(
 			'short'    => 'Reasons to choose you: icon, title and text in a grid.',
-			'lead'     => 'Benefits or services as a grid of icon, title and text. Icons can come from any Elementor library, including the 60 Karyalokart icons.',
+			'lead'     => 'Benefits or services as a grid of icon, title and text. Icons can come from any Elementor library, including the Karyalokart icons.',
 			'settings' => array( 'Icon, title, text and link per item', 'Plain icon or on a tile', 'Icon color and size', 'Left or centered' ),
 			'limits'   => array( 'One link per item, on its title.' ),
 		),
@@ -377,4 +377,105 @@ function kls_icon( string $name ): string {
 	$svg = str_replace( "fill='%23000'", '', $svg );
 	$svg = str_replace( 'fill="#000"', 'fill="currentColor"', $svg );
 	return str_replace( '<svg ', '<svg class="kls-icon" aria-hidden="true" focusable="false" width="32" height="32" ', $svg );
+}
+
+/**
+ * Page templates built by site/build-site.php. Each has a demo page at /template/<slug>/ and an Elementor
+ * template file per language in /unduh/templates/.
+ */
+function kls_templates(): array {
+	return array(
+		'tour-detail'    => array(
+			'name'    => kls_t( 'Detail tur', 'Tour detail' ),
+			'summary' => kls_t( 'Satu halaman untuk satu paket tur: foto besar, fakta perjalanan, galeri, itinerary per hari, rute, yang termasuk, waktu terbaik, tanggal keberangkatan, harga, barang bawaan, FAQ dan tombol WhatsApp.', 'One page for one tour package: a large photo, trip facts, gallery, day-by-day itinerary, route, what is included, best time to go, departure dates, prices, packing list, FAQ and a WhatsApp button.' ),
+			'sample'  => kls_t( 'Contoh isi: tur 3 hari di Ubud, Bali.', 'Sample content: a 3-day tour in Ubud, Bali.' ),
+			'widgets' => array( 'trip-facts', 'destination-gallery', 'tour-itinerary', 'route-stops', 'inclusions', 'best-time', 'departure-dates', 'pricing-table', 'packing-checklist', 'faq-accordion', 'testimonials', 'whatsapp-cta' ),
+		),
+		'small-business' => array(
+			'name'    => kls_t( 'Landing page UMKM', 'Small-business landing page' ),
+			'summary' => kls_t( 'Satu halaman untuk usaha jasa: judul dan tombol pesan, jam buka, layanan, daftar harga, cara pesan, ulasan, FAQ dan tombol WhatsApp. Ikonnya dari pustaka Karyalokart, jadi bisa langsung dipakai tanpa foto.', 'One page for a service business: headline and order button, opening hours, services, price list, how to order, reviews, FAQ and a WhatsApp button. The icons come from the Karyalokart library, so it works before you have photos.' ),
+			'sample'  => kls_t( 'Contoh isi: laundry kiloan dengan jemput antar.', 'Sample content: a laundry service with pickup and delivery.' ),
+			'widgets' => array( 'opening-hours', 'feature-grid', 'pricing-table', 'process-steps', 'testimonials', 'faq-accordion', 'whatsapp-cta' ),
+		),
+	);
+}
+
+/**
+ * File name of a template's Elementor export in the given language.
+ */
+function kls_template_file( string $slug, string $lang = '' ): string {
+	return 'karyalokart-' . $slug . '-' . ( $lang ? $lang : kls_lang() ) . '.json';
+}
+
+/**
+ * Questions about the plugin itself, for the FAQ on the home page.
+ *
+ * @return array<int, array{0: string, 1: string}> Question and answer (HTML).
+ */
+function kls_plugin_faq(): array {
+	$r      = kls_release();
+	$issues = esc_url( $r['repo'] . '/issues' );
+	return array(
+		array(
+			kls_t( 'Benar gratis? Ada versi Pro?', 'Is it really free? Is there a Pro version?' ),
+			kls_t( '<p>Gratis. Tidak ada versi berbayar, tidak ada fitur yang dikunci, dan tidak perlu akun atau license key. Lisensinya GPL-2.0-or-later dan kodenya ada di GitHub.</p>', '<p>Yes. There is no paid version, no locked feature, and no account or licence key. It is licensed GPL-2.0-or-later and the code is on GitHub.</p>' ),
+		),
+		array(
+			kls_t( 'Perlu Elementor Pro?', 'Do I need Elementor Pro?' ),
+			kls_t( '<p>Tidak. Semua widget, ikon dan template di situs ini jalan dengan Elementor versi gratis.</p>', '<p>No. Every widget, icon and template on this site works with the free version of Elementor.</p>' ),
+		),
+		array(
+			kls_t( 'Apakah plugin ini menyimpan data pengunjung?', 'Does the plugin store visitor data?' ),
+			kls_t( '<p>Tidak. Plugin ini tidak memasang cookie, tidak menyimpan isian pengunjung, dan tidak memanggil server lain. Tombol WhatsApp hanya membuka link wa.me di perangkat pengunjung.</p>', '<p>No. It sets no cookies, stores nothing visitors enter, and calls no other servers. The WhatsApp button only opens a wa.me link on the visitor\'s device.</p>' ),
+		),
+		array(
+			kls_t( 'Boleh dipakai untuk situs klien?', 'Can I use it on client sites?' ),
+			kls_t( '<p>Boleh, di berapa pun situs, termasuk situs klien dan proyek berbayar. Lisensi GPL membolehkan plugin ini dipakai, diubah dan dibagikan ulang.</p>', '<p>Yes, on as many sites as you like, client sites and paid projects included. The GPL lets you use, change and share the plugin.</p>' ),
+		),
+		array(
+			kls_t( 'Bagaimana cara update?', 'How do I update?' ),
+			kls_t( '<p>Unduh ZIP versi terbaru dari situs ini, lalu buka Plugin &gt; Tambahkan Plugin &gt; Unggah Plugin. WordPress akan menawarkan untuk mengganti versi lama; pilih ganti. Widget yang sudah ada di halamanmu tetap di tempatnya.</p>', '<p>Download the latest ZIP from this site, then go to Plugins &gt; Add Plugin &gt; Upload Plugin. WordPress offers to replace the old version; choose replace. Widgets already on your pages stay where they are.</p>' ),
+		),
+		array(
+			kls_t( 'Butuh versi WordPress dan PHP berapa?', 'Which WordPress and PHP versions does it need?' ),
+			sprintf( kls_t( '<p>WordPress %1$s, PHP %2$s dan Elementor %3$s atau lebih baru. Terakhir diuji dengan %4$s.</p>', '<p>WordPress %1$s, PHP %2$s and Elementor %3$s or newer. Last tested with %4$s.</p>' ), esc_html( $r['wp'] ), esc_html( $r['php'] ), esc_html( $r['el'] ), esc_html( $r['tested'] ) ),
+		),
+		array(
+			kls_t( 'Menemukan bug atau punya ide?', 'Found a bug or have an idea?' ),
+			sprintf( kls_t( '<p>Tulis di <a href="%s">GitHub Issues</a>. Sebutkan versi WordPress, Elementor dan langkah untuk memunculkan masalahnya.</p>', '<p>Write it up in <a href="%s">GitHub Issues</a>. Include your WordPress and Elementor versions and the steps that show the problem.</p>' ), $issues ),
+		),
+	);
+}
+
+/**
+ * What is planned. Plain plans, no dates: the order can change.
+ *
+ * @return array<string, array{title: string, items: string[]}>
+ */
+function kls_roadmap(): array {
+	return array(
+		'done' => array(
+			'title' => kls_t( 'Baru selesai', 'Just done' ),
+			'items' => array(
+				kls_t( 'Template detail tur dan landing page UMKM', 'Tour detail and small-business landing page templates' ),
+				kls_t( 'Katalog ikon dengan pencarian dan unduh SVG', 'Icon catalogue with search and SVG download' ),
+			),
+		),
+		'next' => array(
+			'title' => kls_t( 'Berikutnya', 'Next' ),
+			'items' => array(
+				kls_t( 'Template menu kafe atau warung', 'Café or food stall menu template' ),
+				kls_t( 'Template kontak dan jam buka', 'Contact and opening hours template' ),
+				kls_t( 'Template daftar paket tur', 'Tour package list template' ),
+			),
+		),
+		'later' => array(
+			'title' => kls_t( 'Direncanakan', 'Planned' ),
+			'items' => array(
+				kls_t( 'Bentuk pembatas section (Shape Divider) yang digambar sendiri', 'Hand-drawn section dividers (Shape Divider)' ),
+				kls_t( 'Alat gratis: pembuat link WhatsApp dan kode QR', 'Free tools: WhatsApp link and QR code makers' ),
+				kls_t( 'Tutorial Elementor berbahasa Indonesia', 'Elementor tutorials in Indonesian' ),
+			),
+		),
+	);
 }

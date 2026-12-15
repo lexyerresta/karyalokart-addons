@@ -340,6 +340,10 @@ foreach ( array( 'id', 'en' ) as $lang ) {
 				$example( 'whatsapp-cta', array( $demos['whatsapp-cta'][0], $demos['whatsapp-cta'][1] ) ),
 			) ),
 			$box( 'kls-section', array(
+				$sc( $head( $t( 'template', 'templates' ), $t( 'Template siap pakai', 'Ready-made templates' ), $t( 'Halaman utuh dari widget-widget di atas. Lihat demonya, unduh file template, lalu impor ke Elementor dan ganti isinya.', 'Whole pages made from the widgets above. See the demo, download the template file, then import it into Elementor and fill in your own content.' ) ) ),
+				$sc( '[kls_templates]' ),
+			) ),
+			$box( 'kls-section', array(
 				$sc( $head( $t( 'widget', 'widgets' ), $t( 'Semua widget', 'All widgets' ), sprintf( $t( '%1$d untuk travel, %2$d untuk usaha apa pun. Tiap widget punya halaman sendiri berisi widget aslinya.', '%1$d for travel, %2$d for any business. Each widget has its own page with the real widget on it.' ), kls_count( 'travel' ), kls_count( 'business' ) ) ) ),
 				$sc( '[kls_catalog]' ),
 			) ),
@@ -355,6 +359,14 @@ foreach ( array( 'id', 'en' ) as $lang ) {
 			$box( 'kls-section', array(
 				$sc( $head( $t( 'cara-pasang', 'install' ), $t( 'Cara pasang', 'How to install' ), $t( 'Empat langkah, sekitar dua menit.', 'Four steps, about two minutes.' ) ) ),
 				$sc( '[kls_install]' ),
+			) ),
+			$box( 'kls-section', array(
+				$sc( $head( 'faq', $t( 'Pertanyaan umum', 'Common questions' ) ) ),
+				$inner( 'kls-plain kls-faq', array( $w( 'kla-faq-accordion', array( 'exclusive' => 'yes', 'schema' => 'yes', 'items' => array_map( static fn( $q, $i ) => array( '_id' => 'pq' . $i, 'question' => $q[0], 'answer' => $q[1] ), kls_plugin_faq(), array_keys( kls_plugin_faq() ) ) ) ) ) ),
+			) ),
+			$box( 'kls-section', array(
+				$sc( $head( $t( 'rencana', 'roadmap' ), $t( 'Rencana berikutnya', 'What comes next' ), $t( 'Yang baru selesai, yang sedang disiapkan, dan yang direncanakan.', 'What was just finished, what is being prepared, and what is planned.' ) ) ),
+				$sc( '[kls_roadmap]' ),
 			) ),
 			$box( 'kls-section kls-section--last', array(
 				$sc( $head( 'changelog', 'Changelog' ) ),
@@ -381,6 +393,295 @@ foreach ( array( 'id', 'en' ) as $lang ) {
 		array( $box( 'kls-section kls-section--first kls-section--last', array( $sc( '[kls_icon_catalog]' ) ) ) ),
 		'en' === $lang ? $home : 0
 	);
+
+	// ------------------------------------------------------------ page templates
+	// Built from Elementor's free widgets and the Karyalokart widgets only, with colours set on the elements, so
+	// the exported file looks the same on any site. Each template is built twice: for the demo page here, and for
+	// the downloadable file, where the WhatsApp number is left empty for the user to fill in.
+	$ink   = '#18181b';
+	$muted = '#52525b';
+	$soft  = '#f4f4f5';
+	$line  = '#e4e4e7';
+	$px    = static fn( $v ) => array( 'unit' => 'px', 'size' => $v, 'sizes' => array() );
+	$sides = static fn( $top, $right, $bottom, $left ) => array( 'unit' => 'px', 'top' => (string) $top, 'right' => (string) $right, 'bottom' => (string) $bottom, 'left' => (string) $left, 'isLinked' => false );
+	$gap   = static fn( $v ) => array( 'unit' => 'px', 'size' => $v, 'column' => (string) $v, 'row' => (string) $v, 'isLinked' => true );
+	$pct   = static fn( $v ) => array( 'unit' => '%', 'size' => $v, 'sizes' => array() );
+	$el    = function ( $children, $settings = array() ) use ( $id ) {
+		return array( 'id' => $id(), 'elType' => 'container', 'settings' => array_merge( array( 'flex_direction' => 'column' ), $settings ), 'elements' => $children, 'isInner' => false );
+	};
+	$band  = function ( $children, $settings = array() ) use ( $el, $px, $sides, $gap ) {
+		return $el( $children, array_merge( array(
+			'content_width'  => 'boxed',
+			'boxed_width'    => $px( 1140 ),
+			'flex_gap'       => $gap( 32 ),
+			'padding'        => $sides( 80, 20, 80, 20 ),
+			'padding_mobile' => $sides( 56, 16, 56, 16 ),
+		), $settings ) );
+	};
+	$row   = function ( $children, $settings = array() ) use ( $el, $gap, $sides ) {
+		return $el( $children, array_merge( array( 'content_width' => 'full', 'flex_direction' => 'row', 'flex_direction_mobile' => 'column', 'flex_wrap' => 'nowrap', 'flex_gap' => $gap( 40 ), 'padding' => $sides( 0, 0, 0, 0 ) ), $settings ) );
+	};
+	$col   = function ( $children, $size, $settings = array() ) use ( $el, $gap, $sides, $pct ) {
+		return $el( $children, array_merge( array( 'content_width' => 'full', 'width' => $pct( $size ), 'width_tablet' => $pct( 100 ), 'width_mobile' => $pct( 100 ), 'flex_gap' => $gap( 16 ), 'padding' => $sides( 0, 0, 0, 0 ) ), $settings ) );
+	};
+	$hd    = function ( $title, $tag = 'h2', $size = 36, $mobile = 28, $color = '' ) use ( $w, $px, $ink ) {
+		return $w( 'heading', array( 'title' => $title, 'header_size' => $tag, 'title_color' => $color ? $color : $ink, 'typography_typography' => 'custom', 'typography_font_size' => $px( $size ), 'typography_font_size_mobile' => $px( $mobile ), 'typography_font_weight' => '700', 'typography_line_height' => array( 'unit' => 'em', 'size' => 1.2, 'sizes' => array() ) ) );
+	};
+	$tx    = function ( $html, $color = '', $size = 17 ) use ( $w, $px, $muted ) {
+		return $w( 'text-editor', array( 'editor' => $html, 'text_color' => $color ? $color : $muted, 'typography_typography' => 'custom', 'typography_font_size' => $px( $size ), 'typography_line_height' => array( 'unit' => 'em', 'size' => 1.6, 'sizes' => array() ) ) );
+	};
+	$bt    = function ( $label, $url, $look = 'dark' ) use ( $w, $px, $sides, $ink, $line ) {
+		$looks = array(
+			'dark'    => array( '#ffffff', $ink, $ink, '#ffffff', '#3f3f46' ),
+			'light'   => array( $ink, '#ffffff', $line, $ink, '#f4f4f5' ),
+			'onphoto' => array( '#ffffff', 'rgba(0,0,0,0)', '#ffffff', $ink, '#ffffff' ),
+		);
+		list( $fg, $bg, $border, $hover_fg, $hover_bg ) = $looks[ $look ];
+		return $w( 'button', array(
+			'text'                               => $label,
+			'link'                               => array( 'url' => $url, 'is_external' => '', 'nofollow' => '' ),
+			'button_text_color'                  => $fg,
+			'background_background'              => 'classic',
+			'background_color'                   => $bg,
+			'hover_color'                        => $hover_fg,
+			'button_background_hover_background' => 'classic',
+			'button_background_hover_color'      => $hover_bg,
+			'border_border'                      => 'solid',
+			'border_width'                       => $sides( 1, 1, 1, 1 ),
+			'border_color'                       => $border,
+			'border_radius'                      => $sides( 8, 8, 8, 8 ),
+			'text_padding'                       => $sides( 14, 22, 14, 22 ),
+			'typography_typography'              => 'custom',
+			'typography_font_size'               => $px( 16 ),
+			'typography_font_weight'             => '600',
+		) );
+	};
+	$buttons  = function ( $children ) use ( $el, $gap, $sides ) {
+		return $el( $children, array( 'content_width' => 'full', 'flex_direction' => 'row', 'flex_wrap' => 'wrap', 'flex_gap' => $gap( 12 ), 'padding' => $sides( 8, 0, 0, 0 ) ) );
+	};
+	$head2    = function ( $title, $lead = '' ) use ( $el, $hd, $tx, $gap, $sides, $pct ) {
+		return $el( array_values( array_filter( array( $hd( $title ), $lead ? $tx( '<p>' . $lead . '</p>' ) : null ) ) ), array( 'content_width' => 'full', 'flex_gap' => $gap( 8 ), 'padding' => $sides( 0, 0, 0, 0 ), 'width' => $pct( 70 ), 'width_tablet' => $pct( 100 ), 'width_mobile' => $pct( 100 ) ) );
+	};
+	$card_box = function ( $children ) use ( $el, $gap, $sides, $line ) {
+		return $el( $children, array( 'content_width' => 'full', 'flex_gap' => $gap( 16 ), 'padding' => $sides( 28, 28, 28, 28 ), 'padding_mobile' => $sides( 20, 20, 20, 20 ), 'background_background' => 'classic', 'background_color' => '#ffffff', 'border_border' => 'solid', 'border_width' => $sides( 1, 1, 1, 1 ), 'border_color' => $line, 'border_radius' => $sides( 16, 16, 16, 16 ) ) );
+	};
+	$closing  = function ( $title, $lead, $wa ) use ( $t, $band, $el, $hd, $tx, $w, $gap, $sides, $pct, $ink ) {
+		return $band(
+			array( $el( array( $hd( $title, 'h2', 36, 28, '#ffffff' ), $tx( '<p>' . $lead . '</p>', '#d4d4d8' ), $w( 'kla-whatsapp-cta', $wa ) ), array( 'content_width' => 'full', 'flex_gap' => $gap( 16 ), 'padding' => $sides( 0, 0, 0, 0 ), 'width' => $pct( 70 ), 'width_tablet' => $pct( 100 ), 'width_mobile' => $pct( 100 ) ) ) ),
+			array( 'background_background' => 'classic', 'background_color' => $ink, '_element_id' => $t( 'pesan', 'book' ) )
+		);
+	};
+	$wa_number = '62 899 9999 6698';
+	$fresh     = static fn( $widget ) => $widget['settings'];
+	$anchor    = static fn( $hash ) => array( 'url' => $hash, 'is_external' => '', 'nofollow' => '' );
+
+	$tpl_pages = array();
+
+	// Tour detail.
+	$tpl_pages['tour-detail'] = function ( $mode ) use ( $t, $w, $img, $tours, $days, $demos, $band, $row, $col, $hd, $tx, $bt, $buttons, $head2, $closing, $fresh, $anchor, $wa_number, $soft, $gap, $sides, $px ) {
+		$book  = '#' . $t( 'pesan', 'book' );
+		$dates = '#' . $t( 'tanggal', 'dates' );
+		$deps  = $fresh( $demos['departure-dates'][0] );
+		$deps['heading']    = '';
+		$deps['departures'] = array_values( array_filter( $deps['departures'], static fn( $d ) => 'p0' !== $d['_id'] ) );
+		foreach ( $deps['departures'] as &$dep ) {
+			if ( isset( $dep['link'] ) ) {
+				$dep['link'] = $anchor( $book );
+			}
+		}
+		unset( $dep );
+		$group               = $fresh( $demos['pricing-table'][0]['elements'][0] );
+		$private             = $fresh( $demos['pricing-table'][0]['elements'][1] );
+		$group['cta_link']   = $anchor( $book );
+		$group['cta_label']  = $t( 'Pesan tempat', 'Book a place' );
+		$group['plan_background']   = '#ffffff';
+		$private['plan_background'] = '#ffffff';
+		$private['cta_link'] = $anchor( $book );
+		$facts                      = $fresh( $demos['trip-facts'][0] );
+		$facts['heading']           = '';
+		$facts['columns']           = '2';
+		$facts['facts'][5]['value'] = $t( '6 tahun', '6 years' );
+		$reviews                   = $fresh( $demos['testimonials'][0] );
+		$reviews['columns_tablet'] = '1';
+		return array(
+			$band( array(
+				$tx( '<p>' . $t( '3 hari 2 malam · Ubud, Bali · Grup kecil sampai 8 orang', '3 days, 2 nights · Ubud, Bali · Small groups of up to 8' ) . '</p>', '#f4f4f5', 16 ),
+				$hd( $tours[0]['title'], 'h1', 56, 36, '#ffffff' ),
+				$tx( '<p>' . $tours[0]['description'] . '</p>', '#f4f4f5', 19 ),
+				$tx( '<p><strong>' . $t( 'Mulai Rp ', 'From Rp ' ) . $tours[0]['price'] . '</strong> ' . $t( 'per orang', 'per person' ) . '</p>', '#ffffff', 19 ),
+				$buttons( array( $bt( $t( 'Lihat tanggal', 'See dates' ), $dates, 'light' ), $bt( $t( 'Tanya lewat WhatsApp', 'Ask on WhatsApp' ), $book, 'onphoto' ) ) ),
+			), array(
+				'min_height'                        => $px( 620 ),
+				'min_height_mobile'                 => $px( 520 ),
+				'flex_justify_content'              => 'flex-end',
+				'flex_gap'                          => $gap( 12 ),
+				'background_background'             => 'classic',
+				'background_image'                  => $img( 'rice' ),
+				'background_position'               => 'center center',
+				'background_size'                   => 'cover',
+				'background_overlay_background'     => 'gradient',
+				'background_overlay_color'          => 'rgba(9,9,11,0.2)',
+				'background_overlay_color_b'        => 'rgba(9,9,11,0.82)',
+				'background_overlay_gradient_angle' => array( 'unit' => 'deg', 'size' => 180, 'sizes' => array() ),
+			) ),
+			$band( array( $row( array(
+				$col( array(
+					$hd( $t( 'Tentang tur ini', 'About this tour' ) ),
+					$tx( $t( '<p>Tiga hari pelan-pelan di sekitar Ubud: jalan pagi di sawah, mandi di pura air, dan sore di pasar seni. Jalannya tidak berat, jadi cocok untuk keluarga dan tamu yang baru pertama ke Bali.</p><p>Kami menjemput di bandara, mengurus hotel dan tiket masuk, lalu mengantar kembali ke bandara di hari ketiga.</p>', '<p>Three slow days around Ubud: a morning walk in the rice fields, a dip at a water temple and an afternoon at the art market. The walking is easy, so it suits families and first-time visitors to Bali.</p><p>We pick you up at the airport, sort out the hotel and entry tickets, and take you back to the airport on day three.</p>' ) ),
+				), 50 ),
+				$col( array( $w( 'kla-trip-facts', $facts ) ), 50 ),
+			), array( 'flex_direction_tablet' => 'column' ) ) ) ),
+			$band( array( $head2( $t( 'Galeri', 'Gallery' ) ), $w( 'kla-destination-gallery', $fresh( $demos['destination-gallery'][0] ) ) ), array( 'padding' => $sides( 0, 20, 80, 20 ), 'padding_mobile' => $sides( 0, 16, 56, 16 ) ) ),
+			$band( array( $row( array(
+				$col( array( $hd( 'Itinerary' ), $w( 'kla-tour-itinerary', array( 'presentation' => 'timeline', 'days' => $days ) ) ), 62 ),
+				$col( array( $hd( $t( 'Rute', 'Route' ), 'h2', 28, 24 ), $w( 'kla-route-stops', $fresh( $demos['route-stops'][1] ) ) ), 38 ),
+			), array( 'flex_direction_tablet' => 'column' ) ) ), array( 'background_background' => 'classic', 'background_color' => $soft ) ),
+			$band( array( $row( array(
+				$col( array( $hd( $t( 'Yang termasuk', 'What is included' ) ), $w( 'kla-inclusions', $fresh( $demos['inclusions'][0] ) ) ), 50 ),
+				$col( array( $hd( $t( 'Kapan sebaiknya berangkat', 'When to go' ) ), $w( 'kla-best-time', array_merge( $fresh( $demos['best-time'][0] ), array( 'heading' => '' ) ) ) ), 50 ),
+			), array( 'flex_direction_tablet' => 'column' ) ) ) ),
+			$band( array(
+				$head2( $t( 'Tanggal dan harga', 'Dates and prices' ), $t( 'Ikut grup di tanggal yang sudah ada, atau pesan tur privat di tanggal yang kamu mau.', 'Join a group on a set date, or book a private tour on the date you want.' ) ),
+				$w( 'kla-departure-dates', $deps ),
+				$row( array( $col( array( $w( 'kla-pricing-table', $group ) ), 50 ), $col( array( $w( 'kla-pricing-table', $private ) ), 50 ) ), array( 'flex_gap' => $gap( 24 ) ) ),
+			), array( 'background_background' => 'classic', 'background_color' => $soft, '_element_id' => $t( 'tanggal', 'dates' ) ) ),
+			$band( array( $row( array(
+				$col( array( $hd( $t( 'Yang perlu dibawa', 'What to pack' ) ), $w( 'kla-packing-checklist', array_merge( $fresh( $demos['packing-checklist'][0] ), array( 'heading' => '' ) ) ) ), 40 ),
+				$col( array( $hd( $t( 'Pertanyaan', 'Questions' ) ), $w( 'kla-faq-accordion', array( 'open_first' => 'yes', 'exclusive' => 'yes', 'schema' => 'yes', 'items' => array(
+					array( '_id' => 'tq1', 'question' => $t( 'Apakah harga sudah termasuk tiket pesawat?', 'Does the price include flights?' ), 'answer' => $t( '<p>Belum. Harga sudah termasuk hotel, sarapan, mobil, pemandu dan tiket masuk. Tiket pesawat, makan siang dan makan malam dibayar sendiri.</p>', '<p>No. The price covers the hotel, breakfast, car, guide and entry tickets. Flights, lunch and dinner are paid separately.</p>' ) ),
+					array( '_id' => 'tq2', 'question' => $t( 'Bisa dijemput di hotel, bukan di bandara?', 'Can you pick me up at my hotel instead of the airport?' ), 'answer' => $t( '<p>Bisa, untuk hotel di sekitar Ubud dan Denpasar. Tulis nama hotelnya saat memesan.</p>', '<p>Yes, for hotels around Ubud and Denpasar. Give us the hotel name when you book.</p>' ) ),
+					array( '_id' => 'tq3', 'question' => $t( 'Bagaimana kalau hujan?', 'What if it rains?' ), 'answer' => $t( '<p>Tur tetap jalan. Urutan tempat bisa ditukar supaya jalan di sawah dilakukan saat cuaca cerah.</p>', '<p>The tour goes ahead. We may swap the order of stops so the rice field walk happens in dry weather.</p>' ) ),
+					array( '_id' => 'tq4', 'question' => $t( 'Bagaimana cara bayar dan membatalkan?', 'How do I pay, and can I cancel?' ), 'answer' => $t( '<p>Bayar uang muka 30% untuk mengunci tanggal, sisanya di hari pertama. Pembatalan sampai 7 hari sebelum berangkat, uang muka kembali penuh.</p>', '<p>Pay a 30% deposit to hold the date and the rest on day one. Cancel up to 7 days before departure for a full refund of the deposit.</p>' ) ),
+				) ) ) ), 60 ),
+			), array( 'flex_direction_tablet' => 'column' ) ) ) ),
+			$band( array( $head2( $t( 'Kata tamu', 'What guests say' ), $t( 'Contoh ulasan. Ganti dengan ulasan asli dari tamumu, dengan izin mereka.', 'Sample reviews. Replace them with real reviews from your guests, with their permission.' ) ), $w( 'kla-testimonials', $reviews ) ), array( 'background_background' => 'classic', 'background_color' => $soft ) ),
+			$closing(
+				$t( 'Siap berangkat?', 'Ready to go?' ),
+				$t( 'Tanyakan tanggal yang masih kosong, jumlah orang, atau permintaan khusus. Kami membalas setiap hari antara pukul 08.00 dan 20.00.', 'Ask about open dates, group size or special requests. We reply every day between 08:00 and 20:00.' ),
+				'demo' === $mode
+					? array( 'phone' => $wa_number, 'message' => $t( 'Halo Karyalokart, saya lihat template Detail tur dan mau tanya.', 'Hi Karyalokart, I saw the Tour detail template and have a question.' ), 'label' => $t( 'Tanya Karyalokart soal template ini', 'Ask Karyalokart about this template' ) )
+					: array( 'phone' => '', 'message' => $t( 'Halo, saya mau tanya tur ', 'Hi, I would like to ask about the tour ' ) . $tours[0]['title'] . '.', 'label' => $t( 'Tanya lewat WhatsApp', 'Ask on WhatsApp' ) )
+			),
+		);
+	};
+
+	// Small-business landing page: a laundry with pickup and delivery.
+	$tpl_pages['small-business'] = function ( $mode ) use ( $t, $w, $kli, $price, $band, $row, $col, $hd, $tx, $bt, $buttons, $head2, $card_box, $closing, $anchor, $wa_number, $soft, $ink, $gap, $px ) {
+		$book = '#' . $t( 'pesan', 'book' );
+		$plan = function ( $key, $name, $desc, $amount, $period, $features, $extra = array() ) use ( $t, $price, $anchor, $book ) {
+			$items = array();
+			foreach ( $features as $i => $f ) {
+				$items[] = array( '_id' => $key . $i, 'text' => $f[0], 'included' => $f[1] ? 'yes' : '' );
+			}
+			return array_merge( array( 'plan_name' => $name, 'description' => $desc, 'price' => $price( $amount ), 'currency' => 'Rp', 'period' => $period, 'features' => $items, 'cta_label' => $t( 'Pesan jemput', 'Book a pickup' ), 'cta_link' => $anchor( $book ), 'plan_background' => '#ffffff' ), $extra );
+		};
+		return array(
+			$band( array( $row( array(
+				$col( array(
+					$tx( '<p>' . $t( 'Laundry kiloan · Jemput antar dalam radius 5 km', 'Laundry by the kilo · Pickup and delivery within 5 km' ) . '</p>', '', 16 ),
+					$hd( $t( 'Cucian bersih, wangi dan terlipat rapi dalam 2 hari', 'Clean, fresh and neatly folded laundry in 2 days' ), 'h1', 52, 34 ),
+					$tx( '<p>' . $t( 'Kami jemput cucianmu, menimbangnya di depanmu, lalu mengantarnya kembali dalam keadaan terlipat. Bayar setelah cucian sampai.', 'We collect your laundry, weigh it in front of you and bring it back folded. You pay when it arrives.' ) . '</p>', '', 19 ),
+					$buttons( array( $bt( $t( 'Pesan jemput', 'Book a pickup' ), $book, 'dark' ), $bt( $t( 'Lihat harga', 'See prices' ), '#' . $t( 'harga', 'prices' ), 'light' ) ) ),
+					$w( 'icon-list', array( 'icon_color' => $ink, 'text_color' => $ink, 'icon_size' => $px( 20 ), 'space_between' => $px( 10 ), 'icon_list' => array(
+						array( '_id' => 'h1', 'text' => $t( 'Jemput antar gratis mulai 5 kg', 'Free pickup and delivery from 5 kg' ), 'selected_icon' => $kli( 'home-delivery' ) ),
+						array( '_id' => 'h2', 'text' => $t( 'Satu mesin untuk satu pelanggan', 'One machine per customer' ), 'selected_icon' => $kli( 'washing-machine' ) ),
+						array( '_id' => 'h3', 'text' => $t( 'Bayar tunai, transfer atau QRIS', 'Pay in cash, by transfer or by QR code' ), 'selected_icon' => $kli( 'qr-payment' ) ),
+					) ) ),
+				), 58 ),
+				$col( array( $card_box( array(
+					$hd( $t( 'Jam buka', 'Opening hours' ), 'h2', 22, 20 ),
+					$w( 'kla-opening-hours', array( 'day_1_open' => '07:00', 'day_1_close' => '20:00', 'day_2_open' => '07:00', 'day_2_close' => '20:00', 'day_3_open' => '07:00', 'day_3_close' => '20:00', 'day_4_open' => '07:00', 'day_4_close' => '20:00', 'day_5_open' => '07:00', 'day_5_close' => '20:00', 'day_6_open' => '07:00', 'day_6_close' => '20:00', 'day_0_open' => '08:00', 'day_0_close' => '14:00', 'open_text' => $t( 'Buka sekarang', 'Open now' ), 'closed_now_text' => $t( 'Sedang tutup', 'Closed now' ), 'closed_text' => $t( 'Tutup', 'Closed' ), 'note' => $t( 'Pesanan masuk sebelum pukul 12.00 dijemput hari itu juga.', 'Orders before 12:00 are picked up the same day.' ) ) ),
+				) ) ), 42 ),
+			), array( 'flex_align_items' => 'center', 'flex_direction_tablet' => 'column', 'flex_gap' => $gap( 48 ) ) ) ), array( 'background_background' => 'classic', 'background_color' => $soft ) ),
+			$band( array(
+				$head2( $t( 'Layanan', 'Services' ), $t( 'Semua dicuci terpisah per pelanggan dengan deterjen yang lembut di kain.', 'Everything is washed per customer with a detergent that is gentle on fabric.' ) ),
+				$w( 'kla-feature-grid', array( 'icon_bg' => $soft, 'icon_color' => $ink, 'items' => array(
+					array( '_id' => 'v1', 'icon' => $kli( 'washing-machine' ), 'title' => $t( 'Cuci kering lipat', 'Wash, dry and fold' ), 'text' => $t( 'Pakaian harian dicuci, dikeringkan dan dilipat per jenis.', 'Everyday clothes washed, dried and folded by type.' ) ),
+					array( '_id' => 'v2', 'icon' => $kli( 'iron' ), 'title' => $t( 'Cuci setrika', 'Wash and iron' ), 'text' => $t( 'Kemeja dan celana kerja disetrika, bisa digantung atau dilipat.', 'Work shirts and trousers ironed, on hangers or folded.' ) ),
+					array( '_id' => 'v3', 'icon' => $kli( 'dry-cleaning' ), 'title' => $t( 'Dry clean', 'Dry cleaning' ), 'text' => $t( 'Untuk jas, kebaya dan bahan yang tidak boleh dicuci air.', 'For suits, kebaya and fabrics that must not be washed in water.' ) ),
+					array( '_id' => 'v4', 'icon' => $kli( 'blanket' ), 'title' => $t( 'Bed cover dan selimut', 'Bed covers and blankets' ), 'text' => $t( 'Dicuci satuan di mesin besar, dikeringkan sampai benar-benar kering.', 'Washed one by one in a large machine and dried all the way through.' ) ),
+					array( '_id' => 'v5', 'icon' => $kli( 'running-shoe' ), 'title' => $t( 'Cuci sepatu', 'Shoe cleaning' ), 'text' => $t( 'Sepatu kain dan kulit dibersihkan tangan, selesai dalam 3 hari.', 'Canvas and leather shoes cleaned by hand, ready in 3 days.' ) ),
+					array( '_id' => 'v6', 'icon' => $kli( 'curtain' ), 'title' => $t( 'Gorden dan karpet', 'Curtains and rugs' ), 'text' => $t( 'Kami bantu lepas dan pasang lagi gorden di area jemput.', 'We take curtains down and hang them back up within the pickup area.' ) ),
+				) ) ),
+			) ),
+			$band( array(
+				$head2( $t( 'Daftar harga', 'Prices' ), $t( 'Harga kiloan dihitung dari berat saat dijemput, minimal 3 kg.', 'Prices by the kilo are based on the weight at pickup, 3 kg minimum.' ) ),
+				$row( array(
+					$col( array( $w( 'kla-pricing-table', $plan( 'pa', $t( 'Reguler', 'Regular' ), $t( 'Selesai dalam 2 hari.', 'Ready in 2 days.' ), '7.000', 'per kg', array( array( $t( 'Cuci, kering dan lipat', 'Wash, dry and fold' ), true ), array( $t( 'Pewangi pilihan', 'Choice of fragrance' ), true ), array( $t( 'Setrika', 'Ironing' ), false ) ) ) ) ), 33 ),
+					$col( array( $w( 'kla-pricing-table', $plan( 'pb', $t( 'Kilat', 'Express' ), $t( 'Dijemput pagi, diantar besok pagi.', 'Picked up in the morning, back the next morning.' ), '12.000', 'per kg', array( array( $t( 'Cuci, kering dan lipat', 'Wash, dry and fold' ), true ), array( $t( 'Pewangi pilihan', 'Choice of fragrance' ), true ), array( $t( 'Setrika', 'Ironing' ), true ) ), array( 'highlight' => 'yes', 'highlight_label' => $t( 'Selesai besok', 'Ready tomorrow' ) ) ) ) ), 34 ),
+					$col( array( $w( 'kla-pricing-table', $plan( 'pc', $t( 'Satuan', 'Per item' ), $t( 'Bed cover, selimut, jas dan sepatu.', 'Bed covers, blankets, suits and shoes.' ), '25.000', $t( 'per bed cover', 'per bed cover' ), array( array( $t( 'Selimut mulai Rp 20.000', 'Blankets from Rp 20,000' ), true ), array( $t( 'Jas mulai Rp 35.000', 'Suits from Rp 35,000' ), true ), array( $t( 'Sepatu mulai Rp 30.000', 'Shoes from Rp 30,000' ), true ) ) ) ) ), 33 ),
+				), array( 'flex_direction_tablet' => 'column', 'flex_gap' => $gap( 24 ) ) ),
+			), array( 'background_background' => 'classic', 'background_color' => $soft, '_element_id' => $t( 'harga', 'prices' ) ) ),
+			$band( array(
+				$head2( $t( 'Cara pesan', 'How to order' ) ),
+				$w( 'kla-process-steps', array( 'marker_bg' => $soft, 'marker_color' => $ink, 'items' => array(
+					array( '_id' => 'c1', 'title' => $t( 'Kirim chat', 'Send a message' ), 'text' => $t( 'Tulis alamat dan perkiraan berat cucian di WhatsApp.', 'Send your address and a rough weight on WhatsApp.' ), 'icon' => $kli( 'message' ) ),
+					array( '_id' => 'c2', 'title' => $t( 'Kami jemput', 'We pick up' ), 'text' => $t( 'Kurir datang di jam yang kamu pilih dan menimbang cucian.', 'A courier comes at the time you choose and weighs the laundry.' ), 'icon' => $kli( 'scooter' ) ),
+					array( '_id' => 'c3', 'title' => $t( 'Dicuci', 'We wash' ), 'text' => $t( 'Dicuci di mesin terpisah, dikeringkan dan dilipat.', 'Washed in its own machine, dried and folded.' ), 'icon' => $kli( 'washing-machine' ) ),
+					array( '_id' => 'c4', 'title' => $t( 'Diantar kembali', 'We deliver' ), 'text' => $t( 'Cucian sampai dalam kantong tertutup. Bayar di tempat.', 'Your laundry arrives in a sealed bag. Pay on delivery.' ), 'icon' => $kli( 'home-delivery' ) ),
+				) ) ),
+			) ),
+			$band( array(
+				$head2( $t( 'Kata pelanggan', 'What customers say' ), $t( 'Contoh ulasan. Ganti dengan ulasan asli dari pelangganmu, dengan izin mereka.', 'Sample reviews. Replace them with real reviews from your customers, with their permission.' ) ),
+				$w( 'kla-testimonials', array( 'columns' => '3', 'columns_tablet' => '1', 'items' => array(
+					array( '_id' => 'u1', 'quote' => $t( 'Dijemput jam 7 pagi sebelum saya berangkat kerja, besoknya sudah sampai lagi.', 'Picked up at 7 before I left for work and back the next day.' ), 'name' => 'Dewi', 'detail' => $t( 'Contoh ulasan, paket Kilat', 'Sample review, Express' ), 'rating' => '5' ),
+					array( '_id' => 'u2', 'quote' => $t( 'Kemeja kerja disetrika rapi dan digantung, tinggal pakai.', 'Work shirts come back ironed and on hangers, ready to wear.' ), 'name' => 'Andi', 'detail' => $t( 'Contoh ulasan, cuci setrika', 'Sample review, wash and iron' ), 'rating' => '5' ),
+					array( '_id' => 'u3', 'quote' => $t( 'Beratnya ditimbang di depan pintu, jadi jelas berapa yang dibayar.', 'They weigh it at the door, so the bill is clear.' ), 'name' => 'Sinta', 'detail' => $t( 'Contoh ulasan tanpa rating', 'Sample review without a rating' ) ),
+				) ) ),
+			), array( 'background_background' => 'classic', 'background_color' => $soft ) ),
+			$band( array( $row( array(
+				$col( array( $hd( $t( 'Pertanyaan', 'Questions' ) ), $tx( '<p>' . $t( 'Belum ketemu jawabannya? Kirim pertanyaanmu lewat WhatsApp.', 'No answer here? Send your question on WhatsApp.' ) . '</p>' ) ), 35 ),
+				$col( array( $w( 'kla-faq-accordion', array( 'open_first' => 'yes', 'exclusive' => 'yes', 'schema' => 'yes', 'items' => array(
+					array( '_id' => 'lq1', 'question' => $t( 'Berapa minimal berat cucian?', 'Is there a minimum weight?' ), 'answer' => $t( '<p>Minimal 3 kg untuk kiloan. Jemput antar gratis mulai 5 kg; di bawah itu ongkosnya Rp 5.000.</p>', '<p>3 kg for laundry by the kilo. Pickup and delivery are free from 5 kg; below that they cost Rp 5,000.</p>' ) ),
+					array( '_id' => 'lq2', 'question' => $t( 'Bagaimana dengan noda yang membandel?', 'What about stubborn stains?' ), 'answer' => $t( '<p>Tandai bagian yang bernoda saat dijemput. Kami coba bersihkan tanpa biaya tambahan, tapi tidak semua noda bisa hilang.</p>', '<p>Point out the stains at pickup. We try to remove them at no extra cost, but not every stain comes out.</p>' ) ),
+					array( '_id' => 'lq3', 'question' => $t( 'Kalau ada pakaian yang hilang atau rusak?', 'What if something is lost or damaged?' ), 'answer' => $t( '<p>Setiap cucian dicatat per potong saat dijemput. Kalau ada yang hilang atau rusak karena kami, kami ganti sesuai harga wajar barangnya.</p>', '<p>Every pickup is listed item by item. If something is lost or damaged by us, we pay a fair price for it.</p>' ) ),
+					array( '_id' => 'lq4', 'question' => $t( 'Bisa langganan?', 'Can I subscribe?' ), 'answer' => $t( '<p>Bisa. Jemput rutin seminggu sekali di hari dan jam yang sama, harganya ikut paket Reguler.</p>', '<p>Yes. A weekly pickup on the same day and time, at the Regular price.</p>' ) ),
+				) ) ) ), 65 ),
+			), array( 'flex_direction_tablet' => 'column' ) ) ) ),
+			$closing(
+				$t( 'Mau dijemput hari ini?', 'Want a pickup today?' ),
+				$t( 'Kirim alamat dan perkiraan berat cucianmu. Pesanan sebelum pukul 12.00 dijemput hari itu juga.', 'Send your address and a rough weight. Orders before 12:00 are picked up the same day.' ),
+				'demo' === $mode
+					? array( 'phone' => $wa_number, 'message' => $t( 'Halo Karyalokart, saya lihat template Landing page UMKM dan mau tanya.', 'Hi Karyalokart, I saw the Small-business landing page template and have a question.' ), 'label' => $t( 'Tanya Karyalokart soal template ini', 'Ask Karyalokart about this template' ) )
+					: array( 'phone' => '', 'message' => $t( 'Halo, saya mau pesan jemput cucian.', 'Hi, I would like to book a laundry pickup.' ), 'label' => $t( 'Pesan lewat WhatsApp', 'Book on WhatsApp' ) )
+			),
+		);
+	};
+
+	$tpl_index = $save(
+		$t( 'template', 'templates' ),
+		'Template',
+		$t( 'Template halaman Elementor gratis untuk situs travel dan usaha kecil: detail tur dan landing page UMKM. Lihat demonya, lalu unduh dan impor ke Elementor.', 'Free Elementor page templates for travel and small-business sites: a tour detail page and a small-business landing page. See the demo, then download and import it into Elementor.' ),
+		array( $box( 'kls-section kls-section--first kls-section--last', array(
+			$text( '<div class="kls-index-head"><h1>' . $t( 'Template siap pakai', 'Ready-made templates' ) . '</h1><p class="kls-lead">' . $t( 'Halaman utuh yang tinggal diimpor ke Elementor lalu diganti isinya. Dibuat dari widget Elementor gratis dan widget Karyalokart, jadi tidak perlu Elementor Pro.', 'Whole pages you import into Elementor and fill with your own content. Built from free Elementor widgets and the Karyalokart widgets, so Elementor Pro is not needed.' ) . '</p></div>' ),
+			$sc( '[kls_templates steps="yes" level="2"]' ),
+		) ) ),
+		'en' === $lang ? $home : 0
+	);
+	$tpl_dir = ABSPATH . 'unduh/templates/';
+	wp_mkdir_p( $tpl_dir );
+	foreach ( kls_templates() as $slug => $tpl ) {
+		$save(
+			$slug,
+			sprintf( $t( 'Template %s', '%s template' ), $tpl['name'] ),
+			$tpl['summary'],
+			array_merge(
+				array( $box( 'kls-section kls-section--first kls-tpl-top', array( $sc( '[kls_template_head slug="' . $slug . '"]' ) ) ) ),
+				$tpl_pages[ $slug ]( 'demo' )
+			),
+			$tpl_index
+		);
+		$export = array(
+			'version'       => '0.4',
+			'title'         => 'Karyalokart: ' . $tpl['name'],
+			'type'          => 'page',
+			'page_settings' => array(),
+			'content'       => $tpl_pages[ $slug ]( 'export' ),
+		);
+		if ( false === file_put_contents( $tpl_dir . kls_template_file( $slug, $lang ), wp_json_encode( $export, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) ) ) {
+			WP_CLI::warning( 'Could not write ' . $tpl_dir . kls_template_file( $slug, $lang ) );
+		}
+	}
 
 	// ------------------------------------------------------------ widget index and demo pages
 	$index = $save(

@@ -11,6 +11,7 @@ $kls_release    = kls_release();
 $kls_on_widgets = is_page( array( 'widget', 'widgets' ) ) || '' !== kls_current_widget();
 $kls_links      = array(
 	array( kls_t( 'Widget', 'Widgets' ), kls_url( '/widget/' ), $kls_on_widgets ),
+	array( 'Template', kls_url( '/template/' ), is_page( array( 'template', 'templates' ) ) || in_array( get_post_field( 'post_name', wp_get_post_parent_id( get_the_ID() ) ), array( 'template', 'templates' ), true ) ),
 	array( kls_t( 'Ikon', 'Icons' ), kls_url( '/ikon/' ), is_page( array( 'ikon', 'icons' ) ) ),
 	array( kls_t( 'Cara pasang', 'Install' ), kls_url( '/panduan-pasang/' ), is_page( array( 'panduan-pasang', 'install-guide' ) ) ),
 	array( 'Changelog', kls_url( '/' ) . '#changelog', false ),

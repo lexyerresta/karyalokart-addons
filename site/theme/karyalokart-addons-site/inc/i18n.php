@@ -51,7 +51,7 @@ function kls_t( string $id, string $en ): string {
 function kls_url( string $path = '/', string $lang = '' ): string {
 	$lang = $lang ? $lang : kls_lang();
 	if ( 'en' === $lang ) {
-		$path = '/en' . preg_replace( array( '#^/widget/#', '#^/panduan-pasang/#', '#^/ikon/#' ), array( '/widgets/', '/install-guide/', '/icons/' ), $path );
+		$path = '/en' . preg_replace( array( '#^/widget/#', '#^/panduan-pasang/#', '#^/ikon/#', '#^/template/#' ), array( '/widgets/', '/install-guide/', '/icons/', '/templates/' ), $path );
 	}
 	return home_url( $path );
 }
@@ -63,7 +63,7 @@ function kls_alt_url(): string {
 	$path = kls_request_path();
 	if ( 'en' === kls_lang() ) {
 		$path = preg_replace( '#^/en(/|$)#', '/', $path );
-		$path = preg_replace( array( '#^/widgets/#', '#^/install-guide/#', '#^/icons/#' ), array( '/widget/', '/panduan-pasang/', '/ikon/' ), $path );
+		$path = preg_replace( array( '#^/widgets/#', '#^/install-guide/#', '#^/icons/#', '#^/templates/#' ), array( '/widget/', '/panduan-pasang/', '/ikon/', '/template/' ), $path );
 		return kls_url( $path, 'id' );
 	}
 	return kls_url( $path, 'en' );
@@ -105,5 +105,21 @@ add_action(
 		printf( '<link rel="alternate" hreflang="%1$s" href="%2$s">' . "\n", esc_attr( $other ), esc_url( kls_alt_url() ) );
 		printf( '<link rel="alternate" hreflang="x-default" href="%s">' . "\n", esc_url( 'id' === $here ? $self : kls_alt_url() ) );
 	},
+	2
+);
+
+/**
+ * The plugin ships without an Indonesian translation, so the one plugin string that shows up on the Indonesian
+ * demo pages (the date range in Departure Dates) is translated here.
+ */
+add_filter(
+	'gettext_karyalokart-addons',
+	static function ( $translation, $text ) {
+		if ( '%1$s to %2$s' === $text && 'id' === kls_lang() ) {
+			return '%1$s sampai %2$s';
+		}
+		return $translation;
+	},
+	10,
 	2
 );

@@ -33,6 +33,11 @@ Text Domain: karyalokart-addons-site
  *   add up to the total and a thousand icons still fit a few screens.
  *   The catalogue page lists every icon with its name, because people pick by name in Elementor's search box;
  *   search and category chips sit in a sticky bar, and a dialog offers copy name, copy SVG and download.
+ * - Templates: cards with a screenshot, because people choose a page by how it looks; the demo page puts the site's
+ *   own head above a rule and the template below it, so nobody mistakes the sample laundry for a real business.
+ * - Template content itself uses only Elementor and Karyalokart settings (no classes from this theme), so the
+ *   downloaded file looks the same on any site.
+ * - Roadmap: three plain columns with no dates or progress bars; the plans are real but their timing is not.
  */
 
 @font-face { font-family: "Geist"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("fonts/geist.woff2") format("woff2"); }
@@ -622,3 +627,48 @@ a.kls-chip:hover { color: var(--fg); }
 	.kls-icon-dialog__preview { border-bottom: 0; border-right: 1px solid var(--border); padding: 1.5rem 1rem; }
 	.kls-icon-dialog__body { padding: 1.75rem 1.75rem 1.5rem; }
 }
+
+/* Templates */
+.kls-templates { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: 1.25rem; }
+.kls-template { display: grid; grid-template-rows: auto 1fr; border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); overflow: hidden; }
+.kls-template__shot { display: block; aspect-ratio: 4 / 3; background: var(--muted); border-bottom: 1px solid var(--border); overflow: hidden; }
+.kls-template__shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.kls-template__body { display: flex; flex-direction: column; gap: 0.6rem; padding: 1.25rem 1.35rem 1.4rem; }
+.kls-template__body p { margin: 0; color: var(--muted-fg); }
+.kls-template__name { margin: 0; font-size: 1.25rem; }
+.kls-template__name a { color: var(--fg); text-decoration: none; }
+.kls-template__name a:hover { text-decoration: underline; }
+.kls-template__sample { font-size: 0.875rem; }
+.kls-template .kls-actions { justify-content: flex-start; margin: auto 0 0; padding-top: 0.6rem; }
+.kls-tags { list-style: none; margin: 0.25rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.kls-tags a { display: inline-flex; align-items: center; min-height: 32px; padding: 0 0.65rem; border: 1px solid var(--border); border-radius: 999px; color: var(--fg); font-size: 0.8125rem; text-decoration: none; background: var(--bg); }
+.kls-tags a:hover { background: var(--muted); }
+@media (pointer: coarse) { .kls-tags a { min-height: 44px; } }
+
+.kls-tpl-head { padding-bottom: 2rem; border-bottom: 1px solid var(--border); }
+.kls-tpl-head__row { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem 2rem; }
+.kls-tpl-head__row > div:first-child { max-width: 44rem; }
+.kls-tpl-head h1 { font-size: clamp(2rem, 1.5rem + 2vw, 2.75rem); letter-spacing: -0.035em; }
+.kls-tpl-head .kls-actions { margin: 0 0 0.5rem; justify-content: flex-start; }
+.kls-tpl-head__note { margin: 1.25rem 0 0.75rem; padding: 0.75rem 1rem; border-radius: var(--radius-sm); background: var(--brand-soft); color: var(--fg); font-size: 0.9375rem; }
+.e-con.kls-tpl-top { --padding-bottom: 0; }
+
+.kls-import { margin-top: 3.5rem; max-width: 48rem; scroll-margin-top: 6rem; }
+.kls-import__steps { margin: 1rem 0 0; padding-left: 1.4rem; display: grid; gap: 0.75rem; }
+.kls-import__steps li { padding-left: 0.35rem; }
+.kls-import__steps li::marker { font-weight: 650; }
+.kls-import__note { margin-top: 1.25rem; color: var(--muted-fg); font-size: 0.9375rem; }
+
+/* Plugin FAQ and roadmap on the home page */
+.kls-faq { max-width: 48rem; }
+.kls-roadmap { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1rem; }
+.kls-roadmap__col { padding: 1.25rem 1.35rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); }
+.kls-roadmap__col h3 { margin-bottom: 0.75rem; }
+.kls-roadmap__col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+.kls-roadmap__col li { position: relative; padding-left: 1.25rem; color: var(--muted-fg); }
+.kls-roadmap__col li::before { content: ""; position: absolute; left: 0; top: 0.6em; width: 0.5rem; height: 0.5rem; border-radius: 50%; border: 2px solid var(--muted-fg); }
+.kls-roadmap__col--done li::before { background: var(--fg); border-color: var(--fg); }
+.kls-roadmap__col--next li::before { border-color: var(--fg); }
+.kls-roadmap__ask { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; margin-top: 1.25rem; padding: 1.25rem 1.35rem; border-radius: var(--radius); background: var(--muted); }
+.kls-roadmap__ask p { margin: 0; max-width: 40rem; color: var(--fg); }
+.kls-roadmap__ask .kls-actions { margin: 0; }

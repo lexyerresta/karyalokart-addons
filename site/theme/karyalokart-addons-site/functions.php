@@ -376,6 +376,155 @@ add_shortcode(
 );
 
 /**
+ * Preview image of a page template, from the theme's assets/templates folder. Empty when there is none yet.
+ */
+function kls_template_image( string $slug ): string {
+	$file = '/assets/templates/' . $slug . '.jpg';
+	return is_readable( get_stylesheet_directory() . $file ) ? get_stylesheet_directory_uri() . $file . '?v=' . filemtime( get_stylesheet_directory() . $file ) : '';
+}
+
+/**
+ * Download URL of a page template's Elementor file in the current language.
+ */
+function kls_template_download( string $slug ): string {
+	return home_url( '/unduh/templates/' . kls_template_file( $slug ) );
+}
+
+/**
+ * The widgets a template uses, as links to their demo pages.
+ */
+function kls_template_widgets( array $slugs ): string {
+	$all   = kls_widgets();
+	$links = array();
+	foreach ( $slugs as $slug ) {
+		if ( isset( $all[ $slug ] ) ) {
+			$links[] = '<li><a href="' . esc_url( kls_widget_url( $slug ) ) . '">' . esc_html( $all[ $slug ]['name'] ) . '</a></li>';
+		}
+	}
+	return $links ? '<ul class="kls-tags" role="list">' . implode( '', $links ) . '</ul>' : '';
+}
+
+/**
+ * [kls_templates steps="yes"] Template cards: preview, summary, widgets used, demo and download links.
+ * With steps="yes" the import steps follow the cards.
+ */
+add_shortcode(
+	'kls_templates',
+	static fn( $atts ) => kls_buffer(
+		static function () use ( $atts ) {
+			$atts = shortcode_atts( array( 'steps' => 'no', 'level' => '3' ), $atts );
+			$tag  = '2' === $atts['level'] ? 'h2' : 'h3';
+			?>
+			<ul class="kls-templates" role="list">
+				<?php foreach ( kls_templates() as $slug => $tpl ) : ?>
+					<?php $image = kls_template_image( $slug ); ?>
+					<li class="kls-template">
+						<a class="kls-template__shot" href="<?php echo esc_url( kls_url( '/template/' . $slug . '/' ) ); ?>" tabindex="-1" aria-hidden="true">
+							<?php if ( $image ) : ?>
+								<img src="<?php echo esc_url( $image ); ?>" alt="" width="960" height="720" loading="lazy" decoding="async">
+							<?php endif; ?>
+						</a>
+						<div class="kls-template__body">
+							<<?php echo esc_attr( $tag ); ?> class="kls-template__name"><a href="<?php echo esc_url( kls_url( '/template/' . $slug . '/' ) ); ?>"><?php echo esc_html( $tpl['name'] ); ?></a></<?php echo esc_attr( $tag ); ?>>
+							<p><?php echo esc_html( $tpl['summary'] ); ?></p>
+							<p class="kls-template__sample"><?php echo esc_html( $tpl['sample'] ); ?></p>
+							<?php echo kls_template_widgets( $tpl['widgets'] ); // phpcs:ignore WordPress.Security.EscapeOutput -- built from escaped parts. ?>
+							<div class="kls-actions">
+								<a class="kls-button kls-button--brand" href="<?php echo esc_url( kls_url( '/template/' . $slug . '/' ) ); ?>"><?php echo esc_html( kls_t( 'Lihat demo', 'See the demo' ) ); ?><span class="kls-sr"> <?php echo esc_html( $tpl['name'] ); ?></span></a>
+								<a class="kls-button kls-button--outline" href="<?php echo esc_url( kls_template_download( $slug ) ); ?>" download><?php echo esc_html( kls_t( 'Unduh template', 'Download template' ) ); ?><span class="kls-sr"> <?php echo esc_html( $tpl['name'] ); ?></span></a>
+							</div>
+						</div>
+					</li>
+				<?php endforeach; ?>
+			</ul>
+			<?php if ( 'yes' === $atts['steps'] ) : ?>
+				<section class="kls-import" id="<?php echo esc_attr( kls_t( 'cara-impor', 'how-to-import' ) ); ?>" aria-labelledby="kls-import-title">
+					<h2 id="kls-import-title"><?php echo esc_html( kls_t( 'Cara memakai template', 'How to use a template' ) ); ?></h2>
+					<ol class="kls-import__steps">
+						<li><?php echo wp_kses_post( sprintf( kls_t( 'Pasang dan aktifkan plugin Karyalokart Addons (<a href="%s">cara pasang</a>). Template ini butuh widget-widgetnya.', 'Install and activate the Karyalokart Addons plugin (<a href="%s">how to install</a>). The template needs its widgets.' ), esc_url( kls_url( '/panduan-pasang/' ) ) ) ); ?></li>
+						<li><?php echo esc_html( kls_t( 'Unduh file template di atas. Isinya satu file .json, tidak perlu diekstrak.', 'Download the template file above. It is a single .json file, nothing to unzip.' ) ); ?></li>
+						<li><?php echo esc_html( kls_t( 'Di dashboard WordPress buka Templates > Saved Templates, klik Import Templates, pilih file .json tadi, lalu klik Import Now.', 'In the WordPress dashboard go to Templates > Saved Templates, click Import Templates, choose the .json file and click Import Now.' ) ); ?></li>
+						<li><?php echo esc_html( kls_t( 'Buat halaman baru, setel Template halaman ke Elementor Full Width, lalu klik Edit with Elementor.', 'Create a new page, set its page Template to Elementor Full Width, then click Edit with Elementor.' ) ); ?></li>
+						<li><?php echo esc_html( kls_t( 'Klik ikon folder (Add Template), buka tab My Templates, lalu klik Insert di template tadi.', 'Click the folder icon (Add Template), open the My Templates tab and click Insert on the template.' ) ); ?></li>
+						<li><?php echo esc_html( kls_t( 'Ganti semua isi contoh: nama, harga, tanggal, foto, ulasan dan nomor WhatsApp. Tombol WhatsApp baru muncul setelah nomornya diisi.', 'Replace all sample content: names, prices, dates, photos, reviews and the WhatsApp number. The WhatsApp button only shows once the number is filled in.' ) ); ?></li>
+					</ol>
+					<p class="kls-import__note"><?php echo esc_html( kls_t( 'Foto di template ikut terunduh ke Media Library saat impor. Foto itu dari Unsplash dan boleh dipakai, tapi sebaiknya diganti dengan foto usahamu sendiri.', 'The template photos are copied into your Media Library on import. They come from Unsplash and may be used, but your own photos will serve you better.' ) ); ?></p>
+				</section>
+			<?php endif; ?>
+			<?php
+		}
+	)
+);
+
+/**
+ * [kls_template_head slug=""] Top of a template demo page: what it is, that the content is a sample,
+ * the download and the widgets it uses.
+ */
+add_shortcode(
+	'kls_template_head',
+	static fn( $atts ) => kls_buffer(
+		static function () use ( $atts ) {
+			$slug = sanitize_key( $atts['slug'] ?? '' );
+			$all  = kls_templates();
+			if ( ! isset( $all[ $slug ] ) ) {
+				return;
+			}
+			$tpl = $all[ $slug ];
+			?>
+			<div class="kls-tpl-head">
+				<nav class="kls-crumbs" aria-label="<?php echo esc_attr( kls_t( 'Lokasi', 'Breadcrumb' ) ); ?>"><a href="<?php echo esc_url( kls_url( '/template/' ) ); ?>">Template</a> <span aria-hidden="true">/</span> <span aria-current="page"><?php echo esc_html( $tpl['name'] ); ?></span></nav>
+				<div class="kls-tpl-head__row">
+					<div>
+						<h1><?php echo esc_html( sprintf( kls_t( 'Template %s', '%s template' ), $tpl['name'] ) ); ?></h1>
+						<p class="kls-lead"><?php echo esc_html( $tpl['summary'] ); ?></p>
+					</div>
+					<div class="kls-actions">
+						<a class="kls-button kls-button--brand" href="<?php echo esc_url( kls_template_download( $slug ) ); ?>" download><?php echo esc_html( kls_t( 'Unduh template', 'Download template' ) ); ?></a>
+						<a class="kls-button kls-button--outline" href="<?php echo esc_url( kls_url( '/template/' ) . '#' . kls_t( 'cara-impor', 'how-to-import' ) ); ?>"><?php echo esc_html( kls_t( 'Cara memakai', 'How to use it' ) ); ?></a>
+					</div>
+				</div>
+				<p class="kls-tpl-head__note"><?php echo esc_html( $tpl['sample'] . ' ' . kls_t( 'Nama, harga, jadwal dan ulasan di bawah ini bukan data asli. Semua yang di bawah garis ini adalah isi template.', 'The names, prices, dates and reviews below are not real. Everything below this line is the template itself.' ) ); ?></p>
+				<?php echo kls_template_widgets( $tpl['widgets'] ); // phpcs:ignore WordPress.Security.EscapeOutput -- built from escaped parts. ?>
+			</div>
+			<?php
+		}
+	)
+);
+
+/**
+ * [kls_roadmap] What is done, next and planned, with a link to request a feature.
+ */
+add_shortcode(
+	'kls_roadmap',
+	static fn() => kls_buffer(
+		static function () {
+			$r = kls_release();
+			?>
+			<div class="kls-roadmap">
+				<?php foreach ( kls_roadmap() as $key => $col ) : ?>
+					<section class="kls-roadmap__col kls-roadmap__col--<?php echo esc_attr( $key ); ?>" aria-label="<?php echo esc_attr( $col['title'] ); ?>">
+						<h3><?php echo esc_html( $col['title'] ); ?></h3>
+						<ul role="list">
+							<?php foreach ( $col['items'] as $item ) : ?>
+								<li><?php echo esc_html( $item ); ?></li>
+							<?php endforeach; ?>
+						</ul>
+					</section>
+				<?php endforeach; ?>
+			</div>
+			<div class="kls-roadmap__ask">
+				<p><?php echo esc_html( kls_t( 'Urutan bisa berubah dan belum ada tanggal. Ada widget, ikon atau template yang kamu butuhkan? Usulkan di GitHub, usulan yang paling banyak dibutuhkan dikerjakan lebih dulu.', 'The order can change and there are no dates yet. Need a widget, icon or template? Suggest it on GitHub; the most requested ideas go first.' ) ); ?></p>
+				<div class="kls-actions">
+					<a class="kls-button kls-button--brand" href="<?php echo esc_url( $r['repo'] . '/issues/new' ); ?>"><?php echo esc_html( kls_t( 'Minta fitur', 'Request a feature' ) ); ?></a>
+					<a class="kls-button kls-button--outline" href="<?php echo esc_url( $r['repo'] . '/issues' ); ?>"><?php echo esc_html( kls_t( 'Lihat usulan lain', 'See other requests' ) ); ?></a>
+				</div>
+			</div>
+			<?php
+		}
+	)
+);
+
+/**
  * [kls_catalog] All widgets as a grid of links.
  */
 add_shortcode(
