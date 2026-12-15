@@ -19,6 +19,14 @@ langsung dari **Plugin > Tambahkan Plugin**. Bagian yang butuh akun atau passwor
   eksperimental di `ImageComparison.php` adalah opsi `exclude` milik kontrol ukuran gambar Elementor, bukan
   query database.
 
+## Status
+
+- 15 Desember 2026: versi 1.2.0 dikirim dari akun `karyalokart`. Slug sudah diganti ke `karyalokart-addons`
+  lewat halaman pengiriman. Status: menunggu review. Email review datang ke alamat akun dengan subjek
+  "[WordPress Plugin Directory] Review in Progress: Karyalokart Addons for Elementor".
+- Perbaikan selama review diunggah lewat tombol "Upload updated ..." di https://wordpress.org/plugins/developers/add/,
+  bukan dengan mengirim plugin baru.
+
 ## 1. Akun
 
 1. Buat atau masuk ke akun di wordpress.org dan aktifkan two-factor authentication.

@@ -1,12 +1,14 @@
 <?php
 /**
  * Plugin Name:       Karyalokart Addons for Elementor
+ * Plugin URI:        https://addons.karyalokart.com/en/
  * Description:       Twenty Elementor widgets and an icon library for travel and small-business sites: tours, itineraries, departure dates, pricing, testimonials, countdowns, opening hours and more.
  * Version:           1.2.0
  * Requires at least: 6.5
  * Requires PHP:      7.4
  * Requires Plugins:  elementor
  * Author:            Karyalokart
+ * Author URI:        https://karyalokart.com
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       karyalokart-addons
