@@ -361,7 +361,7 @@ add_shortcode(
 						<h2 id="kls-icon-dialog-name"></h2>
 						<p><?php echo esc_html( kls_t( 'Di Elementor: buka pemilih ikon, pilih tab Karyalokart, lalu ketik', 'In Elementor: open the icon picker, choose the Karyalokart tab and type' ) ); ?> <code class="kls-icon-dialog__term"></code></p>
 						<div class="kls-icon-dialog__actions">
-							<button type="button" class="kls-button" data-act="name"><?php echo esc_html( kls_t( 'Salin kata cari', 'Copy search term' ) ); ?></button>
+							<button type="button" class="kls-button kls-button--brand" data-act="name"><?php echo esc_html( kls_t( 'Salin kata cari', 'Copy search term' ) ); ?></button>
 							<button type="button" class="kls-button kls-button--outline" data-act="svg"><?php echo esc_html( kls_t( 'Salin SVG', 'Copy SVG' ) ); ?></button>
 							<button type="button" class="kls-button kls-button--outline" data-act="download"><?php echo esc_html( kls_t( 'Unduh SVG', 'Download SVG' ) ); ?></button>
 						</div>
@@ -440,14 +440,34 @@ add_shortcode(
 			<?php if ( 'yes' === $atts['steps'] ) : ?>
 				<section class="kls-import" id="<?php echo esc_attr( kls_t( 'cara-impor', 'how-to-import' ) ); ?>" aria-labelledby="kls-import-title">
 					<h2 id="kls-import-title"><?php echo esc_html( kls_t( 'Cara memakai template', 'How to use a template' ) ); ?></h2>
-					<ol class="kls-import__steps">
-						<li><?php echo wp_kses_post( sprintf( kls_t( 'Pasang dan aktifkan plugin Karyalokart Addons (<a href="%s">cara pasang</a>). Template ini butuh widget-widgetnya.', 'Install and activate the Karyalokart Addons plugin (<a href="%s">how to install</a>). The template needs its widgets.' ), esc_url( kls_url( '/panduan-pasang/' ) ) ) ); ?></li>
-						<li><?php echo esc_html( kls_t( 'Unduh file template di atas. Isinya satu file .json, tidak perlu diekstrak.', 'Download the template file above. It is a single .json file, nothing to unzip.' ) ); ?></li>
-						<li><?php echo esc_html( kls_t( 'Di dashboard WordPress buka Templates > Saved Templates, klik Import Templates, pilih file .json tadi, lalu klik Import Now.', 'In the WordPress dashboard go to Templates > Saved Templates, click Import Templates, choose the .json file and click Import Now.' ) ); ?></li>
-						<li><?php echo esc_html( kls_t( 'Buat halaman baru, setel Template halaman ke Elementor Full Width, lalu klik Edit with Elementor.', 'Create a new page, set its page Template to Elementor Full Width, then click Edit with Elementor.' ) ); ?></li>
-						<li><?php echo esc_html( kls_t( 'Klik ikon folder (Add Template), buka tab My Templates, lalu klik Insert di template tadi.', 'Click the folder icon (Add Template), open the My Templates tab and click Insert on the template.' ) ); ?></li>
-						<li><?php echo esc_html( kls_t( 'Ganti semua isi contoh: nama, harga, tanggal, foto, ulasan dan nomor WhatsApp. Tombol WhatsApp baru muncul setelah nomornya diisi.', 'Replace all sample content: names, prices, dates, photos, reviews and the WhatsApp number. The WhatsApp button only shows once the number is filled in.' ) ); ?></li>
-					</ol>
+					<p class="kls-import__lead"><?php echo wp_kses_post( sprintf( kls_t( 'Pasang dan aktifkan plugin Karyalokart Addons dulu (<a href="%1$s">cara pasang</a>), karena template memakai widget-widgetnya. Lalu unduh file template di atas. Gambar di bawah diambil dari Elementor %2$s di WordPress berbahasa Indonesia.', 'Install and activate the Karyalokart Addons plugin first (<a href="%1$s">how to install</a>), because the templates use its widgets. Then download a template file above. The pictures below come from Elementor %2$s in WordPress set to English.' ), esc_url( kls_url( '/panduan-pasang/' ) ), '4.4' ) ); ?></p>
+					<?php
+					$en   = 'en' === kls_lang();
+					$file = '<code>karyalokart-tour-list-' . ( $en ? 'en' : 'id' ) . '.json</code>';
+					kls_guide_steps(
+						$en ? array(
+							array( 'tpl-1-saved', 'Open Saved Templates, then Import Templates', 'In the dashboard go to <b>Elementor &gt; Templates &gt; Saved Templates</b> and click <b>Import Templates</b>.', 'Saved Templates page with the Import Templates button marked' ),
+							array( 'tpl-2-import', 'Choose the file and click Import Now', 'Click <b>Choose File</b>, pick the template you downloaded, for example ' . $file . ', and click <b>Import Now</b>. Do not open or unzip it first.', 'Import form with the JSON file chosen and Import Now marked' ),
+							array( 'tpl-3-warning', 'Click Continue on the warning', 'Elementor warns about every JSON file, because a file from an unknown source can be harmful. Files from this site contain only the page layout. Click <b>Continue</b> only for a file you downloaded yourself from addons.karyalokart.com.', 'Warning that JSON files may be unsafe, with Continue marked' ),
+							array( 'tpl-4-unfiltered', 'Choose Import Without Enabling', 'The Karyalokart templates contain no SVG or JSON files, so unfiltered uploads do not need to be turned on. This is the safer choice.', 'Enable Unfiltered File Uploads dialog with Import Without Enabling marked' ),
+							array( 'tpl-5-list', 'The template is in the list', 'It shows in <b>Saved Templates</b> with a name starting with <b>Karyalokart:</b>. Its photos are copied into your Media Library.', 'Saved Templates list with the imported Karyalokart template marked' ),
+							array( 'tpl-6-layout', 'Make a page and set it to Elementor Full Width', 'Add a new page under <b>Pages</b> and click <b>Edit with Elementor</b>. Open <b>Page Settings</b> (the page icon in the top bar) and set <b>Page Layout</b> to <b>Elementor Full Width</b>, so the template uses the full width.', 'Elementor page settings with Page Layout set to Elementor Full Width' ),
+							array( 'tpl-7-insert', 'Insert the template', 'Click the folder icon in the empty area of the page, open the <b>Templates</b> tab and click <b>Insert</b> on the template.', 'Elementor library on the Templates tab with Insert marked' ),
+							array( 'tpl-8-phone', 'Fill in your WhatsApp number and content', 'The WhatsApp button only shows once it has a number: click the WhatsApp CTA widget near the bottom and enter your number with the country code (62...). Replace the sample names, prices, photos and reviews too, then click <b>Publish</b>.', 'WhatsApp CTA settings with the number field marked' ),
+						) : array(
+							array( 'tpl-1-saved', 'Buka Templat Tersimpan, klik Impor Templat', 'Di dashboard buka <b>Elementor &gt; Template &gt; Templat Tersimpan</b>, lalu klik <b>Impor Templat</b>.', 'Halaman Templat Tersimpan dengan tombol Impor Templat ditandai' ),
+							array( 'tpl-2-import', 'Pilih file, klik Impor Sekarang', 'Klik <b>Choose File</b>, pilih file template yang tadi diunduh, misalnya ' . $file . ', lalu klik <b>Impor Sekarang</b>. Jangan dibuka atau diekstrak dulu.', 'Form impor dengan file JSON terpilih dan tombol Impor Sekarang ditandai' ),
+							array( 'tpl-3-warning', 'Klik Lanjutkan pada peringatan', 'Elementor memperingatkan setiap file JSON, karena file dari sumber yang tidak dikenal bisa berbahaya. File dari situs ini hanya berisi susunan halaman. Klik <b>Lanjutkan</b> hanya untuk file yang kamu unduh sendiri dari addons.karyalokart.com.', 'Peringatan bahwa file JSON mungkin berbahaya, dengan tombol Lanjutkan ditandai' ),
+							array( 'tpl-4-unfiltered', 'Pilih Impor Tanpa Mengaktifkan', 'Template Karyalokart tidak berisi file SVG atau JSON, jadi unggahan tanpa filter tidak perlu dinyalakan. Pilihan ini lebih aman.', 'Dialog Aktifkan Upload File yang Tidak Tersaring dengan tombol Impor Tanpa Mengaktifkan ditandai' ),
+							array( 'tpl-5-list', 'Template masuk ke daftar', 'Template muncul di <b>Templat Tersimpan</b> dengan nama yang diawali <b>Karyalokart:</b>. Foto-fotonya ikut masuk ke Media.', 'Daftar Templat Tersimpan dengan template Karyalokart yang baru diimpor ditandai' ),
+							array( 'tpl-6-layout', 'Buat laman, pilih Elementor Full Width', 'Tambahkan laman baru di menu <b>Laman</b>, lalu klik <b>Edit dengan Elementor</b>. Buka <b>Pengaturan Halaman</b> (ikon halaman di bilah atas) dan setel <b>Tata Letak Halaman</b> ke <b>Elementor Full Width</b> supaya template memakai lebar penuh.', 'Pengaturan halaman Elementor dengan Tata Letak Halaman diatur ke Elementor Full Width' ),
+							array( 'tpl-7-insert', 'Sisipkan template', 'Klik ikon folder di area kosong halaman, buka tab <b>Template</b>, lalu klik <b>Sisipkan</b> di baris template tadi.', 'Pustaka Elementor di tab Template dengan tombol Sisipkan ditandai' ),
+							array( 'tpl-8-phone', 'Isi nomor WhatsApp dan ganti isinya', 'Tombol WhatsApp baru tampil setelah nomornya diisi: klik widget WhatsApp CTA di bagian bawah, lalu isi nomor dengan kode negara (62...). Ganti juga nama, harga, foto dan ulasan contoh, lalu klik <b>Terbitkan</b>.', 'Pengaturan WhatsApp CTA dengan kolom nomor ditandai' ),
+						),
+						$en ? 'en' : 'id',
+						'h3'
+					);
+					?>
 					<p class="kls-import__note"><?php echo esc_html( kls_t( 'Foto di template ikut terunduh ke Media Library saat impor. Foto itu dari Unsplash dan boleh dipakai, tapi sebaiknya diganti dengan foto usahamu sendiri.', 'The template photos are copied into your Media Library on import. They come from Unsplash and may be used, but your own photos will serve you better.' ) ); ?></p>
 				</section>
 			<?php endif; ?>
@@ -603,6 +623,50 @@ add_shortcode(
 );
 
 /**
+ * Numbered guide steps with one screenshot each, shared by the install guide and the template guide.
+ * Each step is [image name, title, body html, alt text]; images are assets/guide/<lang>-<name>.webp, with an
+ * optional <lang>-<name>-m.webp crop around the marked control for phones.
+ *
+ * @param array<int, array{0: string, 1: string, 2: string, 3: string}> $steps Steps.
+ * @param string                                                         $lang  id or en.
+ * @param string                                                         $tag   Heading tag for the step titles.
+ */
+function kls_guide_steps( array $steps, string $lang, string $tag = 'h2' ): void {
+	$tag = in_array( $tag, array( 'h2', 'h3' ), true ) ? $tag : 'h2';
+	$dir = get_theme_file_path( 'assets/guide/' );
+	$url = get_theme_file_uri( 'assets/guide/' );
+	?>
+	<ol class="kls-guide__steps">
+		<?php
+		foreach ( $steps as $i => $step ) :
+			$file = $lang . '-' . $step[0] . '.webp';
+			$size = file_exists( $dir . $file ) ? getimagesize( $dir . $file ) : array( 1280, 420 );
+			$src  = $url . $file . '?v=' . ( file_exists( $dir . $file ) ? filemtime( $dir . $file ) : 0 );
+			?>
+			<li class="kls-guide__step">
+				<div class="kls-guide__text">
+					<span class="kls-guide__num" aria-hidden="true"><?php echo (int) ( $i + 1 ); ?></span>
+					<<?php echo $tag; // phpcs:ignore WordPress.Security.EscapeOutput -- h2 or h3 from the list above. ?>><?php echo esc_html( $step[1] ); ?></<?php echo $tag; // phpcs:ignore WordPress.Security.EscapeOutput ?>>
+					<p><?php echo wp_kses( $step[2], array( 'b' => array(), 'code' => array() ) ); ?></p>
+				</div>
+				<a class="kls-guide__shot" href="<?php echo esc_url( $src ); ?>" aria-label="<?php echo esc_attr( kls_t( 'Buka gambar ukuran penuh: ', 'Open full-size image: ' ) . $step[3] ); ?>">
+					<picture>
+					<?php
+					$crop = $lang . '-' . $step[0] . '-m.webp';
+					if ( file_exists( $dir . $crop ) ) :
+						?>
+						<source media="(max-width: 40rem)" srcset="<?php echo esc_url( $url . $crop . '?v=' . filemtime( $dir . $crop ) ); ?>" width="800" height="600">
+					<?php endif; ?>
+					<img src="<?php echo esc_url( $src ); ?>" width="<?php echo (int) $size[0]; ?>" height="<?php echo (int) $size[1]; ?>" alt="<?php echo esc_attr( $step[3] ); ?>" loading="<?php echo $i < 1 ? 'eager' : 'lazy'; ?>" decoding="async">
+					</picture>
+				</a>
+			</li>
+		<?php endforeach; ?>
+	</ol>
+	<?php
+}
+
+/**
  * [kls_guide] Install guide with one screenshot per step. The images come from tools/install-shots.py, taken from
  * a real install in WordPress set to Indonesian or English, so each language shows its own dashboard labels.
  */
@@ -630,8 +694,6 @@ add_shortcode(
 				array( '5-panel', 'Cari widgetnya di Elementor', 'Buka halaman dengan <b>Edit dengan Elementor</b>. Ketik <b>Karyalokart</b> di kolom cari widget, lalu seret widget ke halaman. Tiap widget Karyalokart punya tanda kecil KL di panel.', 'Editor Elementor dengan kata Karyalokart di kolom cari dan daftar widgetnya' ),
 				array( '6-manager', 'Opsional: matikan widget yang tidak dipakai', 'Menu <b>Karyalokart Addons</b> berisi semua widget. Hilangkan centang untuk menyembunyikannya dari panel; CSS dan JavaScript-nya juga berhenti dimuat.', 'Halaman pengaturan Karyalokart Addons dengan kotak centang per widget' ),
 			);
-			$dir = get_theme_file_path( 'assets/guide/' );
-			$url = get_theme_file_uri( 'assets/guide/' );
 			?>
 			<div class="kls-index-head">
 				<h1><?php echo esc_html( kls_t( 'Cara pasang', 'How to install' ) ); ?></h1>
@@ -653,33 +715,7 @@ add_shortcode(
 					</ul>
 					<a class="kls-button kls-button--brand" href="<?php echo esc_url( $r['zip'] ); ?>" download><?php echo esc_html( kls_t( 'Unduh plugin', 'Download plugin' ) . ' ' . $r['version'] ); ?></a>
 				</section>
-				<ol class="kls-guide__steps">
-					<?php
-					foreach ( $steps as $i => $step ) :
-						$file = $lang . '-' . $step[0] . '.webp';
-						$size = file_exists( $dir . $file ) ? getimagesize( $dir . $file ) : array( 1280, 420 );
-						$src  = $url . $file . '?v=' . ( file_exists( $dir . $file ) ? filemtime( $dir . $file ) : 0 );
-						?>
-						<li class="kls-guide__step">
-							<div class="kls-guide__text">
-								<span class="kls-guide__num" aria-hidden="true"><?php echo (int) ( $i + 1 ); ?></span>
-								<h2><?php echo esc_html( $step[1] ); ?></h2>
-								<p><?php echo wp_kses( $step[2], array( 'b' => array(), 'code' => array() ) ); ?></p>
-							</div>
-							<a class="kls-guide__shot" href="<?php echo esc_url( $src ); ?>" aria-label="<?php echo esc_attr( kls_t( 'Buka gambar ukuran penuh: ', 'Open full-size image: ' ) . $step[3] ); ?>">
-								<picture>
-								<?php
-								$crop = $lang . '-' . $step[0] . '-m.webp';
-								if ( file_exists( $dir . $crop ) ) :
-									?>
-									<source media="(max-width: 40rem)" srcset="<?php echo esc_url( $url . $crop . '?v=' . filemtime( $dir . $crop ) ); ?>" width="800" height="600">
-								<?php endif; ?>
-								<img src="<?php echo esc_url( $src ); ?>" width="<?php echo (int) $size[0]; ?>" height="<?php echo (int) $size[1]; ?>" alt="<?php echo esc_attr( $step[3] ); ?>" loading="<?php echo $i < 1 ? 'eager' : 'lazy'; ?>" decoding="async">
-								</picture>
-							</a>
-						</li>
-					<?php endforeach; ?>
-				</ol>
+				<?php kls_guide_steps( $steps, $lang ); ?>
 				<section class="kls-guide__help" aria-labelledby="kls-guide-help">
 					<h2 id="kls-guide-help"><?php echo esc_html( kls_t( 'Kalau ada kendala', 'If something goes wrong' ) ); ?></h2>
 					<dl>

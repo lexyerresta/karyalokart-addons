@@ -648,10 +648,210 @@ foreach ( array( 'id', 'en' ) as $lang ) {
 		);
 	};
 
+	// A café or food stall menu. Elementor's Price List widget is in Pro, so each dish is a small container: the
+	// name and price on one line, the description under it.
+	$dish = function ( $name, $amount, $desc = '' ) use ( $el, $w, $px, $gap, $sides, $ink, $muted, $line, $price ) {
+		$name_w  = $w( 'heading', array( 'title' => $name, 'header_size' => 'h4', 'title_color' => $ink, 'typography_typography' => 'custom', 'typography_font_size' => $px( 17 ), 'typography_font_weight' => '600' ) );
+		$price_w = $w( 'heading', array( 'title' => $price( $amount ), 'header_size' => 'p', 'title_color' => $ink, 'typography_typography' => 'custom', 'typography_font_size' => $px( 17 ), 'typography_font_weight' => '600' ) );
+		$top     = $el( array( $name_w, $price_w ), array( 'content_width' => 'full', 'flex_direction' => 'row', 'flex_direction_mobile' => 'row', 'flex_justify_content' => 'space-between', 'flex_align_items' => 'baseline', 'flex_wrap' => 'nowrap', 'flex_gap' => $gap( 16 ), 'padding' => $sides( 0, 0, 0, 0 ) ) );
+		$kids    = array( $top );
+		if ( $desc ) {
+			$kids[] = $w( 'text-editor', array( 'editor' => '<p>' . $desc . '</p>', 'text_color' => $muted, 'typography_typography' => 'custom', 'typography_font_size' => $px( 15 ), 'typography_line_height' => array( 'unit' => 'em', 'size' => 1.5, 'sizes' => array() ) ) );
+		}
+		return $el( $kids, array( 'content_width' => 'full', 'flex_gap' => $gap( 2 ), 'padding' => $sides( 14, 0, 14, 0 ), 'border_border' => 'solid', 'border_width' => $sides( 0, 0, 1, 0 ), 'border_color' => $line ) );
+	};
+	$menu_group = function ( $icon, $title, $dishes ) use ( $el, $w, $kli, $hd, $px, $gap, $sides, $ink ) {
+		$head = $el(
+			array( $w( 'icon', array( 'selected_icon' => $kli( $icon ), 'primary_color' => $ink, 'size' => $px( 26 ) ) ), $hd( $title, 'h3', 24, 22 ) ),
+			array( 'content_width' => 'full', 'flex_direction' => 'row', 'flex_direction_mobile' => 'row', 'flex_align_items' => 'center', 'flex_gap' => $gap( 12 ), 'padding' => $sides( 0, 0, 4, 0 ) )
+		);
+		return $el( array_merge( array( $head ), $dishes ), array( 'content_width' => 'full', 'flex_gap' => $gap( 0 ), 'padding' => $sides( 0, 0, 0, 0 ) ) );
+	};
+	$tpl_pages['cafe-menu'] = function ( $mode ) use ( $t, $w, $kli, $band, $row, $col, $hd, $tx, $bt, $buttons, $head2, $card_box, $closing, $dish, $menu_group, $wa_number, $soft, $ink, $gap, $px ) {
+		$book = '#' . $t( 'pesan', 'book' );
+		return array(
+			$band( array( $row( array(
+				$col( array(
+					$tx( '<p>' . $t( 'Warung kopi dan makan siang · Makan di tempat, bungkus, atau diantar', 'Coffee and lunch · Eat in, take away or delivered' ) . '</p>', '', 16 ),
+					$hd( $t( 'Kopi susu gula aren, nasi campur dan gorengan hangat', 'Palm sugar iced coffee, mixed rice and warm fritters' ), 'h1', 52, 34 ),
+					$tx( '<p>' . $t( 'Kopi diseduh dari biji yang disangrai tiap minggu. Lauk nasi campur dimasak pagi hari dan diganti tiap hari.', 'Coffee brewed from beans roasted every week. The mixed rice dishes are cooked in the morning and change every day.' ) . '</p>', '', 19 ),
+					$buttons( array( $bt( $t( 'Lihat menu', 'See the menu' ), '#menu', 'dark' ), $bt( $t( 'Pesan lewat WhatsApp', 'Order on WhatsApp' ), $book, 'light' ) ) ),
+				), 58 ),
+				$col( array( $card_box( array(
+					$hd( $t( 'Jam buka', 'Opening hours' ), 'h2', 22, 20 ),
+					$w( 'kla-opening-hours', array( 'day_1_open' => '07:00', 'day_1_close' => '21:00', 'day_2_open' => '07:00', 'day_2_close' => '21:00', 'day_3_open' => '07:00', 'day_3_close' => '21:00', 'day_4_open' => '07:00', 'day_4_close' => '21:00', 'day_5_open' => '07:00', 'day_5_close' => '22:00', 'day_6_open' => '08:00', 'day_6_close' => '22:00', 'day_0_closed' => 'yes', 'open_text' => $t( 'Buka sekarang', 'Open now' ), 'closed_now_text' => $t( 'Sedang tutup', 'Closed now' ), 'closed_text' => $t( 'Tutup', 'Closed' ), 'note' => $t( 'Nasi campur biasanya habis sekitar pukul 14.00.', 'The mixed rice usually runs out around 14:00.' ) ) ),
+				) ) ), 42 ),
+			), array( 'flex_align_items' => 'center', 'flex_direction_tablet' => 'column', 'flex_gap' => $gap( 48 ) ) ) ), array( 'background_background' => 'classic', 'background_color' => $soft ) ),
+			$band( array(
+				$head2( 'Menu', $t( 'Harga dalam rupiah, sudah termasuk pajak.', 'Prices in rupiah, tax included.' ) ),
+				$row( array(
+					$col( array(
+						$menu_group( 'coffee', $t( 'Kopi', 'Coffee' ), array(
+							$dish( $t( 'Kopi susu gula aren', 'Palm sugar iced coffee' ), '18.000', $t( 'Espresso, susu segar dan gula aren cair. Dingin.', 'Espresso, fresh milk and liquid palm sugar. Iced.' ) ),
+							$dish( $t( 'Kopi tubruk', 'Kopi tubruk' ), '10.000', $t( 'Kopi bubuk diseduh langsung di gelas, ampasnya mengendap.', 'Ground coffee brewed straight in the glass; the grounds settle at the bottom.' ) ),
+							$dish( 'Americano', '15.000', $t( 'Panas atau dingin.', 'Hot or iced.' ) ),
+							$dish( $t( 'Kopi saring', 'Pour-over' ), '22.000', $t( 'Biji pilihan minggu ini, tanya di kasir.', 'This week\'s beans; ask at the counter.' ) ),
+						) ),
+						$menu_group( 'iced-tea', $t( 'Bukan kopi', 'Not coffee' ), array(
+							$dish( $t( 'Es teh manis', 'Sweet iced tea' ), '6.000' ),
+							$dish( $t( 'Teh tarik', 'Pulled milk tea' ), '14.000', $t( 'Teh hitam dan susu kental manis, panas atau dingin.', 'Black tea and condensed milk, hot or iced.' ) ),
+							$dish( $t( 'Jus alpukat', 'Avocado juice' ), '17.000', $t( 'Dengan cokelat kental di pinggir gelas.', 'With thick chocolate around the glass.' ) ),
+						) ),
+					), 50, array( 'flex_gap' => $gap( 40 ) ) ),
+					$col( array(
+						$menu_group( 'rice-bowl', $t( 'Makan siang', 'Lunch' ), array(
+							$dish( $t( 'Nasi campur', 'Mixed rice' ), '25.000', $t( 'Nasi, tiga lauk hari ini, sayur dan sambal. Ada pilihan tanpa daging.', 'Rice, three of today\'s dishes, vegetables and chilli sauce. A meat-free plate is available.' ) ),
+							$dish( $t( 'Nasi goreng kampung', 'Village fried rice' ), '22.000', $t( 'Dengan telur ceplok dan kerupuk.', 'With a fried egg and crackers.' ) ),
+							$dish( $t( 'Mi goreng jawa', 'Javanese fried noodles' ), '22.000', $t( 'Mi telur, sayur, ayam suwir.', 'Egg noodles, vegetables and shredded chicken.' ) ),
+						) ),
+						$menu_group( 'sandwich', $t( 'Camilan', 'Snacks' ), array(
+							$dish( $t( 'Gorengan isi 4', 'Fritters, 4 pieces' ), '10.000', $t( 'Tempe, tahu isi, bakwan dan pisang goreng.', 'Tempeh, stuffed tofu, vegetable fritter and fried banana.' ) ),
+							$dish( $t( 'Roti bakar', 'Toast' ), '15.000', $t( 'Cokelat keju atau selai srikaya.', 'Chocolate and cheese, or kaya jam.' ) ),
+							$dish( $t( 'Kentang goreng', 'Fries' ), '16.000' ),
+						) ),
+					), 50, array( 'flex_gap' => $gap( 40 ) ) ),
+				), array( 'flex_direction_tablet' => 'column', 'flex_gap' => $gap( 56 ) ) ),
+			), array( '_element_id' => 'menu' ) ),
+			$band( array(
+				$head2( $t( 'Di warung', 'At the café' ) ),
+				$w( 'kla-feature-grid', array( 'icon_bg' => '#ffffff', 'icon_color' => $ink, 'columns' => '4', 'columns_tablet' => '2', 'columns_mobile' => '1', 'items' => array(
+					array( '_id' => 'k1', 'icon' => $kli( 'wifi' ), 'title' => $t( 'Wi-Fi gratis', 'Free Wi-Fi' ), 'text' => $t( 'Kata sandinya ada di struk.', 'The password is on your receipt.' ) ),
+					array( '_id' => 'k2', 'icon' => $kli( 'plug' ), 'title' => $t( 'Colokan di tiap meja', 'A socket at every table' ), 'text' => $t( 'Boleh kerja di sini sampai tutup.', 'Feel free to work here until closing.' ) ),
+					array( '_id' => 'k3', 'icon' => $kli( 'parking' ), 'title' => $t( 'Parkir motor', 'Motorbike parking' ), 'text' => $t( 'Gratis, di depan warung.', 'Free, in front of the café.' ) ),
+					array( '_id' => 'k4', 'icon' => $kli( 'qr-payment' ), 'title' => $t( 'Bayar QRIS', 'Pay by QR code' ), 'text' => $t( 'Tunai juga bisa.', 'Cash is fine too.' ) ),
+				) ) ),
+			), array( 'background_background' => 'classic', 'background_color' => $soft ) ),
+			$band( array( $row( array(
+				$col( array( $hd( $t( 'Pertanyaan', 'Questions' ) ) ), 35 ),
+				$col( array( $w( 'kla-faq-accordion', array( 'open_first' => 'yes', 'exclusive' => 'yes', 'schema' => 'yes', 'items' => array(
+					array( '_id' => 'mq1', 'question' => $t( 'Bisa pesan antar?', 'Do you deliver?' ), 'answer' => $t( '<p>Bisa, dalam radius 3 km. Kirim pesanan dan alamat lewat WhatsApp; ongkos antar Rp 5.000.</p>', '<p>Yes, within 3 km. Send your order and address on WhatsApp; delivery costs Rp 5,000.</p>' ) ),
+					array( '_id' => 'mq2', 'question' => $t( 'Bisa pesan untuk acara?', 'Can I order for an event?' ), 'answer' => $t( '<p>Bisa, nasi kotak dan kopi literan untuk 20 orang ke atas. Pesan paling lambat sehari sebelumnya.</p>', '<p>Yes, boxed rice and coffee by the litre for 20 people or more. Order at least a day before.</p>' ) ),
+					array( '_id' => 'mq3', 'question' => $t( 'Ada menu tanpa daging?', 'Is there anything without meat?' ), 'answer' => $t( '<p>Ada. Nasi campur bisa dibuat tanpa daging, dan semua camilan tanpa daging.</p>', '<p>Yes. The mixed rice can be made without meat, and all the snacks are meat-free.</p>' ) ),
+				) ) ) ), 65 ),
+			), array( 'flex_direction_tablet' => 'column' ) ) ) ),
+			$closing(
+				$t( 'Lapar sekarang?', 'Hungry now?' ),
+				$t( 'Kirim pesananmu lewat WhatsApp. Ambil sendiri tanpa antre, atau kami antar.', 'Send your order on WhatsApp. Pick it up without queueing, or we bring it to you.' ),
+				'demo' === $mode
+					? array( 'phone' => $wa_number, 'message' => $t( 'Halo Karyalokart, saya lihat template Menu kafe dan mau tanya.', 'Hi Karyalokart, I saw the Café menu template and have a question.' ), 'label' => $t( 'Tanya Karyalokart soal template ini', 'Ask Karyalokart about this template' ) )
+					: array( 'phone' => '', 'message' => $t( 'Halo, saya mau pesan:', 'Hi, I would like to order:' ), 'label' => $t( 'Pesan lewat WhatsApp', 'Order on WhatsApp' ) )
+			),
+		);
+	};
+
+	// Contact and opening hours.
+	$tpl_pages['contact'] = function ( $mode ) use ( $t, $w, $kli, $band, $row, $col, $hd, $tx, $bt, $buttons, $head2, $card_box, $closing, $anchor, $wa_number, $soft, $ink, $gap ) {
+		$book = '#' . $t( 'pesan', 'book' );
+		$map  = 'demo' === $mode ? 'https://www.google.com/maps/search/?api=1&query=Ubud%2C+Bali' : '#';
+		return array(
+			$band( array(
+				$hd( $t( 'Hubungi kami', 'Contact us' ), 'h1', 52, 36 ),
+				$tx( '<p>' . $t( 'Cara paling cepat adalah WhatsApp: kami membalas dalam satu jam selama jam buka. Untuk penawaran dan dokumen, kirim email.', 'WhatsApp is the fastest: we reply within an hour during opening hours. For quotes and documents, send an email.' ) . '</p>', '', 19 ),
+			), array( 'padding' => array( 'unit' => 'px', 'top' => '80', 'right' => '20', 'bottom' => '32', 'left' => '20', 'isLinked' => false ), 'flex_gap' => $gap( 12 ) ) ),
+			$band( array( $row( array(
+				$col( array( $w( 'kla-feature-grid', array( 'icon_bg' => $soft, 'icon_color' => $ink, 'columns' => '2', 'columns_tablet' => '2', 'columns_mobile' => '1', 'items' => array(
+					array( '_id' => 'ct1', 'icon' => $kli( 'message' ), 'title' => 'WhatsApp', 'text' => $t( 'Balasan dalam satu jam selama jam buka.', 'A reply within an hour during opening hours.' ), 'link' => $anchor( $book ) ),
+					array( '_id' => 'ct2', 'icon' => $kli( 'phone' ), 'title' => $t( 'Telepon', 'Phone' ), 'text' => $t( 'Ganti dengan nomor kantormu.', 'Replace with your office number.' ) ),
+					array( '_id' => 'ct3', 'icon' => $kli( 'mail' ), 'title' => 'Email', 'text' => $t( 'Ganti dengan alamat emailmu. Dibalas di hari kerja.', 'Replace with your email address. Answered on working days.' ) ),
+					array( '_id' => 'ct4', 'icon' => $kli( 'map-pin' ), 'title' => $t( 'Alamat', 'Address' ), 'text' => $t( 'Ganti dengan alamat lengkap tokomu atau kantormu.', 'Replace with the full address of your shop or office.' ) ),
+				) ) ) ), 58 ),
+				$col( array( $card_box( array(
+					$hd( $t( 'Jam buka', 'Opening hours' ), 'h2', 22, 20 ),
+					$w( 'kla-opening-hours', array( 'day_1_open' => '09:00', 'day_1_close' => '17:00', 'day_2_open' => '09:00', 'day_2_close' => '17:00', 'day_3_open' => '09:00', 'day_3_close' => '17:00', 'day_4_open' => '09:00', 'day_4_close' => '17:00', 'day_5_open' => '09:00', 'day_5_close' => '16:00', 'day_6_open' => '09:00', 'day_6_close' => '13:00', 'day_0_closed' => 'yes', 'open_text' => $t( 'Buka sekarang', 'Open now' ), 'closed_now_text' => $t( 'Sedang tutup', 'Closed now' ), 'closed_text' => $t( 'Tutup', 'Closed' ), 'note' => $t( 'Tutup di hari libur nasional.', 'Closed on public holidays.' ) ) ),
+				) ) ), 42 ),
+			), array( 'flex_direction_tablet' => 'column', 'flex_gap' => $gap( 48 ) ) ) ), array( 'padding' => array( 'unit' => 'px', 'top' => '24', 'right' => '20', 'bottom' => '80', 'left' => '20', 'isLinked' => false ) ) ),
+			$band( array( $row( array(
+				$col( array(
+					$hd( $t( 'Cara ke sini', 'Getting here' ) ),
+					$tx( $t( '<p>Tulis petunjuk yang benar-benar membantu: patokan yang mudah dilihat, sisi jalan, warna pagar, dan tempat parkir. Misalnya: "Di sebelah kiri jalan dari arah pasar, pagar hijau, parkir motor di depan."</p>', '<p>Write directions that really help: an easy landmark, which side of the road, the colour of the gate and where to park. For example: "On the left coming from the market, green gate, motorbike parking in front."</p>' ) ),
+					$buttons( array( $bt( $t( 'Buka di Google Maps', 'Open in Google Maps' ), $map, 'dark' ) ) ),
+				), 50 ),
+				$col( array( $w( 'kla-faq-accordion', array( 'open_first' => 'yes', 'exclusive' => 'yes', 'schema' => 'yes', 'items' => array(
+					array( '_id' => 'cq1', 'question' => $t( 'Perlu janji dulu sebelum datang?', 'Do I need an appointment?' ), 'answer' => $t( '<p>Tidak harus, tapi kabari lewat WhatsApp supaya ada yang menunggu.</p>', '<p>No, but let us know on WhatsApp so someone is there to meet you.</p>' ) ),
+					array( '_id' => 'cq2', 'question' => $t( 'Ada parkir mobil?', 'Is there car parking?' ), 'answer' => $t( '<p>Parkir mobil ada di pinggir jalan, sekitar 50 meter dari pintu.</p>', '<p>There is street parking about 50 metres from the door.</p>' ) ),
+					array( '_id' => 'cq3', 'question' => $t( 'Bisa dihubungi di luar jam buka?', 'Can I reach you outside opening hours?' ), 'answer' => $t( '<p>Pesan tetap masuk dan dibalas pagi berikutnya.</p>', '<p>Messages still come in and are answered the next morning.</p>' ) ),
+				) ) ) ), 50 ),
+			), array( 'flex_direction_tablet' => 'column', 'flex_gap' => $gap( 48 ) ) ) ), array( 'background_background' => 'classic', 'background_color' => $soft ) ),
+			$closing(
+				$t( 'Ada pertanyaan?', 'Have a question?' ),
+				$t( 'Kirim pesan sekarang. Kalau di luar jam buka, kami balas pagi berikutnya.', 'Send a message now. Outside opening hours, we reply the next morning.' ),
+				'demo' === $mode
+					? array( 'phone' => $wa_number, 'message' => $t( 'Halo Karyalokart, saya lihat template Kontak dan jam buka dan mau tanya.', 'Hi Karyalokart, I saw the Contact and opening hours template and have a question.' ), 'label' => $t( 'Tanya Karyalokart soal template ini', 'Ask Karyalokart about this template' ) )
+					: array( 'phone' => '', 'message' => $t( 'Halo, saya mau tanya.', 'Hi, I have a question.' ), 'label' => $t( 'Kirim pesan WhatsApp', 'Send a WhatsApp message' ) )
+			),
+		);
+	};
+
+	// Tour package list.
+	$tpl_pages['tour-list'] = function ( $mode ) use ( $t, $w, $kli, $img, $tours, $link, $band, $row, $col, $hd, $tx, $bt, $buttons, $head2, $closing, $anchor, $wa_number, $soft, $ink, $gap, $px ) {
+		$book = '#' . $t( 'pesan', 'book' );
+		$list = array();
+		foreach ( $tours as $i => $tour ) {
+			$tour['cta_label'] = $t( 'Lihat detail', 'See details' );
+			$tour['cta_link']  = ( 'demo' === $mode && 0 === $i ) ? $link( '/template/tour-detail/' ) : $anchor( $book );
+			$list[]            = $tour;
+		}
+		return array(
+			$band( array(
+				$tx( '<p>' . $t( 'Tur grup kecil dan privat · Bali dan Jawa Timur', 'Small-group and private tours · Bali and East Java' ) . '</p>', '#f4f4f5', 16 ),
+				$hd( $t( 'Paket tur untuk liburan yang tidak terburu-buru', 'Tour packages for a holiday without the rush' ), 'h1', 56, 36, '#ffffff' ),
+				$tx( '<p>' . $t( 'Pilih paketnya, kami urus jemputan, hotel, tiket masuk dan pemandu.', 'Pick a package and we take care of pickup, hotel, entry tickets and guide.' ) . '</p>', '#f4f4f5', 19 ),
+				$buttons( array( $bt( $t( 'Lihat paket', 'See packages' ), '#' . $t( 'paket', 'packages' ), 'light' ), $bt( $t( 'Tanya lewat WhatsApp', 'Ask on WhatsApp' ), $book, 'onphoto' ) ) ),
+			), array(
+				'min_height'                        => $px( 520 ),
+				'min_height_mobile'                 => $px( 460 ),
+				'flex_justify_content'              => 'flex-end',
+				'flex_gap'                          => $gap( 12 ),
+				'background_background'             => 'classic',
+				'background_image'                  => $img( 'volcano' ),
+				'background_position'               => 'center center',
+				'background_size'                   => 'cover',
+				'background_overlay_background'     => 'gradient',
+				'background_overlay_color'          => 'rgba(9,9,11,0.2)',
+				'background_overlay_color_b'        => 'rgba(9,9,11,0.82)',
+				'background_overlay_gradient_angle' => array( 'unit' => 'deg', 'size' => 180, 'sizes' => array() ),
+			) ),
+			$band( array(
+				$head2( $t( 'Semua paket', 'All packages' ), $t( 'Harga per orang. Grup kecil sampai 8 orang, atau privat untuk rombonganmu sendiri.', 'Prices per person. Small groups of up to 8, or private for your own party.' ) ),
+				$w( 'kla-tour-grid', array( 'tours' => $list, 'lead' => 'yes', 'equal_height' => 'yes', 'columns' => '3', 'columns_tablet' => '2', 'columns_mobile' => '1' ) ),
+			), array( '_element_id' => $t( 'paket', 'packages' ) ) ),
+			$band( array(
+				$head2( $t( 'Yang selalu termasuk', 'Always included' ) ),
+				$w( 'kla-feature-grid', array( 'icon_bg' => '#ffffff', 'icon_color' => $ink, 'columns' => '4', 'columns_tablet' => '2', 'columns_mobile' => '1', 'items' => array(
+					array( '_id' => 'a1', 'icon' => $kli( 'users' ), 'title' => $t( 'Grup kecil', 'Small groups' ), 'text' => $t( 'Paling banyak 8 orang per mobil.', 'At most 8 people per car.' ) ),
+					array( '_id' => 'a2', 'icon' => $kli( 'compass' ), 'title' => $t( 'Pemandu lokal', 'Local guides' ), 'text' => $t( 'Tinggal di daerah yang dikunjungi.', 'They live where you are visiting.' ) ),
+					array( '_id' => 'a3', 'icon' => $kli( 'wallet' ), 'title' => $t( 'Harga jelas', 'Clear prices' ), 'text' => $t( 'Yang termasuk dan tidak ditulis di tiap paket.', 'What is and is not included is listed for every package.' ) ),
+					array( '_id' => 'a4', 'icon' => $kli( 'calendar' ), 'title' => $t( 'Ganti tanggal', 'Change of date' ), 'text' => $t( 'Gratis sekali, sampai 7 hari sebelum berangkat.', 'Free once, up to 7 days before departure.' ) ),
+				) ) ),
+			), array( 'background_background' => 'classic', 'background_color' => $soft ) ),
+			$band( array(
+				$head2( $t( 'Cara pesan', 'How to book' ) ),
+				$w( 'kla-process-steps', array( 'marker_bg' => $soft, 'marker_color' => $ink, 'items' => array(
+					array( '_id' => 's1', 'title' => $t( 'Pilih paket', 'Pick a package' ), 'text' => $t( 'Kirim nama paket, tanggal dan jumlah orang lewat WhatsApp.', 'Send the package, date and number of people on WhatsApp.' ), 'icon' => $kli( 'message' ) ),
+					array( '_id' => 's2', 'title' => $t( 'Bayar uang muka', 'Pay a deposit' ), 'text' => $t( '30% untuk mengunci tanggal. Sisanya di hari pertama.', '30% to hold the date. The rest on day one.' ), 'icon' => $kli( 'wallet' ) ),
+					array( '_id' => 's3', 'title' => $t( 'Terima itinerary', 'Get the itinerary' ), 'text' => $t( 'Jam jemput, hotel dan nomor pemandu dikirim H-3.', 'Pickup time, hotel and guide number arrive 3 days before.' ), 'icon' => $kli( 'calendar' ) ),
+					array( '_id' => 's4', 'title' => $t( 'Berangkat', 'Go' ), 'text' => $t( 'Pemandu menunggu di titik jemput dengan papan nama.', 'Your guide waits at the pickup point with a name sign.' ), 'icon' => $kli( 'car' ) ),
+				) ) ),
+			) ),
+			$band( array( $head2( $t( 'Kata tamu', 'What guests say' ), $t( 'Contoh ulasan. Ganti dengan ulasan asli dari tamumu, dengan izin mereka.', 'Sample reviews. Replace them with real reviews from your guests, with their permission.' ) ), $w( 'kla-testimonials', array( 'columns' => '3', 'columns_tablet' => '1', 'items' => array(
+				array( '_id' => 'r1', 'quote' => $t( 'Pemandunya tahu jam yang pas supaya kami tidak kena ramai.', 'Our guide knew the right times to avoid the crowds.' ), 'name' => 'Rina', 'detail' => $t( 'Contoh ulasan, tur Ubud', 'Sample review, Ubud tour' ), 'rating' => '5' ),
+				array( '_id' => 'r2', 'quote' => $t( 'Jemputan jam 1 pagi untuk Bromo datang tepat waktu.', 'The 1 a.m. pickup for Bromo was right on time.' ), 'name' => 'Budi', 'detail' => $t( 'Contoh ulasan, sunrise Bromo', 'Sample review, Bromo sunrise' ), 'rating' => '5' ),
+				array( '_id' => 'r3', 'quote' => $t( 'Ganti tanggal karena anak sakit, diurus tanpa biaya.', 'We changed the date when our child was ill, at no cost.' ), 'name' => 'Sari', 'detail' => $t( 'Contoh ulasan tanpa rating', 'Sample review without a rating' ) ),
+			) ) ) ), array( 'background_background' => 'classic', 'background_color' => $soft ) ),
+			$closing(
+				$t( 'Belum yakin pilih yang mana?', 'Not sure which one to pick?' ),
+				$t( 'Ceritakan berapa hari kamu punya dan siapa yang ikut. Kami sarankan paket yang cocok.', 'Tell us how many days you have and who is coming. We will suggest a package that fits.' ),
+				'demo' === $mode
+					? array( 'phone' => $wa_number, 'message' => $t( 'Halo Karyalokart, saya lihat template Daftar paket tur dan mau tanya.', 'Hi Karyalokart, I saw the Tour package list template and have a question.' ), 'label' => $t( 'Tanya Karyalokart soal template ini', 'Ask Karyalokart about this template' ) )
+					: array( 'phone' => '', 'message' => $t( 'Halo, saya mau tanya paket tur.', 'Hi, I would like to ask about your tour packages.' ), 'label' => $t( 'Tanya lewat WhatsApp', 'Ask on WhatsApp' ) )
+			),
+		);
+	};
+
 	$tpl_index = $save(
 		$t( 'template', 'templates' ),
 		'Template',
-		$t( 'Template halaman Elementor gratis untuk situs travel dan usaha kecil: detail tur dan landing page UMKM. Lihat demonya, lalu unduh dan impor ke Elementor.', 'Free Elementor page templates for travel and small-business sites: a tour detail page and a small-business landing page. See the demo, then download and import it into Elementor.' ),
+		$t( 'Template halaman Elementor gratis untuk situs travel dan usaha kecil: detail tur, daftar paket tur, landing page UMKM, menu kafe dan halaman kontak. Lihat demonya, lalu unduh dan impor ke Elementor.', 'Free Elementor page templates for travel and small-business sites: a tour detail page, a tour list, a small-business landing page, a café menu and a contact page. See the demo, then download and import it into Elementor.' ),
 		array( $box( 'kls-section kls-section--first kls-section--last', array(
 			$text( '<div class="kls-index-head"><h1>' . $t( 'Template siap pakai', 'Ready-made templates' ) . '</h1><p class="kls-lead">' . $t( 'Halaman utuh yang tinggal diimpor ke Elementor lalu diganti isinya. Dibuat dari widget Elementor gratis dan widget Karyalokart, jadi tidak perlu Elementor Pro.', 'Whole pages you import into Elementor and fill with your own content. Built from free Elementor widgets and the Karyalokart widgets, so Elementor Pro is not needed.' ) . '</p></div>' ),
 			$sc( '[kls_templates steps="yes" level="2"]' ),

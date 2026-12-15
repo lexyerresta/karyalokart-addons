@@ -391,11 +391,29 @@ function kls_templates(): array {
 			'sample'  => kls_t( 'Contoh isi: tur 3 hari di Ubud, Bali.', 'Sample content: a 3-day tour in Ubud, Bali.' ),
 			'widgets' => array( 'trip-facts', 'destination-gallery', 'tour-itinerary', 'route-stops', 'inclusions', 'best-time', 'departure-dates', 'pricing-table', 'packing-checklist', 'faq-accordion', 'testimonials', 'whatsapp-cta' ),
 		),
+		'tour-list'      => array(
+			'name'    => kls_t( 'Daftar paket tur', 'Tour package list' ),
+			'summary' => kls_t( 'Halaman yang memuat semua paket tur dalam kartu, lalu yang selalu termasuk, cara pesan, ulasan dan tombol WhatsApp. Pasangkan dengan template Detail tur untuk tiap paket.', 'A page with every tour package as a card, then what is always included, how to book, reviews and a WhatsApp button. Pair it with the Tour detail template for each package.' ),
+			'sample'  => kls_t( 'Contoh isi: empat tur di Bali dan Jawa Timur.', 'Sample content: four tours in Bali and East Java.' ),
+			'widgets' => array( 'tour-grid', 'feature-grid', 'process-steps', 'testimonials', 'whatsapp-cta' ),
+		),
 		'small-business' => array(
 			'name'    => kls_t( 'Landing page UMKM', 'Small-business landing page' ),
 			'summary' => kls_t( 'Satu halaman untuk usaha jasa: judul dan tombol pesan, jam buka, layanan, daftar harga, cara pesan, ulasan, FAQ dan tombol WhatsApp. Ikonnya dari pustaka Karyalokart, jadi bisa langsung dipakai tanpa foto.', 'One page for a service business: headline and order button, opening hours, services, price list, how to order, reviews, FAQ and a WhatsApp button. The icons come from the Karyalokart library, so it works before you have photos.' ),
 			'sample'  => kls_t( 'Contoh isi: laundry kiloan dengan jemput antar.', 'Sample content: a laundry service with pickup and delivery.' ),
 			'widgets' => array( 'opening-hours', 'feature-grid', 'pricing-table', 'process-steps', 'testimonials', 'faq-accordion', 'whatsapp-cta' ),
+		),
+		'cafe-menu'      => array(
+			'name'    => kls_t( 'Menu kafe atau warung', 'Café menu' ),
+			'summary' => kls_t( 'Menu dengan nama, harga dan keterangan tiap hidangan, dikelompokkan dengan ikon, plus jam buka, fasilitas, FAQ dan tombol pesan lewat WhatsApp. Tidak perlu foto makanan.', 'A menu with the name, price and description of each dish, grouped under icons, plus opening hours, facilities, FAQ and a WhatsApp order button. No food photos needed.' ),
+			'sample'  => kls_t( 'Contoh isi: warung kopi dan makan siang.', 'Sample content: a coffee and lunch café.' ),
+			'widgets' => array( 'opening-hours', 'feature-grid', 'faq-accordion', 'whatsapp-cta' ),
+		),
+		'contact'        => array(
+			'name'    => kls_t( 'Kontak dan jam buka', 'Contact and opening hours' ),
+			'summary' => kls_t( 'Halaman kontak tanpa formulir: WhatsApp, telepon, email dan alamat, jam buka dengan status buka sekarang, petunjuk arah, FAQ dan tombol WhatsApp. Tidak menyimpan data pengunjung.', 'A contact page without a form: WhatsApp, phone, email and address, opening hours with an open-now status, directions, FAQ and a WhatsApp button. It stores no visitor data.' ),
+			'sample'  => kls_t( 'Contoh isi: kantor kecil dengan jam kerja biasa.', 'Sample content: a small office with regular hours.' ),
+			'widgets' => array( 'feature-grid', 'opening-hours', 'faq-accordion', 'whatsapp-cta' ),
 		),
 	);
 }
@@ -457,23 +475,21 @@ function kls_roadmap(): array {
 		'done' => array(
 			'title' => kls_t( 'Baru selesai', 'Just done' ),
 			'items' => array(
-				kls_t( 'Template detail tur dan landing page UMKM', 'Tour detail and small-business landing page templates' ),
+				kls_t( 'Lima template halaman: detail tur, daftar paket tur, landing page UMKM, menu kafe, kontak', 'Five page templates: tour detail, tour list, small-business landing page, café menu, contact' ),
 				kls_t( 'Katalog ikon dengan pencarian dan unduh SVG', 'Icon catalogue with search and SVG download' ),
 			),
 		),
 		'next' => array(
 			'title' => kls_t( 'Berikutnya', 'Next' ),
 			'items' => array(
-				kls_t( 'Template menu kafe atau warung', 'Café or food stall menu template' ),
-				kls_t( 'Template kontak dan jam buka', 'Contact and opening hours template' ),
-				kls_t( 'Template daftar paket tur', 'Tour package list template' ),
+				kls_t( 'Bentuk pembatas section (Shape Divider) yang digambar sendiri', 'Hand-drawn section dividers (Shape Divider)' ),
+				kls_t( 'Alat gratis: pembuat link WhatsApp dan kode QR', 'Free tools: WhatsApp link and QR code makers' ),
 			),
 		),
 		'later' => array(
 			'title' => kls_t( 'Direncanakan', 'Planned' ),
 			'items' => array(
-				kls_t( 'Bentuk pembatas section (Shape Divider) yang digambar sendiri', 'Hand-drawn section dividers (Shape Divider)' ),
-				kls_t( 'Alat gratis: pembuat link WhatsApp dan kode QR', 'Free tools: WhatsApp link and QR code makers' ),
+				kls_t( 'Template promo dengan hitung mundur', 'Promotion template with a countdown' ),
 				kls_t( 'Tutorial Elementor berbahasa Indonesia', 'Elementor tutorials in Indonesian' ),
 			),
 		),
