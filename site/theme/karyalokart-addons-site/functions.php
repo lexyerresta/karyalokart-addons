@@ -245,7 +245,7 @@ add_shortcode(
 	'kls_icon_kinds',
 	static fn( $atts ) => kls_buffer(
 		static function () use ( $atts ) {
-			$atts   = shortcode_atts( array( 'groups' => 'travel,business,shopping,food,property,health,communication,interface' ), $atts );
+			$atts   = shortcode_atts( array( 'groups' => '' ), $atts );
 			$groups = kls_icon_groups();
 			if ( ! $groups ) {
 				return;
@@ -255,7 +255,9 @@ add_shortcode(
 			?>
 			<ul class="kls-kinds" role="list">
 				<?php
-				foreach ( array_map( 'trim', explode( ',', $atts['groups'] ) ) as $key ) :
+				// Every group by default, so the card counts add up to the total; groups="a,b" shows a subset.
+				$featured = '' === $atts['groups'] ? array_keys( $groups ) : array_map( 'trim', explode( ',', $atts['groups'] ) );
+				foreach ( $featured as $key ) :
 					if ( ! isset( $groups[ $key ] ) ) {
 						continue;
 					}
@@ -279,8 +281,19 @@ add_shortcode(
 					</li>
 				<?php endforeach; ?>
 			</ul>
+			<?php $rest = array_diff_key( $groups, array_flip( $featured ) ); ?>
+			<?php if ( $rest ) : ?>
+				<nav class="kls-kinds__rest" aria-label="<?php echo esc_attr( kls_t( 'Kategori ikon lainnya', 'More icon categories' ) ); ?>">
+					<span><?php echo esc_html( kls_t( 'Kategori lain:', 'More categories:' ) ); ?></span>
+					<ul role="list">
+						<?php foreach ( $rest as $key => $group ) : ?>
+							<li><a class="kls-chip" href="<?php echo esc_url( $base . '#' . $key ); ?>"><?php echo esc_html( $group[0] ); ?> <span><?php echo esc_html( (string) count( $group[1] ) ); ?></span></a></li>
+						<?php endforeach; ?>
+					</ul>
+				</nav>
+			<?php endif; ?>
 			<p class="kls-kinds__more">
-				<a class="kls-button" href="<?php echo esc_url( $base ); ?>"><?php echo esc_html( sprintf( kls_t( 'Buka katalog %s ikon', 'Browse all %s icons' ), kls_num( $total ) ) ); ?></a>
+				<a class="kls-button kls-button--brand" href="<?php echo esc_url( $base ); ?>"><?php echo esc_html( sprintf( kls_t( 'Buka katalog %s ikon', 'Browse all %s icons' ), kls_num( $total ) ) ); ?></a>
 				<span><?php echo esc_html( sprintf( kls_t( '%d kategori, cari dengan nama, salin atau unduh SVG.', '%d categories, search by name, copy or download the SVG.' ), count( $groups ) ) ); ?></span>
 			</p>
 			<?php
@@ -304,6 +317,7 @@ add_shortcode(
 			?>
 			<div class="kls-icons" data-total="<?php echo esc_attr( (string) $total ); ?>"
 				data-text-count="<?php echo esc_attr( kls_t( '%d ikon', '%d icons' ) ); ?>"
+				data-text-part="<?php echo esc_attr( kls_t( '%1$s dari %2$s ikon', '%1$s of %2$s icons' ) ); ?>"
 				data-text-none="<?php echo esc_attr( kls_t( 'Tidak ada ikon untuk "%s". Coba kata lain dalam bahasa Inggris, misalnya plane atau user.', 'No icons for "%s". Try another word, for example plane or user.' ) ); ?>"
 				data-text-copied="<?php echo esc_attr( kls_t( 'Tersalin', 'Copied' ) ); ?>">
 				<header class="kls-index-head kls-icons__intro">

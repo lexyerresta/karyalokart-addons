@@ -37,7 +37,10 @@
 			g.hidden = 0 === n;
 			shown += n;
 		}
-		count.textContent = fill( root.dataset.textCount, shown.toLocaleString( lang ) );
+		const total = Number( root.dataset.total );
+		count.textContent = shown === total
+			? fill( root.dataset.textCount, total.toLocaleString( lang ) )
+			: root.dataset.textPart.replace( '%1$s', shown.toLocaleString( lang ) ).replace( '%2$s', total.toLocaleString( lang ) );
 		none.hidden = shown > 0;
 		if ( ! shown ) {
 			none.textContent = fill( root.dataset.textNone, raw );
