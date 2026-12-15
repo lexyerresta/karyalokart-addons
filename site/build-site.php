@@ -317,8 +317,8 @@ foreach ( array( 'id', 'en' ) as $lang ) {
 				) ),
 			) ),
 			$box( 'kls-section', array(
-				$sc( $head( $t( 'ikon', 'icons' ), sprintf( $t( '%d ikon untuk dipakai di Elementor', '%d icons to use in Elementor' ), $icons ), $t( 'Setelah plugin aktif, ikon-ikon ini ada di tab Karyalokart pada pemilih ikon Elementor. Pakai di widget Icon, Icon Box, Icon List, Button, atau widget mana pun yang punya pilihan ikon. Warna dan ukurannya ikut pengaturan widget.', 'Once the plugin is active, these icons are in the Karyalokart tab of the Elementor icon picker. Use them in Icon, Icon Box, Icon List, Button or any widget with an icon setting. Colour and size follow the widget settings.' ) ) ),
-				$sc( '[kls_icon_library]' ),
+				$sc( $head( $t( 'ikon', 'icons' ), sprintf( $t( '%s ikon gratis untuk Elementor', '%s free icons for Elementor' ), kls_num( $icons ) ), $t( 'Digambar sendiri dengan garis 2px yang rapi. Setelah plugin aktif, semuanya ada di tab Karyalokart pada pemilih ikon, siap dipakai di widget Icon, Icon Box, Icon List, Button dan widget lain yang punya pilihan ikon.', 'Drawn for this plugin with a clean 2px stroke. Once the plugin is active they are all in the Karyalokart tab of the icon picker, ready for Icon, Icon Box, Icon List, Button and any widget with an icon setting.' ) ) ),
+				$sc( '[kls_icon_kinds]' ),
 			) ),
 			$box( 'kls-section kls-examples', array(
 				$inner( 'kls-plain kls-section-head-wrap', array( $sc( $head( $t( 'contoh', 'examples' ), $t( 'Coba langsung di sini', 'Try them right here' ), $t( 'Kartu di bawah ini berisi widget aslinya, bukan gambar. Centang, buka tutup, klik tombolnya.', 'These cards hold the real widgets, not pictures. Tick the boxes, open the answers, press the buttons.' ) ) ) ) ),
@@ -370,6 +370,15 @@ foreach ( array( 'id', 'en' ) as $lang ) {
 		$t( 'Cara pasang', 'How to install' ),
 		$t( 'Cara memasang Karyalokart Addons di WordPress, langkah demi langkah dengan gambar dari dashboard.', 'How to install Karyalokart Addons in WordPress, step by step with pictures from the dashboard.' ),
 		array( $box( 'kls-section kls-section--first kls-section--last', array( $sc( '[kls_guide]' ) ) ) ),
+		'en' === $lang ? $home : 0
+	);
+
+	// ------------------------------------------------------------ icon catalogue
+	$save(
+		$t( 'ikon', 'icons' ),
+		$t( 'Ikon', 'Icons' ),
+		sprintf( $t( '%s ikon garis gratis untuk Elementor: travel, bisnis, kuliner, properti, kesehatan, panah, antarmuka dan lainnya. Cari, salin atau unduh SVG.', '%s free line icons for Elementor: travel, business, food, property, health, arrows, interface and more. Search, copy or download the SVG.' ), kls_num( $icons ) ),
+		array( $box( 'kls-section kls-section--first kls-section--last', array( $sc( '[kls_icon_catalog]' ) ) ) ),
 		'en' === $lang ? $home : 0
 	);
 

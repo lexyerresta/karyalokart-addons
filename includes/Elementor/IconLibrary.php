@@ -14,6 +14,24 @@ final class IconLibrary {
 	const PREFIX = 'kli-';
 	const STYLE  = 'elementor-icons-karyalokart';
 
+	/**
+	 * Names from early 1.2.0 builds that were later redrawn or renamed, mapped to the closest current icon so pages
+	 * that already use them keep an icon.
+	 */
+	const ALIASES = array(
+		'chat-call'      => 'message',
+		'cat-suitcase'   => 'suitcase',
+		'sun-smile'      => 'sun',
+		'cloud-smile'    => 'cloud',
+		'turtle-snorkel' => 'turtle',
+		'coffee-smile'   => 'coffee',
+		'pin-smile'      => 'map-pin',
+		'star-smile'     => 'star',
+		'heart-smile'    => 'heart',
+		'coconut'        => 'palm-tree',
+		'fish-smile'     => 'fish',
+	);
+
 	/** @var array<string, string>|null */
 	private static $svgs = null;
 
@@ -91,6 +109,9 @@ final class IconLibrary {
 		$value = is_array( $icon ) && isset( $icon['value'] ) && is_string( $icon['value'] ) ? $icon['value'] : '';
 		$name  = preg_match( '/(?:^|\s)kli-([a-z0-9-]+)/', $value, $m ) ? $m[1] : '';
 		$svgs  = self::svgs();
+		if ( ! isset( $svgs[ $name ] ) && isset( self::ALIASES[ $name ] ) ) {
+			$name = self::ALIASES[ $name ];
+		}
 		if ( '' === $name || ! isset( $svgs[ $name ] ) ) {
 			return '';
 		}

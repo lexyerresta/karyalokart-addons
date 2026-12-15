@@ -1,7 +1,8 @@
 """Builds the Karyalokart icon library for Elementor's icon picker from tools/icon-library/*.svg.
 
-The icons are drawn for this project on a 24 grid with a 2px round stroke. groups.json sets the groups and their
-order; an SVG missing from it lands in the last group.
+The icons are drawn for this project on a 24 grid with a 2px round stroke, in code under tools/icon-draw/ (run
+tools/icon-draw/draw.py first). groups.json sets the groups and their order; an SVG missing from it lands in the
+last group.
 
 Writes:
 - assets/icons/karyalokart-icons.json  icon names (read by the picker) and groups (read by the site)

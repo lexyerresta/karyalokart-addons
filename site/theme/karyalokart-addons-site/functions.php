@@ -20,6 +20,9 @@ add_action(
 	static function () {
 		wp_dequeue_style( 'hello-elementor-header-footer' );
 		wp_enqueue_style( 'kls', get_stylesheet_uri(), array( 'hello-elementor-theme-style' ), (string) filemtime( get_stylesheet_directory() . '/style.css' ) );
+		if ( is_page( array( 'ikon', 'icons' ) ) ) {
+			wp_enqueue_script( 'kls-icons', get_stylesheet_directory_uri() . '/assets/icons.js', array(), (string) filemtime( get_stylesheet_directory() . '/assets/icons.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
+		}
 		wp_enqueue_script( 'kls-nav', get_stylesheet_directory_uri() . '/nav.js', array(), (string) filemtime( get_stylesheet_directory() . '/nav.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
 	},
 	20
@@ -181,68 +184,174 @@ add_shortcode(
 );
 
 /**
- * [kls_icon_library] The plugin's icon library, grouped. The SVG comes from the active plugin, so the page always
- * shows the icons that ship in the installed version.
+ * Icon groups from the active plugin, with names in the page language. Empty when the plugin is not active.
+ *
+ * @return array<string, array{0: string, 1: string[]}> Group key => [label, icon names].
+ */
+function kls_icon_groups(): array {
+	if ( ! class_exists( '\Karyalokart\Addons\Elementor\IconLibrary' ) ) {
+		return array();
+	}
+	$labels = array(
+		'travel'        => array( 'Travel', 'Travel' ),
+		'business'      => array( 'Bisnis', 'Business' ),
+		'shopping'      => array( 'Belanja dan uang', 'Shopping and money' ),
+		'food'          => array( 'Kuliner', 'Food' ),
+		'nature'        => array( 'Alam', 'Nature' ),
+		'weather'       => array( 'Cuaca', 'Weather' ),
+		'animals'       => array( 'Hewan', 'Animals' ),
+		'property'      => array( 'Properti dan rumah', 'Property and home' ),
+		'health'        => array( 'Kesehatan', 'Health' ),
+		'education'     => array( 'Pendidikan', 'Education' ),
+		'people'        => array( 'Orang', 'People' ),
+		'communication' => array( 'Komunikasi', 'Communication' ),
+		'devices'       => array( 'Perangkat', 'Devices' ),
+		'media'         => array( 'Media', 'Media' ),
+		'files'         => array( 'File dan folder', 'Files and folders' ),
+		'charts'        => array( 'Grafik', 'Charts' ),
+		'text'          => array( 'Teks', 'Text' ),
+		'layout'        => array( 'Tata letak', 'Layout' ),
+		'arrows'        => array( 'Panah', 'Arrows' ),
+		'shapes'        => array( 'Bentuk dan angka', 'Shapes and numbers' ),
+		'interface'     => array( 'Antarmuka', 'Interface' ),
+	);
+	$svgs   = \Karyalokart\Addons\Elementor\IconLibrary::svgs();
+	$groups = array();
+	foreach ( \Karyalokart\Addons\Elementor\IconLibrary::groups() as $key => $names ) {
+		$names = array_values( array_filter( (array) $names, static fn( $n ) => isset( $svgs[ $n ] ) ) );
+		if ( $names ) {
+			$label          = $labels[ $key ] ?? array( ucfirst( (string) $key ), ucfirst( (string) $key ) );
+			$groups[ $key ] = array( kls_t( $label[0], $label[1] ), $names );
+		}
+	}
+	return $groups;
+}
+
+/**
+ * One icon as inline SVG.
+ */
+function kls_icon_svg( string $name, int $size = 24 ): string {
+	$svgs = class_exists( '\Karyalokart\Addons\Elementor\IconLibrary' ) ? \Karyalokart\Addons\Elementor\IconLibrary::svgs() : array();
+	if ( ! isset( $svgs[ $name ] ) ) {
+		return '';
+	}
+	return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="' . $size . '" height="' . $size . '" aria-hidden="true" focusable="false">' . $svgs[ $name ] . '</svg>';
+}
+
+/**
+ * [kls_icon_kinds] Home page cards: one per icon group with a few sample icons, linking into the catalogue.
  */
 add_shortcode(
-	'kls_icon_library',
-	static fn() => kls_buffer(
-		static function () {
-			if ( ! class_exists( '\Karyalokart\Addons\Elementor\IconLibrary' ) ) {
+	'kls_icon_kinds',
+	static fn( $atts ) => kls_buffer(
+		static function () use ( $atts ) {
+			$atts   = shortcode_atts( array( 'groups' => 'travel,business,shopping,food,property,health,communication,interface' ), $atts );
+			$groups = kls_icon_groups();
+			if ( ! $groups ) {
 				return;
 			}
-			$svgs   = \Karyalokart\Addons\Elementor\IconLibrary::svgs();
-			$labels = array(
-				'travel'    => 'Travel',
-				'business'  => kls_t( 'Bisnis', 'Business' ),
-				'food'      => kls_t( 'Kuliner', 'Food' ),
-				'nature'    => kls_t( 'Alam dan cuaca', 'Nature and weather' ),
-				'property'  => kls_t( 'Properti', 'Property' ),
-				'health'    => kls_t( 'Kesehatan', 'Health' ),
-				'education' => kls_t( 'Pendidikan', 'Education' ),
-				'media'     => kls_t( 'Media dan file', 'Media and files' ),
-				'interface' => kls_t( 'Antarmuka', 'Interface' ),
-			);
-			$groups = array();
-			foreach ( \Karyalokart\Addons\Elementor\IconLibrary::groups() as $key => $names ) {
-				$groups[ $key ] = array( $labels[ $key ] ?? ucfirst( (string) $key ), (array) $names );
-			}
+			$total = array_sum( array_map( static fn( $g ) => count( $g[1] ), $groups ) );
+			$base  = kls_url( '/ikon/' );
 			?>
-			<div class="kls-iconlib">
+			<ul class="kls-kinds" role="list">
 				<?php
-				$i    = 0;
-				$rest = count( $svgs ) - count( array_merge( ...array_map( static fn( $g ) => $g[1], array_slice( array_values( $groups ), 0, 2 ) ) ) );
-				foreach ( $groups as $key => $group ) :
-					if ( 2 === $i++ && $rest > 0 ) :
-						?>
-						<details class="kls-iconlib__more">
-							<summary class="kls-button kls-button--outline">
-								<span class="kls-iconlib__show"><?php echo esc_html( sprintf( kls_t( 'Lihat %d ikon lainnya', 'Show %d more icons' ), $rest ) ); ?></span>
-								<span class="kls-iconlib__hide"><?php echo esc_html( kls_t( 'Sembunyikan', 'Hide' ) ); ?></span>
-							</summary>
-						<?php
-					endif;
+				foreach ( array_map( 'trim', explode( ',', $atts['groups'] ) ) as $key ) :
+					if ( ! isset( $groups[ $key ] ) ) {
+						continue;
+					}
+					// Sample from the drawn icons, not the badge variants, so each card shows six different things.
+					$plain = array_values( array_filter( $groups[ $key ][1], static fn( $n ) => false === strpos( \Karyalokart\Addons\Elementor\IconLibrary::svgs()[ $n ], '<mask' ) ) );
 					?>
-					<section class="kls-iconlib__group kls-iconlib__group--<?php echo esc_attr( $key ); ?>" aria-label="<?php echo esc_attr( $group[0] ); ?>">
-						<h3 class="kls-iconlib__title"><?php echo esc_html( $group[0] ); ?> <span class="kls-mono"><?php echo esc_html( (string) count( array_intersect( $group[1], array_keys( $svgs ) ) ) ); ?></span></h3>
-						<ul class="kls-iconlib__grid" role="list">
-							<?php
-							foreach ( $group[1] as $name ) :
-								if ( ! isset( $svgs[ $name ] ) ) {
-									continue;
+					<li>
+						<a class="kls-kind" href="<?php echo esc_url( $base . '#' . $key ); ?>">
+							<span class="kls-kind__head">
+								<span class="kls-kind__title"><?php echo esc_html( $groups[ $key ][0] ); ?></span>
+								<span class="kls-kind__count"><?php echo esc_html( kls_num( count( $groups[ $key ][1] ) ) ); ?></span>
+							</span>
+							<span class="kls-kind__icons">
+								<?php
+								foreach ( array_slice( $plain, 0, 6 ) as $name ) {
+									echo kls_icon_svg( $name ); // phpcs:ignore WordPress.Security.EscapeOutput -- plugin's generated icon file.
 								}
 								?>
-								<li class="kls-iconlib__item">
-									<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><?php echo $svgs[ $name ]; // phpcs:ignore WordPress.Security.EscapeOutput -- plugin's generated icon file. ?></svg>
-									<span class="kls-iconlib__name"><?php echo esc_html( $name ); ?></span>
-								</li>
+							</span>
+						</a>
+					</li>
+				<?php endforeach; ?>
+			</ul>
+			<p class="kls-kinds__more">
+				<a class="kls-button" href="<?php echo esc_url( $base ); ?>"><?php echo esc_html( sprintf( kls_t( 'Buka katalog %s ikon', 'Browse all %s icons' ), kls_num( $total ) ) ); ?></a>
+				<span><?php echo esc_html( sprintf( kls_t( '%d kategori, cari dengan nama, salin atau unduh SVG.', '%d categories, search by name, copy or download the SVG.' ), count( $groups ) ) ); ?></span>
+			</p>
+			<?php
+		}
+	)
+);
+
+/**
+ * [kls_icon_catalog] Every icon, grouped, with search, category filter and a detail dialog (assets/icons.js).
+ * Without JavaScript the full grouped grid still shows.
+ */
+add_shortcode(
+	'kls_icon_catalog',
+	static fn() => kls_buffer(
+		static function () {
+			$groups = kls_icon_groups();
+			if ( ! $groups ) {
+				return;
+			}
+			$total = array_sum( array_map( static fn( $g ) => count( $g[1] ), $groups ) );
+			?>
+			<div class="kls-icons" data-total="<?php echo esc_attr( (string) $total ); ?>"
+				data-text-count="<?php echo esc_attr( kls_t( '%d ikon', '%d icons' ) ); ?>"
+				data-text-none="<?php echo esc_attr( kls_t( 'Tidak ada ikon untuk "%s". Coba kata lain dalam bahasa Inggris, misalnya plane atau user.', 'No icons for "%s". Try another word, for example plane or user.' ) ); ?>"
+				data-text-copied="<?php echo esc_attr( kls_t( 'Tersalin', 'Copied' ) ); ?>">
+				<header class="kls-index-head kls-icons__intro">
+					<h1><?php echo esc_html( sprintf( kls_t( '%s ikon untuk Elementor', '%s icons for Elementor' ), kls_num( $total ) ) ); ?></h1>
+					<p class="kls-lead"><?php echo esc_html( kls_t( 'Gratis, ikut di plugin Karyalokart Addons. Garis 2px di grid 24, jadi tetap tajam dari 16 sampai 64 piksel. Klik ikon untuk menyalin kata carinya, lalu tempel di pemilih ikon Elementor pada tab Karyalokart.', 'Free, included in the Karyalokart Addons plugin. A 2px stroke on a 24 grid, sharp from 16 to 64 pixels. Click an icon to copy its search term, then paste it into the Elementor icon picker on the Karyalokart tab.' ) ); ?></p>
+				</header>
+				<div class="kls-icons__bar">
+					<div class="kls-icons__search">
+						<label class="kls-sr" for="kls-icon-q"><?php echo esc_html( kls_t( 'Cari ikon', 'Search icons' ) ); ?></label>
+						<?php echo kls_icon_svg( 'search', 20 ); // phpcs:ignore WordPress.Security.EscapeOutput -- plugin's generated icon file. ?>
+						<input id="kls-icon-q" type="search" autocomplete="off" spellcheck="false" placeholder="<?php echo esc_attr( kls_t( 'Cari ikon, misalnya calendar', 'Search icons, for example calendar' ) ); ?>">
+						<span class="kls-icons__count" aria-live="polite"><?php echo esc_html( sprintf( kls_t( '%s ikon', '%s icons' ), kls_num( $total ) ) ); ?></span>
+					</div>
+					<div class="kls-icons__chips" role="group" aria-label="<?php echo esc_attr( kls_t( 'Kategori', 'Category' ) ); ?>">
+						<button type="button" class="kls-chip" data-group="" aria-pressed="true"><?php echo esc_html( kls_t( 'Semua', 'All' ) ); ?></button>
+						<?php foreach ( $groups as $key => $group ) : ?>
+							<button type="button" class="kls-chip" data-group="<?php echo esc_attr( $key ); ?>" aria-pressed="false"><?php echo esc_html( $group[0] ); ?> <span><?php echo esc_html( (string) count( $group[1] ) ); ?></span></button>
+						<?php endforeach; ?>
+					</div>
+				</div>
+				<p class="kls-icons__none" hidden></p>
+				<?php foreach ( $groups as $key => $group ) : ?>
+					<section class="kls-icons__group" id="<?php echo esc_attr( $key ); ?>" data-group="<?php echo esc_attr( $key ); ?>" data-label="<?php echo esc_attr( strtolower( $group[0] ) ); ?>">
+						<h2><?php echo esc_html( $group[0] ); ?> <span><?php echo esc_html( (string) count( $group[1] ) ); ?></span></h2>
+						<ul class="kls-icons__grid" role="list">
+							<?php foreach ( $group[1] as $name ) : ?>
+								<li data-name="<?php echo esc_attr( $name ); ?>"><button type="button" class="kls-icons__item"><?php echo kls_icon_svg( $name ); // phpcs:ignore WordPress.Security.EscapeOutput -- plugin's generated icon file. ?><span><?php echo esc_html( $name ); ?></span></button></li>
 							<?php endforeach; ?>
 						</ul>
 					</section>
 				<?php endforeach; ?>
-				<?php if ( $i > 2 && $rest > 0 ) : ?>
-					</details>
-				<?php endif; ?>
+				<dialog class="kls-icon-dialog" aria-labelledby="kls-icon-dialog-name">
+					<div class="kls-icon-dialog__preview">
+						<span class="kls-icon-dialog__big"></span>
+						<span class="kls-icon-dialog__sizes"><span data-size="16"></span><span data-size="24"></span><span data-size="32"></span></span>
+					</div>
+					<div class="kls-icon-dialog__body">
+						<h2 id="kls-icon-dialog-name"></h2>
+						<p><?php echo esc_html( kls_t( 'Di Elementor: buka pemilih ikon, pilih tab Karyalokart, lalu ketik', 'In Elementor: open the icon picker, choose the Karyalokart tab and type' ) ); ?> <code class="kls-icon-dialog__term"></code></p>
+						<div class="kls-icon-dialog__actions">
+							<button type="button" class="kls-button" data-act="name"><?php echo esc_html( kls_t( 'Salin kata cari', 'Copy search term' ) ); ?></button>
+							<button type="button" class="kls-button kls-button--outline" data-act="svg"><?php echo esc_html( kls_t( 'Salin SVG', 'Copy SVG' ) ); ?></button>
+							<button type="button" class="kls-button kls-button--outline" data-act="download"><?php echo esc_html( kls_t( 'Unduh SVG', 'Download SVG' ) ); ?></button>
+						</div>
+						<p class="kls-icon-dialog__status" aria-live="polite"></p>
+					</div>
+					<button type="button" class="kls-icon-button kls-icon-dialog__close" data-act="close" aria-label="<?php echo esc_attr( kls_t( 'Tutup', 'Close' ) ); ?>"><?php echo kls_icon_svg( 'x', 20 ); // phpcs:ignore WordPress.Security.EscapeOutput -- plugin's generated icon file. ?></button>
+				</dialog>
 			</div>
 			<?php
 		}

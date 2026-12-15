@@ -329,7 +329,7 @@ function kls_changelog(): array {
 		return array(
 			'1.2.0' => array(
 				'Six new widgets: Testimonials, Countdown, Team Cards, Process Steps, Opening Hours and Feature Grid.',
-				'A Karyalokart tab in Elementor\'s icon picker with 154 icons, usable in any widget that has an icon setting. On the site they are inline SVG, so no icon font loads.',
+				'A Karyalokart tab in Elementor\'s icon picker with 1,011 icons, usable in any widget that has an icon setting. On the site they are inline SVG, so no icon font loads.',
 			),
 			'1.1.1' => array(
 				'Ships the full GPLv2 licence text as a LICENSE file.',
@@ -349,7 +349,7 @@ function kls_changelog(): array {
 	return array(
 		'1.2.0' => array(
 			'Enam widget baru: Testimonials, Countdown, Team Cards, Process Steps, Opening Hours dan Feature Grid.',
-			'Tab Karyalokart di pemilih ikon Elementor berisi 154 ikon, bisa dipakai di widget apa pun yang punya pilihan ikon. Di situs ikonnya berupa SVG inline, tanpa memuat font ikon.',
+			'Tab Karyalokart di pemilih ikon Elementor berisi 1.011 ikon, bisa dipakai di widget apa pun yang punya pilihan ikon. Di situs ikonnya berupa SVG inline, tanpa memuat font ikon.',
 		),
 		'1.1.1' => array(
 			'Menyertakan teks lengkap lisensi GPLv2 sebagai file LICENSE.',
