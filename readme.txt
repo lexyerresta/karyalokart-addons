@@ -52,6 +52,10 @@ The widgets take their fonts and colors from your theme and Elementor Global Fon
 
 It does not take bookings or payments, store visitor data, call external services, or add tracking. Empty fields stay hidden: no sample tours, prices, ratings or reviews are added for you.
 
+**Page templates**
+
+Five free page templates built with these widgets can be downloaded and imported into Elementor: a tour detail page, a tour package list, a small-business landing page, a café menu and a contact page. See them and the step-by-step import guide at https://addons.karyalokart.com/en/templates/.
+
 **Turning widgets off**
 
 Go to **Dashboard > Karyalokart Addons** to turn off widgets you do not use. A turned-off widget disappears from the Elementor panel and its CSS and JavaScript are not loaded.
@@ -59,7 +63,7 @@ Go to **Dashboard > Karyalokart Addons** to turn off widgets you do not use. A t
 == Installation ==
 
 1. Install and activate the free **Elementor** plugin.
-2. In WordPress go to **Plugins > Add New Plugin > Upload Plugin**, choose `karyalokart-addons-1.2.0.zip` and click **Install Now**.
+2. In WordPress go to **Plugins > Add New Plugin**, search for "Karyalokart Addons" and click **Install Now**. To install from a ZIP file instead, click **Upload Plugin**, choose the ZIP and click **Install Now**.
 3. Click **Activate**.
 4. Open a page with Elementor and search the panel for "Karyalokart", or scroll to the **Karyalokart** category.
 
@@ -80,6 +84,16 @@ From each image in the Media Library. Edit the image there and the gallery updat
 = Can the Tour Grid load tours automatically from posts? =
 
 Not in this version. Tours are entered in the widget. See Known limitations.
+
+== Screenshots ==
+
+1. Tour Itinerary as a timeline beside Route Stops, from the tour detail template.
+2. Departure Dates above two Pricing Tables, one of them highlighted.
+3. Tour Grid with the first tour featured across the full row.
+4. Opening Hours with today highlighted and an "open now" status, next to an Icon List using Karyalokart icons.
+5. The Karyalokart widgets in the Elementor panel, each with its own icon and a small KL mark.
+6. The Karyalokart tab in Elementor's icon picker.
+7. The settings page, where each widget can be turned off.
 
 == Known limitations ==
 
